@@ -1678,7 +1678,7 @@
         "skip_reason": "gated",
         "status": "skipped"
       },
-      "arxiv_id": "2611.27206v1",
+      "arxiv_id": "2611.27206v2",
       "arxiv_id_base": "2611.27206",
       "authors": [
         "Linxiao Yang",
@@ -1695,8 +1695,8 @@
         "cs.AI"
       ],
       "links": {
-        "abs": "http://arxiv.org/abs/2611.27206v1",
-        "pdf": "https://arxiv.org/pdf/2611.27206v1"
+        "abs": "http://arxiv.org/abs/2611.27206v2",
+        "pdf": "https://arxiv.org/pdf/2611.27206v2"
       },
       "published_date": "2026-11-20",
       "summary": {
@@ -2439,7 +2439,7 @@
       }
     },
     {
-      "arxiv_id": "2611.32825v1",
+      "arxiv_id": "2611.32825v2",
       "arxiv_id_base": "2611.32825",
       "authors": [
         "Junxiang Zhang",
@@ -2455,8 +2455,8 @@
         "q-bio.NC"
       ],
       "links": {
-        "abs": "http://arxiv.org/abs/2611.32825v1",
-        "pdf": "https://arxiv.org/pdf/2611.32825v1"
+        "abs": "http://arxiv.org/abs/2611.32825v2",
+        "pdf": "https://arxiv.org/pdf/2611.32825v2"
       },
       "published_date": "2026-11-24",
       "summary": {
@@ -2541,18 +2541,505 @@
           "Frames the work as a 'recurrent world model' for general EEG band-power forecasting."
         ]
       }
+    },
+    {
+      "arxiv_id": "2611.36759v1",
+      "arxiv_id_base": "2611.36759",
+      "authors": [
+        "Konstantinos Barmpas",
+        "Na Lee",
+        "Yannis Panagakis",
+        "Nikolaos Laskaris",
+        "Shibeshih Mitiku Belachew",
+        "Dimitrios A. Adamos",
+        "Stefanos Zafeiriou"
+      ],
+      "categories": [
+        "cs.LG",
+        "cs.AI",
+        "cs.HC"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2611.36759v1",
+        "pdf": "https://arxiv.org/pdf/2611.36759v1"
+      },
+      "published_date": "2026-11-27",
+      "summary": {
+        "arxiv_id_base": "2611.36759",
+        "categories": [
+          "cs.LG",
+          "cs.AI",
+          "cs.HC"
+        ],
+        "data_scale": {
+          "channels": 128.0,
+          "datasets": [
+            "PEARL-Neuro",
+            "Miltiadous2023"
+          ],
+          "eeg_hours": null,
+          "subjects": 144.0
+        },
+        "detailed_summary": "The paper evaluates six EEG foundation models (BIOT, LaBraM, CBraMod, NeuroRVQ, REVE, and LEAD) against a supervised EEGNet baseline across four AD-related tasks of varying difficulty. It compares full fine-tuning and head-only training to assess the transferability of pretrained representations across unseen individuals. Results demonstrate that while models effectively capture brain states and cognitive load, decoding pre-symptomatic genetic risk associated with the ApoE-ε4 allele remains at chance level.",
+        "evaluation": {
+          "benchmarks": [
+            "PEARL-Neuro",
+            "Miltiadous2023"
+          ],
+          "headline_results": [
+            "LEAD achieved 77.2% accuracy for AD classification in head-only setting",
+            "ApoE-ε4 decoding remained at chance level for all models"
+          ],
+          "tasks": [
+            "Brain state detection",
+            "AD classification",
+            "Cognitive load decoding",
+            "Genetic risk decoding"
+          ]
+        },
+        "key_points": [
+          "Benchmark paper: Evaluates six EEG foundation models on AD detection, cognitive load, and genetic risk decoding.",
+          "General-purpose models like REVE and NeuroRVQ demonstrate strong subject-transferable representations for brain states and working memory.",
+          "Genetic risk associated with the ApoE-ε4 allele is not reliably decodable from resting-state EEG by any evaluated model."
+        ],
+        "limitations": [
+          "ApoE-ε4 genetic risk decoding remains at chance level",
+          "Small sample size for AD classification (65 subjects)",
+          "Resting-state EEG may be insufficient for pre-symptomatic genetic risk detection"
+        ],
+        "method": {
+          "architecture": "Transformer-based foundation models",
+          "finetuning": "Full fine-tuning and head-only classification",
+          "objective": "Various (Masked Autoencoding, Contrastive, etc.)",
+          "pretraining": "Pretrained on large-scale EEG datasets"
+        },
+        "notes": "{\"chars\": 28207, \"error\": null, \"pages\": 8, \"tool\": \"pymupdf\"};input_mode=fulltext;prompt_tokens=7998",
+        "one_liner": "A comprehensive benchmark of six state-of-the-art EEG foundation models on Alzheimer's disease detection, cognitive dynamics, and genetic risk decoding.",
+        "open_source": {
+          "code_url": null,
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "benchmark",
+        "published_date": "2026-11-27",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [],
+          "paper_type": [
+            "benchmark"
+          ],
+          "tokenization": [],
+          "topology": []
+        },
+        "title": "Benchmarking EEG Foundation Models for Decoding Alzheimer's Disease-Relevant Neural Dynamics",
+        "unique_contribution": "Provides the first systematic benchmark of general and AD-specific EEG foundation models across a spectrum of AD-relevant neural dynamics, from basic brain states to genetic risk.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "Benchmarking EEG Foundation Models for Decoding Alzheimer's Disease-Relevant Neural Dynamics",
+      "triage": {
+        "confidence": 1.0,
+        "decision": "accept",
+        "reasons": [
+          "Explicitly benchmarks six state-of-the-art EEG foundation models (EEG-FMs)",
+          "Evaluates the transferability of pretrained representations across multiple AD-related tasks",
+          "Compares full fine-tuning and head-only settings for EEG-FM evaluation"
+        ]
+      }
+    },
+    {
+      "arxiv_id": "2611.37346v1",
+      "arxiv_id_base": "2611.37346",
+      "authors": [
+        "Tom Maye-Lasserre",
+        "Van-Tam Nguyen",
+        "Nikola Simidjievski"
+      ],
+      "categories": [
+        "cs.LG"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2611.37346v1",
+        "pdf": "https://arxiv.org/pdf/2611.37346v1"
+      },
+      "published_date": "2026-11-27",
+      "summary": {
+        "arxiv_id_base": "2611.37346",
+        "categories": [
+          "cs.LG"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "34 datasets"
+          ],
+          "eeg_hours": null,
+          "subjects": null
+        },
+        "detailed_summary": "The paper evaluates 23 published EEG encoder configurations across 34 datasets using frozen weights to isolate the specific contribution of pretraining. The authors find that while pretraining significantly benefits sleep staging and clinical EEG, it provides minimal gain for motor imagery and event-related potentials (ERPs), often performing no better than handcrafted spectral features. The results demonstrate that common masked reconstruction objectives fail to acquire or retain representations useful for certain decoding tasks, highlighting a critical misalignment between pretext tasks and downstream needs.",
+        "evaluation": {
+          "benchmarks": [
+            "34 diverse EEG datasets"
+          ],
+          "headline_results": [
+            "Pretraining gains vanish when handcrafted spectral/covariance features are added for MI and ERP tasks.",
+            "Pretraining provides significant benefits for sleep staging and clinical EEG classification."
+          ],
+          "tasks": [
+            "Motor imagery",
+            "ERP",
+            "SSVEP",
+            "Sleep staging",
+            "Clinical classification",
+            "Emotion recognition",
+            "Mental workload",
+            "Imagined speech"
+          ]
+        },
+        "key_points": [
+          "Systematically evaluates 23 published EEG foundation model encoders across 34 datasets to isolate the actual value of pretraining.",
+          "Pretraining gains are substantial for sleep and clinical tasks but small or absent for motor imagery and ERPs compared to random initialization.",
+          "Shows that successful masked reconstruction does not guarantee the acquisition of representations useful for all EEG decoding tasks."
+        ],
+        "limitations": [
+          "Pretraining gains for motor imagery and ERPs are small or absent.",
+          "Masked reconstruction does not ensure the acquisition of representations useful for all tasks.",
+          "Pretraining benefits are often redundant given handcrafted spectral and covariance features.",
+          "Significant misalignment exists between common pretext objectives and specific EEG decoding tasks."
+        ],
+        "method": {
+          "architecture": "Evaluated 23 published encoder configurations including masked reconstruction, contrastive, self-distillation, and autoregressive models.",
+          "finetuning": "Frozen encoder with attention pooling and linear classifier; also tested fine-tuning (FT) and linear probing (LP-FT).",
+          "objective": "Primarily analyzed masked reconstruction, as well as contrastive learning and self-distillation.",
+          "pretraining": "Used published checkpoints and performed new pretraining on transformed EEG (preserving only spectra/cross-spectra)."
+        },
+        "notes": "{\"chars\": 246401, \"error\": null, \"pages\": 72, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8013;max_tokens=8000",
+        "one_liner": "A systematic study revealing that EEG pretraining gains are task-dependent and often fail to capture information necessary for motor imagery and ERP decoding.",
+        "open_source": {
+          "code_url": null,
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "benchmark",
+        "published_date": "2026-11-27",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [
+            "masked-reconstruction"
+          ],
+          "paper_type": [
+            "benchmark"
+          ],
+          "tokenization": [],
+          "topology": []
+        },
+        "title": "Promises & Perils of EEG Foundation Models: On the Role of Pretraining",
+        "unique_contribution": "Demonstrates that common EEG pretraining objectives, specifically masked reconstruction, fail to capture essential representations for motor imagery and ERPs, which are instead better captured by simple handcrafted features.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "Promises & Perils of EEG Foundation Models: On the Role of Pretraining",
+      "triage": {
+        "confidence": 1.0,
+        "decision": "accept",
+        "reasons": [
+          "Explicitly targets EEG Foundation Models in both title and abstract.",
+          "Provides a systematic evaluation of 23 published encoder configurations across 34 datasets.",
+          "Analyzes the effectiveness and alignment of pretraining objectives for general-purpose EEG representations."
+        ]
+      }
+    },
+    {
+      "architecture": {
+        "fact_sheet": null,
+        "hf_repo": null,
+        "hfviewer_url": null,
+        "skip_reason": "not_huggingface",
+        "status": "skipped"
+      },
+      "arxiv_id": "2611.38342v1",
+      "arxiv_id_base": "2611.38342",
+      "authors": [
+        "Negin Baghbanzadeh",
+        "Pritam Sarkar",
+        "Anis Yazidi",
+        "Ali Ramezani-Kebrya",
+        "Leonid Sigal",
+        "Ali Etemad",
+        "Elham Dolatabadi"
+      ],
+      "categories": [
+        "cs.CV"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2611.38342v1",
+        "pdf": "https://arxiv.org/pdf/2611.38342v1"
+      },
+      "published_date": "2026-11-27",
+      "summary": {
+        "arxiv_id_base": "2611.38342",
+        "categories": [
+          "cs.CV"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "TUAB",
+            "TUSZ",
+            "TUEP",
+            "TUEV",
+            "TUSL",
+            "EEGMAT",
+            "Siena"
+          ],
+          "eeg_hours": 141.0,
+          "subjects": null
+        },
+        "detailed_summary": "The paper introduces EEG-Video-R1, a model that treats EEG recordings as videos by rendering 10-second windows into frames containing waveforms, spectrograms, topographic maps, and sharpness maps. It leverages the spatio-temporal grounding and reasoning capabilities of a pre-trained Video-LLM (Qwen3-VL-4B-Thinking) through a two-stage adaptation process: mid-training of the visual projector and post-training via reasoning self-training and GRPO. The model achieves 73.2% mean balanced accuracy across seven benchmarks and demonstrates strong zero-shot generalization on an external seizure dataset.",
+        "evaluation": {
+          "benchmarks": [
+            "TUAB",
+            "TUSZ",
+            "TUEP",
+            "TUEV",
+            "TUSL",
+            "EEGMAT",
+            "Siena"
+          ],
+          "headline_results": [
+            "73.2% mean balanced accuracy across seven benchmarks",
+            "67.3% grounded QA accuracy"
+          ],
+          "tasks": [
+            "Abnormal EEG detection",
+            "Seizure detection",
+            "Epilepsy diagnosis",
+            "Event type classification",
+            "Slowing event classification",
+            "Mental workload detection",
+            "Grounded question answering"
+          ]
+        },
+        "key_points": [
+          "New EEG foundation model: EEG-Video-R1 adapts a Video-LLM to brain signals by rendering EEG recordings as videos with four complementary visual views.",
+          "Novel training pipeline: Employs mid-training for pattern recognition followed by reasoning self-training and reinforcement learning (GRPO) to elicit grounded reasoning.",
+          "Strong performance: Achieves 73.2% mean balanced accuracy across seven benchmarks and significantly outperforms baselines on external, out-of-domain data."
+        ],
+        "limitations": [
+          "Reliance on visual rendering as a proxy for direct signal processing.",
+          "Training data limited to recordings of at most 30 minutes.",
+          "Requires a large pre-trained Video-LLM as a backbone.",
+          "Reasoning traces are self-generated and may contain hallucinations."
+        ],
+        "method": {
+          "architecture": "Qwen3-VL-4B-Thinking backbone with a trainable visual projector and LoRA adapters.",
+          "finetuning": "Reasoning self-training (SFT) on correct rollouts followed by RL (GRPO) to optimize final answer correctness.",
+          "objective": "Negative log-likelihood for mid-training and SFT, and GRPO for reinforcement learning.",
+          "pretraining": "Mid-training on answer labels to adapt the visual projector to EEG visual representations."
+        },
+        "notes": "{\"chars\": 284398, \"error\": null, \"pages\": 77, \"tool\": \"pymupdf\"};input_mode=fulltext;prompt_tokens=7964",
+        "one_liner": "Adapts a pre-trained Video-LLM to EEG by rendering brain signals as multi-view videos and using reasoning self-training and RL.",
+        "open_source": {
+          "code_url": "unknown",
+          "license": "unknown",
+          "weights_url": "unknown"
+        },
+        "paper_type": "new_model",
+        "published_date": "2026-11-27",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [
+            "autoregressive"
+          ],
+          "paper_type": [
+            "new-model",
+            "post-training"
+          ],
+          "tokenization": [
+            "latent-tokens"
+          ],
+          "topology": [
+            "fixed-montage"
+          ]
+        },
+        "title": "EEG-Video-R1: Do Spatio-Temporal Grounding and Reasoning in Video-LLMs Transfer to Brain Signals?",
+        "unique_contribution": "Demonstrates that the spatio-temporal grounding and reasoning capabilities of Video-LLMs can transfer to EEG signals when rendered as multi-view videos.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "EEG-Video-R1: Do Spatio-Temporal Grounding and Reasoning in Video-LLMs Transfer to Brain Signals?",
+      "triage": {
+        "confidence": 0.9,
+        "decision": "accept",
+        "reasons": [
+          "EEG is the central modality, adapting a Video-LLM to create EEG-Video-R1.",
+          "The model is trained on 15K recordings and evaluated across seven different EEG benchmarks, indicating broad transferability.",
+          "Employs foundation-model adaptation techniques such as mid-training and reasoning self-training."
+        ]
+      }
+    },
+    {
+      "arxiv_id": "2611.39745v1",
+      "arxiv_id_base": "2611.39745",
+      "authors": [
+        "Yongchang Gao",
+        "Shihao Zou",
+        "Linxia Xiao",
+        "Daiyan Li",
+        "Qingqing Zheng",
+        "Weixin Si"
+      ],
+      "categories": [
+        "cs.LG",
+        "cs.AI"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2611.39745v1",
+        "pdf": "https://arxiv.org/pdf/2611.39745v1"
+      },
+      "published_date": "2026-11-29",
+      "summary": {
+        "arxiv_id_base": "2611.39745",
+        "categories": [
+          "cs.LG",
+          "cs.AI"
+        ],
+        "data_scale": {
+          "channels": 18.0,
+          "datasets": [
+            "OpenBMI",
+            "BCI IV 2a",
+            "BCI IV 2b",
+            "CHB-MIT",
+            "Private Clinical Cohort"
+          ],
+          "eeg_hours": 56.29,
+          "subjects": 43.0
+        },
+        "detailed_summary": "The paper proposes SpikeEEGNet, an SNN-based framework that utilizes a self-supervised spike-driven masked autoencoder (SMAE) to learn robust spatiotemporal representations from unlabeled EEG data. Unlike traditional ANNs, it employs discrete spike-driven communication and tube-masking for reconstruction, significantly reducing inference latency and energy consumption. The model's effectiveness is demonstrated across motor-imagery benchmarks and early seizure prediction, achieving SOTA accuracy on OpenBMI and high AUROC on a private clinical cohort.",
+        "evaluation": {
+          "benchmarks": [
+            "OpenBMI",
+            "BCI IV 2a",
+            "BCI IV 2b",
+            "CHB-MIT"
+          ],
+          "headline_results": [
+            "76.8% accuracy on OpenBMI",
+            "0.734 AUROC on private seizure prediction cohort",
+            "19.9 microseconds inference latency"
+          ],
+          "tasks": [
+            "Motor Imagery Classification",
+            "Early Seizure Prediction"
+          ]
+        },
+        "key_points": [
+          "New EEG foundation model: SpikeEEGNet uses a spiking neural network (SNN) architecture with a masked autoencoder pretraining scheme to align with biological neural activity.",
+          "Achieves SOTA accuracy of 76.8% on OpenBMI and an ultra-low inference latency of 19.9 microseconds, which is less than 10% of recent Transformer-based ANNs.",
+          "Demonstrates clinical utility in early seizure prediction on a private cohort, reaching an AUROC of 0.734."
+        ],
+        "limitations": [
+          "Performance advantage magnitude varies across different datasets and evaluation protocols.",
+          "SNNs generally face challenges with sparse spike representations constraining feature expressiveness.",
+          "Evaluation on seizure prediction relies partly on a private clinical cohort, limiting external reproducibility."
+        ],
+        "method": {
+          "architecture": "Hierarchical spike-driven convolutional encoder with NILIF neurons and a linear decoder.",
+          "finetuning": "Supervised fine-tuning using label-smoothed cross-entropy for downstream tasks.",
+          "objective": "Masked reconstruction using tube-masking and MSE loss for pretraining; cross-entropy for fine-tuning.",
+          "pretraining": "Self-supervised spike-driven masked autoencoder (SMAE) on unlabeled EEG data."
+        },
+        "notes": "{\"chars\": 37505, \"error\": null, \"pages\": 7, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8048;max_tokens=8000",
+        "one_liner": "A biologically inspired SNN framework using a spike-driven masked autoencoder for energy-efficient EEG representation learning.",
+        "open_source": {
+          "code_url": null,
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "new_model",
+        "published_date": "2026-11-29",
+        "tags": {
+          "backbone": [],
+          "objective": [
+            "masked-reconstruction"
+          ],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [
+            "time-patch"
+          ],
+          "topology": []
+        },
+        "title": "SpikeEEGNet: Spike-Driven Masked Autoencoder for Efficient EEG Modeling",
+        "unique_contribution": "Introduces a self-supervised spike-driven masked autoencoder (SMAE) pretraining paradigm for Spiking Neural Networks to enhance EEG feature expressiveness while maintaining ultra-low latency.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "SpikeEEGNet: Spike-Driven Masked Autoencoder for Efficient EEG Modeling",
+      "triage": {
+        "confidence": 0.9,
+        "decision": "accept",
+        "reasons": [
+          "proposes a self-supervised spike-driven masked autoencoder (SMAE) pretraining paradigm",
+          "aims to learn robust spatiotemporal representations from unlabeled data for downstream fine-tuning",
+          "demonstrates transferability across diverse EEG tasks including motor-imagery and seizure prediction"
+        ]
+      }
+    },
+    {
+      "arxiv_id": "2611.39805v1",
+      "arxiv_id_base": "2611.39805",
+      "authors": [
+        "Yaojun Hu",
+        "Chunlai Dong",
+        "Chen Zhang",
+        "Xuetian Gao",
+        "Ruijian Xu",
+        "Yuxiang Cai",
+        "Haochao Ying",
+        "Jian Wu",
+        "Jintai Chen"
+      ],
+      "categories": [
+        "cs.LG"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2611.39805v1",
+        "pdf": "https://arxiv.org/pdf/2611.39805v1"
+      },
+      "published_date": "2026-11-29",
+      "summary": null,
+      "summary_failed_reason": "llm_other:InternalServerError",
+      "title": "UniEQA: Benchmarking Hierarchical EEG Understanding through a Unified Question-Answering Formulation",
+      "triage": {
+        "confidence": 1.0,
+        "decision": "accept",
+        "reasons": [
+          "Introduces UniEQA, a benchmark specifically designed to evaluate EEG foundation models and EEG-language models.",
+          "Focuses on creating a unified evaluation framework for transferable EEG representations across 14 public datasets.",
+          "Analyzes zero-shot performance and supervised adaptation of signal-native EEG-language models."
+        ]
+      }
     }
   ],
   "stats": {
-    "accepted": 24,
-    "candidates": 48,
-    "summarized": 24
+    "accepted": 29,
+    "candidates": 61,
+    "summarized": 28
   },
   "top_picks": [
+    "2611.37346",
+    "2611.36759",
     "2611.31320",
     "2611.31171",
-    "2611.29364",
-    "2611.28856",
-    "2611.17031"
+    "2611.29364"
   ]
 }

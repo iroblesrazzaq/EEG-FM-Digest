@@ -1,0 +1,49 @@
+{
+  "featured_paper_id": null,
+  "month": "2026-12",
+  "papers": [
+    {
+      "arxiv_id": "2612.03068v1",
+      "arxiv_id_base": "2612.03068",
+      "authors": [
+        "Zi Liang",
+        "Haibo He",
+        "Peng Hu",
+        "Lian Li",
+        "Yisu Dong",
+        "Zebang Cheng",
+        "Qiang Lu",
+        "Biqing Huang",
+        "Nan Lin"
+      ],
+      "categories": [
+        "cs.LG",
+        "cs.CV",
+        "eess.SP"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2612.03068v1",
+        "pdf": "https://arxiv.org/pdf/2612.03068v1"
+      },
+      "published_date": "2026-12-02",
+      "summary": null,
+      "summary_failed_reason": "llm_other:InternalServerError",
+      "title": "Strong EEG Decoding without EEG-Specific Pretraining: A Simple Reversible Interface for Vision Backbones",
+      "triage": {
+        "confidence": 0.9,
+        "decision": "accept",
+        "reasons": [
+          "EEG is the central modality of the study.",
+          "The paper explicitly benchmarks and evaluates the added value of EEG-specific foundation models compared to cross-modal vision backbones.",
+          "It frames the work as a baseline for EEG foundation-model performance across 12 downstream benchmarks."
+        ]
+      }
+    }
+  ],
+  "stats": {
+    "accepted": 1,
+    "candidates": 3,
+    "summarized": 0
+  },
+  "top_picks": []
+}
