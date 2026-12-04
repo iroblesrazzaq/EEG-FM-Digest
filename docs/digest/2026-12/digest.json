@@ -1,11 +1,22 @@
 {
   "featured_paper": null,
   "month": "2026-12",
-  "sections": [],
+  "sections": [
+    {
+      "paper_ids": [
+        "2612.04233",
+        "2612.05228"
+      ],
+      "title": "benchmark"
+    }
+  ],
   "stats": {
-    "accepted": 1,
-    "candidates": 3,
-    "summarized": 0
+    "accepted": 3,
+    "candidates": 5,
+    "summarized": 2
   },
-  "top_picks": []
+  "top_picks": [
+    "2612.05228",
+    "2612.04233"
+  ]
 }

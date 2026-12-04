@@ -38,12 +38,233 @@
           "It frames the work as a baseline for EEG foundation-model performance across 12 downstream benchmarks."
         ]
       }
+    },
+    {
+      "arxiv_id": "2612.04233v1",
+      "arxiv_id_base": "2612.04233",
+      "authors": [
+        "Jiansheng Niu",
+        "Maurice Abou Jaoude",
+        "Aravind Ravi",
+        "Taha Morshedzadeh",
+        "Nicolas Florez Torres",
+        "David Marcel Baum",
+        "Christopher Aimone"
+      ],
+      "categories": [
+        "cs.LG"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2612.04233v1",
+        "pdf": "https://arxiv.org/pdf/2612.04233v1"
+      },
+      "published_date": "2026-12-02",
+      "summary": {
+        "arxiv_id_base": "2612.04233",
+        "categories": [
+          "cs.LG"
+        ],
+        "data_scale": {
+          "channels": 4.0,
+          "datasets": [
+            "Meditation",
+            "Sleep"
+          ],
+          "eeg_hours": 50894.0,
+          "subjects": null
+        },
+        "detailed_summary": "The paper evaluates three pretraining objectives—Masked Autoencoding (MAE), Autoregressive prediction (AR), and Subject-Level Contrastive Learning (SLCL)—using a shared VQ-tokenizer and GPT-2 backbone on 50,894 hours of consumer EEG. It finds that MAE provides the most general-purpose representations, while AR and SLCL specialize in temporal prediction and subject-specific identification, respectively. Through layer-wise feature erasure, the authors demonstrate that pretraining adds task-relevant information beyond classical EEG features, with the emergence of these gains varying by objective across model depth.",
+        "evaluation": {
+          "benchmarks": [
+            "Consumer EEG dataset",
+            "TUAB",
+            "TUEV"
+          ],
+          "headline_results": [
+            "MAE performed best on 6 of 8 tasks",
+            "SLCL led in ISV",
+            "AR led in SOTP"
+          ],
+          "tasks": [
+            "Sleep staging",
+            "Hori staging",
+            "Age regression",
+            "Gender classification",
+            "Inter-subject variability (ISV)",
+            "Sleep-onset trajectory prediction (SOTP)",
+            "TUAB",
+            "TUEV"
+          ]
+        },
+        "key_points": [
+          "Benchmark study on EEG foundation models: compares MAE, AR, and SLCL objectives using a shared 306M-parameter GPT-2 backbone.",
+          "MAE emerges as the most broadly useful objective across eight downstream tasks, whereas SLCL excels specifically at inter-subject variability (ISV).",
+          "Layer-wise analysis shows that pretraining gains beyond classical EEG features emerge at different depths: early for SLCL, middle for MAE, and late for AR."
+        ],
+        "limitations": [
+          "SLCL performance falls below an untrained network on two downstream tasks.",
+          "The study uses a fixed four-channel montage for consumer EEG, which may limit generalizability to other layouts.",
+          "External evaluation on TUAB/TUEV required approximating the Muse layout, which might introduce artifacts."
+        ],
+        "method": {
+          "architecture": "Two-stage framework: a frozen vector-quantized (VQ) tokenizer followed by a 306M-parameter GPT-2 backbone.",
+          "finetuning": "Evaluated via linear probing and rank-8 LoRA fine-tuning.",
+          "objective": "Compared three objectives: Masked Autoencoding (MAE) for token reconstruction, Autoregressive (AR) next-token prediction, and Subject-Level Contrastive Learning (SLCL) for participant alignment.",
+          "pretraining": "Pretrained on 50,894 hours of consumer EEG for 50 epochs using AdamW."
+        },
+        "notes": "{\"chars\": 64218, \"error\": null, \"pages\": 18, \"tool\": \"pymupdf\"};input_mode=fulltext;prompt_tokens=7947",
+        "one_liner": "A controlled empirical study comparing masked autoencoding, autoregressive prediction, and subject-level contrastive learning as pretraining objectives for EEG foundation models.",
+        "open_source": {
+          "code_url": null,
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "benchmark",
+        "published_date": "2026-12-02",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [
+            "masked-reconstruction",
+            "autoregressive"
+          ],
+          "paper_type": [
+            "benchmark"
+          ],
+          "tokenization": [
+            "discrete-tokens"
+          ],
+          "topology": [
+            "fixed-montage"
+          ]
+        },
+        "title": "An Empirical Comparison of Pretraining Objectives for EEG Foundation Models",
+        "unique_contribution": "Provides a controlled comparison of EEG pretraining objectives using a shared architecture and dataset, revealing how different objectives shape the distribution of task capabilities across model layers.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "An Empirical Comparison of Pretraining Objectives for EEG Foundation Models",
+      "triage": {
+        "confidence": 1.0,
+        "decision": "accept",
+        "reasons": [
+          "Explicitly focuses on 'EEG foundation models' in the title and abstract.",
+          "Compares multiple pretraining objectives (MAE, AR, SLCL) for creating reusable EEG representations.",
+          "Utilizes a large-scale pretraining dataset (50,894 hours) and evaluates performance across eight downstream tasks."
+        ]
+      }
+    },
+    {
+      "arxiv_id": "2612.05228v1",
+      "arxiv_id_base": "2612.05228",
+      "authors": [
+        "Jasmeet Singh Bindra",
+        "Siddharth Panwar"
+      ],
+      "categories": [
+        "eess.SP"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2612.05228v1",
+        "pdf": "https://arxiv.org/pdf/2612.05228v1"
+      },
+      "published_date": "2026-12-03",
+      "summary": {
+        "arxiv_id_base": "2612.05228",
+        "categories": [
+          "eess.SP"
+        ],
+        "data_scale": {
+          "channels": 19.0,
+          "datasets": [
+            "TDBRAIN",
+            "Malaysia cohort",
+            "China cohort",
+            "USA cohort"
+          ],
+          "eeg_hours": null,
+          "subjects": 968.0
+        },
+        "detailed_summary": "The paper evaluates seven EEG foundation models and 14 baselines across psychiatric classification tasks using the TDBRAIN dataset and three external cohorts from Malaysia, China, and the US. It investigates whether high case-control accuracy translates to differential diagnosis, rTMS prognosis, and zero-shot cross-site transfer. Results demonstrate that while some models achieve high internal AUROC, they fail on clinical specificity tasks and exhibit poor external generalization, with LaBraM showing the most robust but modest transfer.",
+        "evaluation": {
+          "benchmarks": [
+            "TDBRAIN release 3.1",
+            "External multi-site cohorts"
+          ],
+          "headline_results": [
+            "Internal MDD AUROC up to 0.923 (Riemannian) and 0.843 (REVE)",
+            "Within-clinic tasks performed near chance (0.427-0.591 AUROC)",
+            "LaBraM achieved the best mean external AUROC of 0.638"
+          ],
+          "tasks": [
+            "MDD/ADHD case-control classification",
+            "Differential diagnosis",
+            "rTMS prognosis",
+            "Zero-shot cross-site transfer"
+          ]
+        },
+        "key_points": [
+          "Benchmark of EEG foundation models: Evaluates 7 FMs and 14 baselines across 968 participants for psychiatric classification and cross-site transfer.",
+          "Reveals clinical specificity gaps: Models achieving high case-control AUROC performed near chance on differential diagnosis and rTMS prognosis tasks.",
+          "Cross-site generalization: Internal performance rankings poorly predict external transfer, though LaBraM showed the most stable zero-shot performance."
+        ],
+        "limitations": [
+          "High single-center accuracy may reflect non-biological shortcuts like demographic skew or scanner signatures.",
+          "Internal cross-validation performance does not reliably predict zero-shot generalization.",
+          "Poor performance on within-clinic differential diagnosis and rTMS prognosis tasks.",
+          "External generalization remains modest even for the best-performing foundation models."
+        ],
+        "method": {
+          "architecture": "Evaluation of Transformer-based FMs (LaBraM, EEGPT, REVE, CBraMod, EEGMamba, LUNA, SingLEM) and baselines (Riemannian geometry, EEGNet).",
+          "finetuning": "Subject-disjoint cross-validation for internal tasks; zero-shot and transductive transfer for external cohorts.",
+          "objective": "Benchmarking existing pretrained models via fine-tuning and linear probing on psychiatric classification tasks.",
+          "pretraining": "Existing pretrained EEG foundation models."
+        },
+        "notes": "{\"chars\": 78253, \"error\": null, \"pages\": 14, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8147;max_tokens=8000",
+        "one_liner": "A comprehensive benchmark of 21 EEG classifiers, including 7 foundation models, revealing that high single-center psychiatric accuracy often stems from cohort shortcuts rather than clinical specificity.",
+        "open_source": {
+          "code_url": null,
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "benchmark",
+        "published_date": "2026-12-03",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [],
+          "paper_type": [
+            "benchmark"
+          ],
+          "tokenization": [],
+          "topology": []
+        },
+        "title": "Evaluating Resting-State EEG Foundation Models for Psychiatric Classification: Clinical Specificity, Cohort Composition, and Zero-Shot Cross-Site Transfer",
+        "unique_contribution": "Demonstrates that high single-center performance in psychiatric EEG-FM classification is often driven by cohort-composition shortcuts rather than clinically relevant biomarkers.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "Evaluating Resting-State EEG Foundation Models for Psychiatric Classification: Clinical Specificity, Cohort Composition, and Zero-Shot Cross-Site Transfer",
+      "triage": {
+        "confidence": 1.0,
+        "decision": "accept",
+        "reasons": [
+          "Explicitly evaluates seven EEG foundation models across multiple psychiatric classification tasks.",
+          "Focuses on benchmarking and zero-shot cross-site transfer of pretrained EEG representations.",
+          "EEG is the central modality and the paper fits the EEG-FM ecosystem criteria for evaluation and benchmarking."
+        ]
+      }
     }
   ],
   "stats": {
-    "accepted": 1,
-    "candidates": 3,
-    "summarized": 0
+    "accepted": 3,
+    "candidates": 5,
+    "summarized": 2
   },
-  "top_picks": []
+  "top_picks": [
+    "2612.05228",
+    "2612.04233"
+  ]
 }

@@ -3016,8 +3016,73 @@
         "pdf": "https://arxiv.org/pdf/2611.39805v1"
       },
       "published_date": "2026-11-29",
-      "summary": null,
-      "summary_failed_reason": "llm_other:InternalServerError",
+      "summary": {
+        "arxiv_id_base": "2611.39805",
+        "categories": [
+          "cs.LG"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "14 public datasets"
+          ],
+          "eeg_hours": null,
+          "subjects": null
+        },
+        "detailed_summary": "The paper introduces UniEQA, a benchmark that casts diverse EEG targets into a common QA framework to enable fine-grained comparison across domains. It organizes 14 public datasets into six task families across three abstraction levels (Observation, Translation, and Interpretation), totaling 1.52M QA pairs. Experiments with EEG-language and vision-language models show that while zero-shot performance is limited, supervised adaptation yields significant gains.",
+        "evaluation": {
+          "benchmarks": [
+            "UniEQA"
+          ],
+          "headline_results": [
+            "GLM-Edge-V2 achieved 79.04% closed accuracy on the benchmark."
+          ],
+          "tasks": [
+            "Observation",
+            "Translation",
+            "Interpretation"
+          ]
+        },
+        "key_points": [
+          "Benchmark for EEG understanding: UniEQA provides a unified QA framework integrating 14 public datasets into 1.52M pairs over 575K EEG segments.",
+          "Hierarchical evaluation: Organizes tasks into Observation, Translation, and Interpretation levels to diagnose specific model capabilities.",
+          "Performance insights: Reveals limited zero-shot capabilities of current EEG-language models but substantial improvements via supervised adaptation."
+        ],
+        "limitations": [
+          "Limited zero-shot performance of current EEG-language models.",
+          "Significant reliance on supervised adaptation for substantial performance gains.",
+          "Potential for factual errors in generated open-ended answers.",
+          "Textual predictability in some question-answer pairs."
+        ],
+        "method": {
+          "architecture": "Unified QA formulation using a three-level hierarchy (Observation, Translation, Interpretation) across 6 task families.",
+          "finetuning": "Supervised adaptation of EEG-language and vision-language models.",
+          "objective": "Evaluating EEG understanding via closed-ended and open-ended question answering.",
+          "pretraining": null
+        },
+        "notes": "{\"chars\": 75572, \"error\": null, \"pages\": 12, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8028;max_tokens=8000",
+        "one_liner": "A unified question-answering benchmark for evaluating hierarchical EEG understanding across diverse datasets and abstraction levels.",
+        "open_source": {
+          "code_url": null,
+          "license": "To be released",
+          "weights_url": null
+        },
+        "paper_type": "benchmark",
+        "published_date": "2026-11-29",
+        "tags": {
+          "backbone": [],
+          "objective": [],
+          "paper_type": [
+            "benchmark"
+          ],
+          "tokenization": [],
+          "topology": []
+        },
+        "title": "UniEQA: Benchmarking Hierarchical EEG Understanding through a Unified Question-Answering Formulation",
+        "unique_contribution": "Formulates heterogeneous EEG understanding as a unified QA task organized by a three-level signal-to-answer abstraction hierarchy.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
       "title": "UniEQA: Benchmarking Hierarchical EEG Understanding through a Unified Question-Answering Formulation",
       "triage": {
         "confidence": 1.0,
@@ -3033,13 +3098,13 @@
   "stats": {
     "accepted": 29,
     "candidates": 61,
-    "summarized": 28
+    "summarized": 29
   },
   "top_picks": [
+    "2611.39805",
     "2611.37346",
     "2611.36759",
     "2611.31320",
-    "2611.31171",
-    "2611.29364"
+    "2611.31171"
   ]
 }
