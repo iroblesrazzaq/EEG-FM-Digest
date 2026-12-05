@@ -1,12 +1,11 @@
 {
   "affected_months": [
-    "2026-11",
     "2026-12"
   ],
-  "last_query_end_utc": "2026-12-04T18:52:48Z",
-  "last_success_utc": "2026-12-04T18:52:48Z",
-  "papers_accepted": 3,
-  "papers_fetched": 2,
-  "run_id": "2026-12-04T18:52:48Z",
+  "last_query_end_utc": "2026-12-05T18:42:44Z",
+  "last_success_utc": "2026-12-05T18:42:44Z",
+  "papers_accepted": 0,
+  "papers_fetched": 0,
+  "run_id": "2026-12-05T18:42:44Z",
   "version": 1
 }
