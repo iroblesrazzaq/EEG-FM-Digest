@@ -8,15 +8,22 @@
         "2612.05228"
       ],
       "title": "benchmark"
+    },
+    {
+      "paper_ids": [
+        "2612.03068"
+      ],
+      "title": "method"
     }
   ],
   "stats": {
     "accepted": 3,
     "candidates": 5,
-    "summarized": 2
+    "summarized": 3
   },
   "top_picks": [
     "2612.05228",
-    "2612.04233"
+    "2612.04233",
+    "2612.03068"
   ]
 }

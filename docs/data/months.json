@@ -8,11 +8,11 @@
       "json_path": "digest/2026-12/papers.json",
       "month": "2026-12",
       "month_label": "December 2026",
-      "month_rev": "ff72dee3dfe24366",
+      "month_rev": "99b705ecee41277c",
       "stats": {
         "accepted": 3,
         "candidates": 5,
-        "summarized": 2
+        "summarized": 3
       }
     },
     {

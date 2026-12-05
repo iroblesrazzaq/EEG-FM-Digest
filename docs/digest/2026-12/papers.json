@@ -26,8 +26,93 @@
         "pdf": "https://arxiv.org/pdf/2612.03068v1"
       },
       "published_date": "2026-12-02",
-      "summary": null,
-      "summary_failed_reason": "llm_other:InternalServerError",
+      "summary": {
+        "arxiv_id_base": "2612.03068",
+        "categories": [
+          "cs.LG",
+          "cs.CV",
+          "eess.SP"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "TUAB",
+            "TUEV",
+            "ISRUC",
+            "HMC",
+            "FACED",
+            "SEED-V",
+            "PhysioNet-MI",
+            "SHU-MI",
+            "BCIC2020-3",
+            "Mumtaz2016",
+            "MentalArithmetic",
+            "CHB-MIT"
+          ],
+          "eeg_hours": null,
+          "subjects": null
+        },
+        "detailed_summary": "The paper proposes 'phase-interleaved temporal folding,' a bijective transformation that reshapes EEG channel-time segments into 2D tensors suitable for vision backbones. Unlike typical EEG foundation models, this approach leverages off-the-shelf ImageNet and DINOv3 weights through full fine-tuning. Evaluation across 12 benchmarks shows that a vision-pretrained ConvNeXt-Tiny outperforms the strongest existing EEG foundation models on 8 of the 12 datasets.",
+        "evaluation": {
+          "benchmarks": [
+            "12 heterogeneous EEG datasets"
+          ],
+          "headline_results": [
+            "ConvNeXt-Tiny outperformed the strongest EEG foundation model on 8 of 12 benchmarks."
+          ],
+          "tasks": [
+            "EEG decoding",
+            "Cross-modal transfer"
+          ]
+        },
+        "key_points": [
+          "New EEG decoding method: Uses a reversible temporal folding interface to map EEG data into a 2D format compatible with vision backbones.",
+          "Strong performance: A vision-pretrained ConvNeXt-Tiny exceeds the strongest published EEG foundation models on 8 of 12 heterogeneous benchmarks.",
+          "Baseline shift: Demonstrates that visual initialization and sample ordering are critical, challenging the necessity of EEG-specific pretraining for many tasks."
+        ],
+        "limitations": [
+          "Requires full fine-tuning of the backbone for optimal performance.",
+          "Performance varies across different fold factors (P).",
+          "Does not introduce a new EEG-specific pretraining objective.",
+          "Dependence on the quality of the initial vision weights."
+        ],
+        "method": {
+          "architecture": "Vision backbones (ConvNeXt-Tiny, ViT-Small, EfficientNet-B0) with a parameter-free temporal folding interface.",
+          "finetuning": "Full fine-tuning of the backbone weights on EEG data.",
+          "objective": "Supervised fine-tuning for downstream EEG decoding tasks.",
+          "pretraining": "ImageNet and DINOv3 vision pretraining."
+        },
+        "notes": "{\"chars\": 119718, \"error\": null, \"pages\": 29, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8024;max_tokens=8000",
+        "one_liner": "A parameter-free reversible interface that enables vision-pretrained backbones to achieve state-of-the-art EEG decoding without EEG-specific pretraining.",
+        "open_source": {
+          "code_url": null,
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "method",
+        "published_date": "2026-12-02",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [
+            "contrastive"
+          ],
+          "paper_type": [
+            "benchmark"
+          ],
+          "tokenization": [
+            "time-patch"
+          ],
+          "topology": [
+            "topology-agnostic"
+          ]
+        },
+        "title": "Strong EEG Decoding without EEG-Specific Pretraining: A Simple Reversible Interface for Vision Backbones",
+        "unique_contribution": "Introduces a lossless, parameter-free temporal folding interface that allows vision-pretrained models to serve as a powerful cross-modal baseline for EEG decoding.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
       "title": "Strong EEG Decoding without EEG-Specific Pretraining: A Simple Reversible Interface for Vision Backbones",
       "triage": {
         "confidence": 0.9,
@@ -261,10 +346,11 @@
   "stats": {
     "accepted": 3,
     "candidates": 5,
-    "summarized": 2
+    "summarized": 3
   },
   "top_picks": [
     "2612.05228",
-    "2612.04233"
+    "2612.04233",
+    "2612.03068"
   ]
 }
