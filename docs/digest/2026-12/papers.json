@@ -341,16 +341,224 @@
           "EEG is the central modality and the paper fits the EEG-FM ecosystem criteria for evaluation and benchmarking."
         ]
       }
+    },
+    {
+      "arxiv_id": "2612.10250v1",
+      "arxiv_id_base": "2612.10250",
+      "authors": [
+        "Junghoon Justin Park",
+        "Taeyang Lee",
+        "Kyumin Lee",
+        "Anna Jung",
+        "Yeonghyeon Park",
+        "Jiook Cha"
+      ],
+      "categories": [
+        "quant-ph"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2612.10250v1",
+        "pdf": "https://arxiv.org/pdf/2612.10250v1"
+      },
+      "published_date": "2026-12-07",
+      "summary": {
+        "arxiv_id_base": "2612.10250",
+        "categories": [
+          "quant-ph"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "PhysioNet-MI",
+            "ADFTD",
+            "MentalArithmetic"
+          ],
+          "eeg_hours": 59300.0,
+          "subjects": 17700.0
+        },
+        "detailed_summary": "The paper proposes an extended Q-DIVER framework that replaces classical MLP classification heads in EEG foundation models with a Quantum Time-series Transformer (QT-STransformer). It introduces a joint search mechanism nesting Differentiable Quantum Architecture Search (DiffQAS) within an Optuna optimization loop to automatically design task-optimal quantum circuit topologies and training hyperparameters. Evaluation on three EEG benchmarks shows that the quantum head achieves competitive performance while reducing classification-head parameters by approximately 50x.",
+        "evaluation": {
+          "benchmarks": [
+            "PhysioNet-MI",
+            "ADFTD",
+            "MentalArithmetic"
+          ],
+          "headline_results": [
+            "Competitive performance compared to classical MLP heads",
+            "Classification head parameters reduced to 2.10M (approx 50x reduction)"
+          ],
+          "tasks": [
+            "Motor Imagery",
+            "Dementia Detection",
+            "Cognitive Stress Detection"
+          ]
+        },
+        "key_points": [
+          "Method for EEG foundation model fine-tuning: replaces classical classification heads with a Quantum Time-series Transformer (QT-STransformer).",
+          "Automates quantum circuit design by nesting Differentiable Quantum Architecture Search (DiffQAS) inside an Optuna hyperparameter optimization loop.",
+          "Achieves competitive performance on three EEG benchmarks while reducing classification-head parameters by approximately 50x."
+        ],
+        "limitations": [
+          "Evaluations were conducted in noiseless simulation, lacking validation on real quantum hardware noise.",
+          "The computational cost of evaluating quantum architecture candidates remains high.",
+          "Transferability of the searched quantum circuits across different tasks is not yet established.",
+          "Inherits general EEG-FM challenges such as cross-subject generalization and heterogeneous montages."
+        ],
+        "method": {
+          "architecture": "DIVER-1 transformer backbone with a QT-STransformer quantum head.",
+          "finetuning": "End-to-end joint training of backbone and quantum head using Optuna and DiffQAS for architecture search.",
+          "objective": "Classification via cross-entropy loss.",
+          "pretraining": "Masked patch reconstruction (DIVER-1)."
+        },
+        "notes": "{\"chars\": 46639, \"error\": null, \"pages\": 8, \"tool\": \"pymupdf\"};input_mode=fulltext;prompt_tokens=7904",
+        "one_liner": "A parameter-efficient quantum classification head for EEG foundation models optimized via differentiable architecture search and hyperparameter tuning.",
+        "open_source": {
+          "code_url": null,
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "method",
+        "published_date": "2026-12-07",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [
+            "masked-reconstruction"
+          ],
+          "paper_type": [
+            "post-training"
+          ],
+          "tokenization": [],
+          "topology": []
+        },
+        "title": "Differentiable Quantum Architecture Search with Quantum Transfer Learning for Brain Foundation Model",
+        "unique_contribution": "Integrates Differentiable Quantum Architecture Search (DiffQAS) within an Optuna optimization loop to automatically design task-optimal quantum classification heads for pretrained EEG foundation models.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "Differentiable Quantum Architecture Search with Quantum Transfer Learning for Brain Foundation Model",
+      "triage": {
+        "confidence": 1.0,
+        "decision": "accept",
+        "reasons": [
+          "Explicitly targets the fine-tuning of large-scale EEG foundation models.",
+          "Focuses on the EEG-FM ecosystem by proposing a parameter-efficient quantum alternative to classical classification heads for pretrained backbones.",
+          "Utilizes and evaluates a specific EEG foundation model backbone (DIVER-1) across multiple EEG benchmarks."
+        ]
+      }
+    },
+    {
+      "arxiv_id": "2612.10634v1",
+      "arxiv_id_base": "2612.10634",
+      "authors": [
+        "Dongwook Kim",
+        "Gyutaek Oh",
+        "Hyungjin Chung",
+        "Byung-Hoon Kim"
+      ],
+      "categories": [
+        "q-bio.NC",
+        "cs.CV",
+        "cs.LG"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2612.10634v1",
+        "pdf": "https://arxiv.org/pdf/2612.10634v1"
+      },
+      "published_date": "2026-12-07",
+      "summary": {
+        "arxiv_id_base": "2612.10634",
+        "categories": [
+          "q-bio.NC",
+          "cs.CV",
+          "cs.LG"
+        ],
+        "data_scale": {
+          "channels": 20.0,
+          "datasets": [
+            "OpenNeuro"
+          ],
+          "eeg_hours": 179.0,
+          "subjects": 163.0
+        },
+        "detailed_summary": "The paper introduces NeuroSync-Bench, which consists of a source-aware preprocessing pipeline for 16 public OpenNeuro EEG-fMRI datasets and a rigorous retrieval benchmark. To prevent shortcuts, the benchmark uses bidirectional segment retrieval among non-overlapping candidates from the same run with subject-wise five-fold cross-validation. Results show that while retrieval is above chance, it remains challenging, with the LaBraM EEG foundation model achieving the highest AUROC (0.65) among tested frozen models.",
+        "evaluation": {
+          "benchmarks": [
+            "NeuroSync-Bench"
+          ],
+          "headline_results": [
+            "LaBraM (frozen) achieved 0.65 AUROC",
+            "Dual encoder (scratch) achieved 0.62-0.63 AUROC",
+            "Linear baselines achieved 0.60-0.61 AUROC"
+          ],
+          "tasks": [
+            "Bidirectional segment retrieval (EEG to fMRI and fMRI to EEG)"
+          ]
+        },
+        "key_points": [
+          "Benchmark for simultaneous EEG-fMRI: provides a curated corpus of 8 datasets (163 subjects, 179 hours) and a source-aware pipeline for harmonized ROI and EEG time series.",
+          "Leakage-aware evaluation: employs a bidirectional retrieval task with non-overlapping candidates from the same run to ensure models learn neural coupling rather than recording artifacts.",
+          "Foundation model assessment: demonstrates that the LaBraM EEG model outperforms training from scratch (0.65 AUROC), while frozen fMRI and joint models underperform on short-window retrieval."
+        ],
+        "limitations": [
+          "Frozen fMRI and joint models underperform, potentially due to tokenization windows being longer than the retrieval window.",
+          "Retrieval performance remains modest (AUROC ~0.65), suggesting cross-modal correspondence is far from solved.",
+          "Reliance on public OpenNeuro datasets which may still have inherent heterogeneity despite the harmonization pipeline."
+        ],
+        "method": {
+          "architecture": "Dual encoder for bidirectional segment retrieval",
+          "finetuning": "Training from scratch using a dual encoder",
+          "objective": "Contrastive retrieval",
+          "pretraining": "Evaluates frozen foundation models (LaBraM, CBraMod, Brain-OF, BrainLM, Brain-JEPA)"
+        },
+        "notes": "{\"chars\": 98947, \"error\": null, \"pages\": 22, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8139;max_tokens=8000",
+        "one_liner": "A leakage-aware benchmark and harmonized pipeline for evaluating cross-modal representations between simultaneous EEG and fMRI recordings.",
+        "open_source": {
+          "code_url": "To be released",
+          "license": "unknown",
+          "weights_url": null
+        },
+        "paper_type": "benchmark",
+        "published_date": "2026-12-07",
+        "tags": {
+          "backbone": [],
+          "objective": [
+            "contrastive"
+          ],
+          "paper_type": [
+            "benchmark"
+          ],
+          "tokenization": [],
+          "topology": []
+        },
+        "title": "NeuroSync-Bench: A Leakage-Aware Benchmark for Simultaneous EEG-fMRI Representation Learning",
+        "unique_contribution": "Introduces a leakage-aware retrieval protocol and a harmonized pipeline to reliably evaluate temporally specific cross-modal correspondence in simultaneous EEG-fMRI data.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "NeuroSync-Bench: A Leakage-Aware Benchmark for Simultaneous EEG-fMRI Representation Learning",
+      "triage": {
+        "confidence": 0.9,
+        "decision": "accept",
+        "reasons": [
+          "Presents NeuroSync-Bench, a benchmark specifically designed for multimodal brain representation learning involving EEG.",
+          "Explicitly evaluates the performance of five frozen foundation models, including a specific EEG model.",
+          "Focuses on the evaluation of transferable representations for cross-modal correspondence between EEG and fMRI."
+        ]
+      }
     }
   ],
   "stats": {
-    "accepted": 3,
-    "candidates": 5,
-    "summarized": 3
+    "accepted": 5,
+    "candidates": 12,
+    "summarized": 5
   },
   "top_picks": [
+    "2612.10250",
     "2612.05228",
     "2612.04233",
+    "2612.10634",
     "2612.03068"
   ]
 }
