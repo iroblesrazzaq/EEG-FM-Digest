@@ -547,18 +547,115 @@
           "Focuses on the evaluation of transferable representations for cross-modal correspondence between EEG and fMRI."
         ]
       }
+    },
+    {
+      "arxiv_id": "2612.12572v1",
+      "arxiv_id_base": "2612.12572",
+      "authors": [
+        "Baijia Yu",
+        "Kanglei Zhou",
+        "Dongyang Li",
+        "Liyuan Wang"
+      ],
+      "categories": [
+        "cs.LG"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2612.12572v1",
+        "pdf": "https://arxiv.org/pdf/2612.12572v1"
+      },
+      "published_date": "2026-12-08",
+      "summary": {
+        "arxiv_id_base": "2612.12572",
+        "categories": [
+          "cs.LG"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "BCI2a",
+            "ISRUC",
+            "HMC"
+          ],
+          "eeg_hours": null,
+          "subjects": null
+        },
+        "detailed_summary": "The paper proposes ROSA, a continual adaptation framework designed to handle temporally evolving EEG signals within a single subject. Unlike prior work focusing on cross-subject generalization, ROSA utilizes context-specific low-rank adapters, a distribution-guided router for task-free inference, and a raw-EEG-free head consolidation mechanism. Evaluation on BCI2a, ISRUC, and HMC datasets demonstrates that ROSA outperforms standard continual learning baselines by preserving chronological structure and improving stability.",
+        "evaluation": {
+          "benchmarks": [
+            "Rolling-origin benchmark"
+          ],
+          "headline_results": [
+            "Relative gains of 4.88% on BCI2a, 2.67% on ISRUC, and 1.68% on HMC over CL baselines."
+          ],
+          "tasks": [
+            "Within-subject continual adaptation"
+          ]
+        },
+        "key_points": [
+          "New adaptation method: ROSA enables pretrained EEG foundation models to continuously adapt to a single user's evolving signals over time.",
+          "Introduces a rolling-origin benchmark that preserves chronological order to realistically evaluate within-subject temporal drift.",
+          "Combines context-specific LoRAs with a lightweight router and head consolidation, achieving relative gains up to 4.88% on BCI2a."
+        ],
+        "limitations": [
+          "Relies on the availability of a high-quality pretrained EEG foundation model.",
+          "Performance gains vary across different datasets.",
+          "Requires storage of per-context class statistics for head consolidation."
+        ],
+        "method": {
+          "architecture": "Frozen pretrained EEG encoder with context-specific low-rank adapters (LoRA) and a distribution-guided soft router.",
+          "finetuning": "Continual adaptation using LoRA and head consolidation based on per-context class statistics.",
+          "objective": "Downstream classification adaptation to within-subject temporal drift.",
+          "pretraining": "Assumes a frozen pretrained EEG foundation model."
+        },
+        "notes": "{\"chars\": 97475, \"error\": null, \"pages\": 23, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8037;max_tokens=8000",
+        "one_liner": "A continual learning framework and rolling-origin benchmark for adapting pretrained EEG foundation models to within-subject temporal drift.",
+        "open_source": {
+          "code_url": null,
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "method",
+        "published_date": "2026-12-08",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [],
+          "paper_type": [
+            "post-training",
+            "benchmark"
+          ],
+          "tokenization": [],
+          "topology": []
+        },
+        "title": "From Generalization to Adaptation: Rolling-Origin Subject-Specific Continual Learning for EEG Foundation Models",
+        "unique_contribution": "Introduces a rolling-origin benchmark and the ROSA framework to enable stable, task-free continual adaptation of EEG foundation models to within-subject temporal drift.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "From Generalization to Adaptation: Rolling-Origin Subject-Specific Continual Learning for EEG Foundation Models",
+      "triage": {
+        "confidence": 1.0,
+        "decision": "accept",
+        "reasons": [
+          "Explicitly targets EEG foundation models in both the title and abstract.",
+          "Proposes ROSA, a continual adaptation framework specifically for pretrained EEG encoders.",
+          "Introduces a rolling-origin benchmark for evaluating the adaptation of EEG foundation models."
+        ]
+      }
     }
   ],
   "stats": {
-    "accepted": 5,
-    "candidates": 12,
-    "summarized": 5
+    "accepted": 6,
+    "candidates": 19,
+    "summarized": 6
   },
   "top_picks": [
+    "2612.12572",
     "2612.10250",
     "2612.05228",
     "2612.04233",
-    "2612.10634",
-    "2612.03068"
+    "2612.10634"
   ]
 }
