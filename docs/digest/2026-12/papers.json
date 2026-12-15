@@ -644,18 +644,251 @@
           "Introduces a rolling-origin benchmark for evaluating the adaptation of EEG foundation models."
         ]
       }
+    },
+    {
+      "arxiv_id": "2612.19523v1",
+      "arxiv_id_base": "2612.19523",
+      "authors": [
+        "Sarina Heshmati",
+        "Yasamin Tafakor",
+        "Omid Saghatchian",
+        "Fatemeh Shakeri"
+      ],
+      "categories": [
+        "cs.LG"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2612.19523v1",
+        "pdf": "https://arxiv.org/pdf/2612.19523v1"
+      },
+      "published_date": "2026-12-12",
+      "summary": {
+        "arxiv_id_base": "2612.19523",
+        "categories": [
+          "cs.LG"
+        ],
+        "data_scale": {
+          "channels": 22.0,
+          "datasets": [
+            "University of New Mexico",
+            "OpenNeuro ds004584"
+          ],
+          "eeg_hours": null,
+          "subjects": null
+        },
+        "detailed_summary": "The paper proposes NeuroWave, a framework that integrates representations from pretrained EEG foundation models (NeuroGPT, CBraMod, and LEAD) with handcrafted discrete wavelet transform (DWT) energy features. Unlike typical fine-tuning approaches, it utilizes these models as frozen feature extractors to distinguish Parkinson's disease (PD) patients from healthy controls. Evaluation on two resting-state EEG datasets using subject-independent splits demonstrates that hybrid representations can outperform single-source features, with Hybrid LEAD achieving 80.96% accuracy on the University of New Mexico dataset.",
+        "evaluation": {
+          "benchmarks": [
+            "University of New Mexico dataset",
+            "OpenNeuro ds004584"
+          ],
+          "headline_results": [
+            "Hybrid LEAD: 80.96% subject-disjoint accuracy on UNM dataset",
+            "Hybrid NeuroGPT: 68.82% subject-disjoint accuracy on OpenNeuro dataset"
+          ],
+          "tasks": [
+            "Parkinson's Disease detection"
+          ]
+        },
+        "key_points": [
+          "Application of EEG foundation models: A hybrid framework (NeuroWave) that fuses frozen embeddings from NeuroGPT, CBraMod, or LEAD with Symlet-4 wavelet features for PD detection.",
+          "Methodological novelty: Employs a dual-stream architecture where handcrafted time-frequency energy features complement learned spatiotemporal representations.",
+          "Evidence: Achieved up to 80.96% subject-disjoint accuracy on the University of New Mexico dataset using the Hybrid LEAD configuration."
+        ],
+        "limitations": [
+          "Small test cohorts limit conclusions about general clinical utility.",
+          "Does not establish early or prodromal PD detection capabilities.",
+          "The benefit of wavelet features varies significantly across different models and datasets.",
+          "Lack of cross-dataset transfer evaluation."
+        ],
+        "method": {
+          "architecture": "Dual-stream (Wavelet branch + Frozen FM branch) followed by 1D Conv projections, concatenation, and an MLP classifier.",
+          "finetuning": "None; encoders are used as frozen feature extractors.",
+          "objective": "Binary classification (PD vs Healthy Control).",
+          "pretraining": "Uses frozen pretrained encoders: NeuroGPT (masked reconstruction), CBraMod (temporal/inter-channel), and LEAD (contrastive)."
+        },
+        "notes": "{\"chars\": 78879, \"error\": null, \"pages\": 27, \"tool\": \"pymupdf\"};input_mode=fulltext;prompt_tokens=7946",
+        "one_liner": "A hybrid framework combining frozen EEG foundation model embeddings with wavelet-based time-frequency features for Parkinson's disease detection.",
+        "open_source": {
+          "code_url": null,
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "application",
+        "published_date": "2026-12-12",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [
+            "masked-reconstruction",
+            "contrastive"
+          ],
+          "paper_type": [
+            "benchmark"
+          ],
+          "tokenization": [],
+          "topology": [
+            "fixed-montage"
+          ]
+        },
+        "title": "NeuroWave: A Hybrid Foundation Model and Wavelet Framework for EEG-Based Parkinson's Disease Detection",
+        "unique_contribution": "Combines frozen EEG foundation model representations with multi-resolution wavelet energy features to improve the robustness of Parkinson's disease detection.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "NeuroWave: A Hybrid Foundation Model and Wavelet Framework for EEG-Based Parkinson's Disease Detection",
+      "triage": {
+        "confidence": 0.9,
+        "decision": "accept",
+        "reasons": [
+          "EEG is the primary modality used for Parkinson's disease detection.",
+          "The paper explicitly evaluates and benchmarks existing EEG foundation models (NeuroGPT, CBraMod, and LEAD).",
+          "It fits the ecosystem criteria by analyzing the utility of pretrained EEG-FM representations as frozen feature extractors."
+        ]
+      }
+    },
+    {
+      "arxiv_id": "2612.20103v1",
+      "arxiv_id_base": "2612.20103",
+      "authors": [
+        "Dingkun Liu",
+        "Zhu Chen",
+        "Zelong Yu",
+        "Yuheng Chen",
+        "Qifeng Li",
+        "Yaozhi Wen",
+        "Dongrui Wu"
+      ],
+      "categories": [
+        "cs.LG",
+        "cs.HC"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2612.20103v1",
+        "pdf": "https://arxiv.org/pdf/2612.20103v1"
+      },
+      "published_date": "2026-12-12",
+      "summary": {
+        "arxiv_id_base": "2612.20103",
+        "categories": [
+          "cs.LG",
+          "cs.HC"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "EEG-FM-Compass (13 datasets)"
+          ],
+          "eeg_hours": null,
+          "subjects": null
+        },
+        "detailed_summary": "The paper provides the first independent evaluation of the Universal Brain Model (UBM-Base), which was pretrained on five brain modalities, for EEG decoding tasks. Using the EEG-FM-Compass benchmark, the authors tested the model on 13 datasets across nine paradigms, comparing full fine-tuning and linear probing against 13 other EEG foundation models and 8 specialist decoders. Results show that UBM-Base achieves the best mean rank among EEG-FMs in both cross-subject and within-subject few-shot settings, with pretraining providing a significant boost over random initialization.",
+        "evaluation": {
+          "benchmarks": [
+            "EEG-FM-Compass"
+          ],
+          "headline_results": [
+            "UBM-Base achieved the best mean rank among 14 EEG-FMs in cross-subject (2.92) and within-subject few-shot (3.00) settings.",
+            "UBM-Base ranked 1st overall among 22 methods (mean rank 5.88)."
+          ],
+          "tasks": [
+            "EEG decoding",
+            "Cross-subject transfer",
+            "Within-subject few-shot learning"
+          ]
+        },
+        "key_points": [
+          "Benchmark study: Evaluates the Universal Brain Model (UBM-Base) on 13 EEG datasets spanning nine paradigms using the EEG-FM-Compass framework.",
+          "Superior performance: UBM-Base ranked first among 14 EEG foundation models in both cross-subject and within-subject few-shot evaluations.",
+          "Pretraining impact: Demonstrated a median gain of 10.36 percentage points in balanced accuracy for linear probing compared to a randomly initialized encoder of the same architecture."
+        ],
+        "limitations": [
+          "The advantage of UBM-Base over specialist decoders depends on the specific calibration protocol used.",
+          "Evaluation is limited to the UBM-Base checkpoint rather than the larger UBM-Large."
+        ],
+        "method": {
+          "architecture": "Shared Transformer with modality-specific input projections",
+          "finetuning": "Full fine-tuning and linear probing on 13 EEG datasets",
+          "objective": "Evaluation of pretrained UBM-Base via full fine-tuning and linear probing",
+          "pretraining": "Pretrained on five brain recording modalities (EEG, MEG, iEEG, fMRI, fNIRS)"
+        },
+        "notes": "{\"chars\": 45537, \"error\": null, \"pages\": 9, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8099;max_tokens=8000",
+        "one_liner": "A systematic evaluation of the Universal Brain Model (UBM-Base) across 13 EEG datasets using the EEG-FM-Compass benchmark, demonstrating its superior transferability compared to other EEG foundation models.",
+        "open_source": {
+          "code_url": "https://github.com/Universal-Brain-Model/EEG-FM-Compass",
+          "license": "unknown",
+          "weights_url": null
+        },
+        "paper_type": "benchmark",
+        "published_date": "2026-12-12",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [],
+          "paper_type": [
+            "benchmark"
+          ],
+          "tokenization": [],
+          "topology": []
+        },
+        "title": "An Evaluation of the Universal Brain Model on the EEG-FM-Compass Benchmark",
+        "unique_contribution": "Provides the first independent systematic evaluation of the multimodal Universal Brain Model (UBM-Base) on the EEG-FM-Compass benchmark, establishing its state-of-the-art performance among EEG foundation models.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "An Evaluation of the Universal Brain Model on the EEG-FM-Compass Benchmark",
+      "triage": {
+        "confidence": 1.0,
+        "decision": "accept",
+        "reasons": [
+          "Explicitly evaluates 14 EEG foundation models using the EEG-FM-Compass benchmark.",
+          "Focuses on the transferability of pretrained representations from the Universal Brain Model (UBM) for EEG decoding.",
+          "Employs standard foundation model evaluation techniques including linear probing and full fine-tuning."
+        ]
+      }
+    },
+    {
+      "arxiv_id": "2612.21455v1",
+      "arxiv_id_base": "2612.21455",
+      "authors": [
+        "Kanami Fukuoka",
+        "Shuntaro Suzuki",
+        "Komei Sugiura"
+      ],
+      "categories": [
+        "cs.LG"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2612.21455v1",
+        "pdf": "https://arxiv.org/pdf/2612.21455v1"
+      },
+      "published_date": "2026-12-14",
+      "summary": null,
+      "summary_failed_reason": "llm_invalid_json",
+      "title": "Making Sense of Sleep at Home: Staging Sleep on Consumer-Grade Wearables from Physiological Foundation Models",
+      "triage": {
+        "confidence": 0.9,
+        "decision": "accept",
+        "reasons": [
+          "Explicitly evaluates 'Physiological foundation models (FMs)' including a specific EEG taxonomy.",
+          "Focuses on the transferability of pretrained representations to wearable sleep staging.",
+          "Fits the ecosystem criteria for benchmarking and evaluation of EEG-FMs."
+        ]
+      }
     }
   ],
   "stats": {
-    "accepted": 6,
-    "candidates": 19,
-    "summarized": 6
+    "accepted": 9,
+    "candidates": 30,
+    "summarized": 8
   },
   "top_picks": [
+    "2612.20103",
     "2612.12572",
     "2612.10250",
     "2612.05228",
-    "2612.04233",
-    "2612.10634"
+    "2612.04233"
   ]
 }
