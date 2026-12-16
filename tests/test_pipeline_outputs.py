@@ -879,3 +879,23 @@ def test_pipeline_concurrent_triage_rate_limit_keeps_finished_work(monkeypatch, 
     # papers were cancelled instead of burning more quota.
     assert "2501.00002" in saved and "2501.00001" not in saved
     assert len(calls) <= 4
+
+
+def test_load_config_reads_triage_speed_knobs(monkeypatch):
+    from eegfm_digest.config import load_config
+
+    for name in ("LLM_TRIAGE_WORKERS", "LLM_REASONING_EFFORT_TRIAGE", "LLM_REASONING_EFFORT_SUMMARY", "LLM_TIMEOUT_SECONDS"):
+        monkeypatch.delenv(name, raising=False)
+    cfg = load_config()
+    assert (cfg.llm_triage_workers, cfg.llm_reasoning_effort_triage, cfg.llm_reasoning_effort_summary) == (1, "", "")
+    assert cfg.llm_timeout_seconds == 300.0
+
+    monkeypatch.setenv("LLM_TRIAGE_WORKERS", "4")
+    monkeypatch.setenv("LLM_REASONING_EFFORT_TRIAGE", " minimal ")
+    monkeypatch.setenv("LLM_TIMEOUT_SECONDS", "120")
+    cfg = load_config()
+    assert cfg.llm_triage_workers == 4
+    assert cfg.llm_reasoning_effort_triage == "minimal"
+    assert cfg.llm_timeout_seconds == 120.0
+    monkeypatch.setenv("LLM_TRIAGE_WORKERS", "0")
+    assert load_config().llm_triage_workers == 1
