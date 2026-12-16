@@ -142,10 +142,18 @@ jobs:
           git config user.email "${{ steps.app_token.outputs.app-slug }}[bot]@users.noreply.github.com"
           # A step-timeout kill can land mid-write; never publish truncated
           # site JSON. Keep SQLite (transactional) and drop broken docs edits.
+          # Also roll back this run's completion marks: the months they cover
+          # lost their page updates, so the next dispatch must re-render them
+          # (cheap, everything is cached in SQLite).
           if ! python scripts/check_json_files.py $(git ls-files -m -o --exclude-standard -- 'docs/*.json'); then
-            echo "::warning::invalid JSON under docs/ after interrupted run; keeping SQLite, discarding docs changes"
+            echo "::warning::invalid JSON under docs/ after interrupted run; keeping SQLite, discarding docs changes and this run's backfill progress"
             git checkout -- docs/
             git clean -fdq -- docs/
+            if git ls-files --error-unmatch data/backfill_progress.json >/dev/null 2>&1; then
+              git checkout -- data/backfill_progress.json
+            else
+              rm -f data/backfill_progress.json
+            fi
           fi
           git add -A docs/ data/digest.sqlite
           if [ -f data/backfill_progress.json ]; then git add data/backfill_progress.json; fi

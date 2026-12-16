@@ -188,3 +188,13 @@ def test_check_json_files_flags_truncated_json(tmp_path):
     assert module.main([str(good), str(tmp_path / "missing.json")]) == 0
     assert module.main([str(good), str(bad)]) == 1
     assert module.main([]) == 0
+
+
+def test_discarding_docs_also_rolls_back_backfill_progress():
+    job = next(iter(_backfill_workflow()["jobs"].values()))
+    run = next(s for s in job["steps"] if "git commit" in str(s.get("run", "")))["run"]
+    discard = run[run.index("check_json_files.py") : run.index("git add -A docs/")]
+    assert "git checkout -- docs/" in discard
+    # Months marked complete this run lost their page updates; they must rerun.
+    assert "git checkout -- data/backfill_progress.json" in discard
+    assert "rm -f data/backfill_progress.json" in discard
