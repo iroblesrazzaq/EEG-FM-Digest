@@ -27,7 +27,9 @@ Public site artifacts (GitHub Pages):
 - `docs/digest/YYYY-MM/index.html` — monthly page with paper cards
 - `docs/digest/YYYY-MM/papers.json` — monthly structured data (for debugging + future UI)
 - `docs/assets/style.css`
-- `docs/assets/site.js` (optional; search/filter enhancement)
+- `docs/assets/site.js` (search/filter and the per-modality views)
+- `docs/<modality>/index.html` — short entry URL per modality (`eeg`, `meg`, `ieeg`, `spikes`, `fmri`, `fnirs`) redirecting to `index.html?modality=<code>`
+- `docs/data/months.json` — month manifest; each row carries `modality_counts` and the featured paper's `modalities`
 - `docs/.nojekyll`
 
 ## 2) Definitions
@@ -103,7 +105,7 @@ Model output keys:
 - `decision` in `["accept", "reject", "borderline"]`
 - `confidence` in `[0,1]`
 - `reasons` (2-4 short evidence-based strings)
-- `modalities` (0-4 of `eeg|meg|ieeg|spikes|fmri|fnirs`; drives the site's modality filter). Rows written before the Brain-FM scope have no `modalities` and are treated as `["eeg"]`.
+- `modalities` (0-4 of `eeg|meg|ieeg|spikes|fmri|fnirs`; drives the site's per-modality views). Rows written before the Brain-FM scope have no `modalities` and are treated as `["eeg"]`.
 
 Persistence rule:
 - pipeline deterministically attaches `arxiv_id_base` outside model output.

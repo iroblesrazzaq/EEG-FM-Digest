@@ -8,7 +8,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any
 
-from .row_views import triage_modalities
+from .row_views import MODALITY_CODES, triage_modalities
 from .summary_attempt import site_summary_failed_reason
 
 
@@ -162,6 +162,23 @@ def resolve_featured_paper_id(
     return featured_paper_id
 
 
+def paper_row_modalities(row: dict[str, Any]) -> list[str]:
+    """Modalities of a site paper row; legacy rows (no key anywhere) are EEG."""
+    if isinstance(row.get("modalities"), list):
+        return triage_modalities({"modalities": row["modalities"]})
+    triage = row.get("triage")
+    return triage_modalities(triage if isinstance(triage, dict) else None)
+
+
+def modality_counts(papers: list[dict[str, Any]]) -> dict[str, int]:
+    """Accepted papers per modality (a multi-modal paper counts once in each)."""
+    counts = {code: 0 for code in MODALITY_CODES}
+    for row in papers:
+        for code in paper_row_modalities(row):
+            counts[code] += 1
+    return counts
+
+
 def featured_payload_from_row(featured_row: dict[str, Any] | None) -> dict[str, Any] | None:
     if not isinstance(featured_row, dict):
         return None
@@ -186,6 +203,7 @@ def featured_payload_from_row(featured_row: dict[str, Any] | None) -> dict[str, 
         "title": title,
         "one_liner": one_liner,
         "abs_url": abs_url,
+        "modalities": paper_row_modalities(featured_row),
     }
 
 
@@ -296,6 +314,7 @@ def month_manifest_item(month_dir: Path) -> dict[str, Any]:
             "accepted": accepted,
             "summarized": summarized,
         },
+        "modality_counts": modality_counts(papers),
         "empty_state": empty_state,
         "featured": featured,
     }

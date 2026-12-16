@@ -199,6 +199,55 @@ a:hover {
   color: #4e4032;
 }
 
+/* First-class modality switcher (header). */
+.modality-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.modality-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.7);
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.modality-pill:hover {
+  text-decoration: none;
+  color: var(--ink);
+  border-color: var(--line-strong);
+}
+
+.modality-pill.active {
+  background: var(--accent-deep);
+  border-color: var(--accent-deep);
+  color: #fff;
+}
+
+.modality-pill-count {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.modality-pill-count:empty {
+  display: none;
+}
+
+.modality-pill.active .modality-pill-count {
+  color: rgba(255, 255, 255, 0.8);
+}
+
 main,
 .container {
   max-width: 1120px;
@@ -427,21 +476,6 @@ button:disabled {
   border-radius: 12px;
   padding: 8px 10px 10px 10px;
   background: var(--surface);
-}
-
-.modality-filter-row .tag-filter-grid {
-  margin-top: 0;
-  margin-bottom: 10px;
-  grid-template-columns: 1fr;
-}
-
-.tag-filter-modality {
-  background: var(--accent-soft);
-  border-color: var(--line-strong);
-}
-
-.tag-filter-modality legend {
-  color: var(--accent-deep);
 }
 
 .tag-filter-paper_type {
