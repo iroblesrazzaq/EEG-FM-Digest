@@ -76,6 +76,12 @@ Implement SPEC.md using:
 - Commit pattern: outputs+SQLite in one commit (even after a hard pipeline fail), `data/last_successful_run.json` in a second commit only on pipeline success. Never amend the run log into a prior failed-pipeline commit.
 - Push uses a GitHub App token minted after the pipeline. The checkout token expires after one hour, which is shorter than a typical daily run.
 
+## Scope
+- Brain-FM digest: EEG, MEG, iEEG, spikes/calcium, fMRI, fNIRS (`modalities` on each triage row).
+- Changing `prompts/triage.md` or `schemas/triage.json` invalidates every cached triage row; re-run history with the Backfill workflow.
+- Changing `prompts/summarize.md` invalidates summaries unless the old hash is added to `COMPATIBLE_SUMMARY_PROMPT_HASHES` (only when old summaries stay valid).
+- Triage accuracy check: `python -m eegfm_digest.eval_triage score --gold tests/fixtures/triage_eval_gold_v2_brainfm.jsonl`.
+
 ## Publishing
 - docs/.nojekyll must live inside docs/ (not repo root).
 - docs/index.html should be updated on each run to link to the newest month.

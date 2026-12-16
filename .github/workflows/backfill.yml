@@ -1,0 +1,182 @@
+name: Backfill
+
+# Re-run whole months through the current retrieval + triage + summary
+# pipeline (python -m eegfm_digest.run --month M), newest month first.
+# Used for the Brain-FM expansion: the new triage prompt/schema invalidates
+# every cached triage row, so each month is re-fetched with the per-modality
+# queries and re-triaged; existing summaries stay cached (compatible prompt
+# hash), so only newly accepted papers are summarized.
+#
+# Resumable: SQLite is committed even when the time budget or a 429 stops
+# the run, and cached rows are skipped next time. Re-dispatch with the same
+# range until the summary reports no remaining months.
+on:
+  workflow_dispatch:
+    inputs:
+      start_month:
+        description: 'Oldest month to process (YYYY-MM).'
+        required: true
+        default: '2021-01'
+      end_month:
+        description: 'Newest month to process (YYYY-MM). Months run newest first.'
+        required: true
+        default: '2026-11'
+      time_budget_minutes:
+        description: 'Stop starting new months after this many minutes, leaving time to commit.'
+        required: false
+        default: '300'
+
+# Same group as Daily Digest / triage-suggestion so SQLite commits never race.
+concurrency:
+  group: digest-sqlite-write
+  cancel-in-progress: false
+
+jobs:
+  backfill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    permissions:
+      contents: write
+    steps:
+      - name: Resolve GitHub App token input
+        id: app_config
+        env:
+          DIGEST_APP_CLIENT_ID: ${{ vars.DIGEST_APP_CLIENT_ID }}
+          DIGEST_APP_ID: ${{ vars.DIGEST_APP_ID }}
+        run: |
+          set -euo pipefail
+          if [ -n "${DIGEST_APP_CLIENT_ID:-}" ]; then
+            echo "::add-mask::$DIGEST_APP_CLIENT_ID"
+            echo "mode=client-id" >> "$GITHUB_OUTPUT"
+            echo "client_id=$DIGEST_APP_CLIENT_ID" >> "$GITHUB_OUTPUT"
+          elif [ -n "${DIGEST_APP_ID:-}" ]; then
+            echo "::add-mask::$DIGEST_APP_ID"
+            echo "::warning title=Legacy GitHub App variable::Using vars.DIGEST_APP_ID with the deprecated app-id input. Rename the repository variable to DIGEST_APP_CLIENT_ID and store the GitHub App Client ID there."
+            echo "mode=app-id" >> "$GITHUB_OUTPUT"
+            echo "app_id=$DIGEST_APP_ID" >> "$GITHUB_OUTPUT"
+          else
+            echo "::error title=Missing GitHub App client ID::Set repository variable DIGEST_APP_CLIENT_ID to the GitHub App Client ID. During migration, vars.DIGEST_APP_ID is also accepted as a fallback."
+            exit 1
+          fi
+      - uses: actions/create-github-app-token@v3
+        id: app_token_client
+        if: steps.app_config.outputs.mode == 'client-id'
+        with:
+          client-id: ${{ steps.app_config.outputs.client_id }}
+          private-key: ${{ secrets.DIGEST_APP_PRIVATE_KEY }}
+      - uses: actions/create-github-app-token@v3
+        id: app_token_legacy
+        if: steps.app_config.outputs.mode == 'app-id'
+        with:
+          app-id: ${{ steps.app_config.outputs.app_id }}
+          private-key: ${{ secrets.DIGEST_APP_PRIVATE_KEY }}
+      - name: Select GitHub App token
+        id: app_token
+        env:
+          TOKEN_CLIENT: ${{ steps.app_token_client.outputs.token }}
+          TOKEN_LEGACY: ${{ steps.app_token_legacy.outputs.token }}
+          APP_SLUG_CLIENT: ${{ steps.app_token_client.outputs.app-slug }}
+          APP_SLUG_LEGACY: ${{ steps.app_token_legacy.outputs.app-slug }}
+        run: |
+          set -euo pipefail
+          token="${TOKEN_CLIENT:-${TOKEN_LEGACY:-}}"
+          app_slug="${APP_SLUG_CLIENT:-${APP_SLUG_LEGACY:-}}"
+          if [ -z "$token" ] || [ -z "$app_slug" ]; then
+            echo "::error title=GitHub App token was not created::The token action did not return token/app-slug outputs."
+            exit 1
+          fi
+          echo "::add-mask::$token"
+          echo "token=$token" >> "$GITHUB_OUTPUT"
+          echo "app-slug=$app_slug" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v6
+        with:
+          token: ${{ steps.app_token.outputs.token }}
+          fetch-depth: 0
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: pip install -e .
+
+      - name: Backfill months
+        id: pipeline
+        # Inputs via env (script-injection hardening, as in daily-digest.yml).
+        env:
+          LLM_PROVIDER: google
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL_TRIAGE: gemma-4-31b-it
+          GEMINI_MODEL_SUMMARY: gemma-4-31b-it
+          # Gemma free tier: ~16k input tokens/min. A triage prompt is ~2k
+          # tokens, so ~8s spacing keeps triage under the cap; summaries keep
+          # the daily job's caps and 45s spacing.
+          LLM_TRIAGE_SLEEP_SECONDS: "8"
+          SUMMARY_MAX_INPUT_TOKENS: "8000"
+          SUMMARY_EXCERPT_CHARS: "8000"
+          TEXT_HEAD_CHARS: "24000"
+          TEXT_TAIL_CHARS: "2000"
+          LLM_MAX_OUTPUT_TOKENS_SUMMARY: "2048"
+          LLM_CALL_SLEEP_SECONDS: "45"
+          LLM_RATE_LIMIT_RETRIES: "8"
+          LLM_RATE_LIMIT_BACKOFF_SECONDS: "5"
+          LLM_RATE_LIMIT_MAX_SLEEP_SECONDS: "90"
+          ARXIV_RETRIES: "4"
+          ARXIV_RETRY_BACKOFF_SECONDS: "3"
+          INPUT_START: ${{ inputs.start_month }}
+          INPUT_END: ${{ inputs.end_month }}
+          INPUT_BUDGET: ${{ inputs.time_budget_minutes }}
+        run: python scripts/backfill_months.py --start "$INPUT_START" --end "$INPUT_END" --budget-minutes "${INPUT_BUDGET:-300}"
+
+      - name: Commit outputs
+        # Commit partial progress even when the budget, a 429, or an arXiv
+        # outage stopped the loop; the next dispatch resumes from cache.
+        if: ${{ !cancelled() }}
+        run: |
+          set -euo pipefail
+          git config user.name "eeg-fm-daily-digest[bot]"
+          git config user.email "${{ steps.app_token.outputs.app-slug }}[bot]@users.noreply.github.com"
+          git add -A docs/ data/digest.sqlite
+          if [ -f data/backfill_progress.json ]; then git add data/backfill_progress.json; fi
+          if git diff --staged --quiet; then
+            echo "no output changes"
+          else
+            git commit -m "auto: backfill ${INPUT_END}..${INPUT_START} $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          fi
+        env:
+          INPUT_START: ${{ inputs.start_month }}
+          INPUT_END: ${{ inputs.end_month }}
+
+      # Installation tokens last 1 hour. The pipeline often runs longer than
+      # that, so the token persisted by actions/checkout is expired by the time
+      # we push (git pull: "could not read Username"). Mint a new one here.
+      - uses: actions/create-github-app-token@v3
+        id: push_token_client
+        if: ${{ !cancelled() && steps.app_config.outputs.mode == 'client-id' }}
+        with:
+          client-id: ${{ steps.app_config.outputs.client_id }}
+          private-key: ${{ secrets.DIGEST_APP_PRIVATE_KEY }}
+      - uses: actions/create-github-app-token@v3
+        id: push_token_legacy
+        if: ${{ !cancelled() && steps.app_config.outputs.mode == 'app-id' }}
+        with:
+          app-id: ${{ steps.app_config.outputs.app_id }}
+          private-key: ${{ secrets.DIGEST_APP_PRIVATE_KEY }}
+      - name: Select fresh GitHub App token for push
+        id: push_token
+        if: ${{ !cancelled() }}
+        env:
+          TOKEN_CLIENT: ${{ steps.push_token_client.outputs.token }}
+          TOKEN_LEGACY: ${{ steps.push_token_legacy.outputs.token }}
+        run: |
+          set -euo pipefail
+          token="${TOKEN_CLIENT:-${TOKEN_LEGACY:-}}"
+          if [ -z "$token" ]; then
+            echo "::error title=GitHub App token was not refreshed::Push needs a new installation token because the checkout token expires after 1 hour."
+            exit 1
+          fi
+          echo "::add-mask::$token"
+          echo "token=$token" >> "$GITHUB_OUTPUT"
+
+      - name: Push
+        if: ${{ !cancelled() }}
+        env:
+          GIT_TOKEN: ${{ steps.push_token.outputs.token }}
+        run: bash scripts/push_with_fresh_token.sh "${GITHUB_REF_NAME}"

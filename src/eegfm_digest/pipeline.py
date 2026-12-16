@@ -780,6 +780,10 @@ def run_month(
                             updated_at_source=str(paper.get("updated", "")).strip() or None,
                         ),
                     )
+                    # Pace real LLM calls (not cache hits) under provider
+                    # tokens-per-minute limits instead of riding 429 backoff.
+                    if cfg.llm_triage_sleep_seconds > 0:
+                        time.sleep(cfg.llm_triage_sleep_seconds)
                 triage_rows.append(normalize_triage_row(arxiv_id_base, result_raw))
             except Exception as exc:
                 if isinstance(exc, LLMRateLimitError):
