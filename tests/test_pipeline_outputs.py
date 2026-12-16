@@ -732,3 +732,150 @@ def test_pipeline_no_pdf_skips_summary(monkeypatch, tmp_path):
     assert stats.accepted == 1
     assert stats.summarized == 0
     assert stats.summary_failures == 1
+
+
+def _triage_only_cfg(tmp_path, **overrides) -> Config:
+    values = dict(
+        llm_model_triage="triage-model",
+        llm_model_summary="summary-model",
+        output_dir=tmp_path / "outputs",
+        data_dir=tmp_path / "data",
+        docs_dir=tmp_path / "docs",
+        max_candidates=50,
+        max_accepted=50,
+        arxiv_rate_limit_seconds=0.0,
+        pdf_rate_limit_seconds=0.0,
+    )
+    values.update(overrides)
+    return Config(**values)
+
+
+def _patch_triage_env(monkeypatch, candidates):
+    monkeypatch.setattr("eegfm_digest.pipeline.fetch_month_candidates", lambda *_a, **_k: candidates)
+    monkeypatch.setattr("eegfm_digest.pipeline.load_api_key", lambda *_a, **_k: "test-key")
+
+    class DummyLMCall:
+        def close(self):  # noqa: ANN201
+            return None
+
+    monkeypatch.setattr("eegfm_digest.pipeline.build_llm_call", lambda *_a, **_k: DummyLMCall())
+
+
+def _reject(paper):
+    return {
+        "arxiv_id_base": paper["arxiv_id_base"],
+        "decision": "reject",
+        "confidence": 0.1,
+        "reasons": ["r1", "r2"],
+    }
+
+
+def test_pipeline_triage_runs_llm_calls_concurrently(monkeypatch, tmp_path):
+    import threading
+
+    candidates = [
+        _candidate(f"2501.0000{i}", f"2025-01-0{i}T00:00:00Z", f"Paper {i}") for i in range(1, 7)
+    ]
+    _patch_triage_env(monkeypatch, candidates)
+    # Three calls must be in flight at once to get past the barrier; a
+    # sequential loop would time out here.
+    barrier = threading.Barrier(3, timeout=10)
+    main_thread = threading.get_ident()
+    call_threads: set[int] = set()
+
+    def fake_triage_paper(paper, *_args, **_kwargs):  # noqa: ANN001
+        call_threads.add(threading.get_ident())
+        barrier.wait()
+        if paper["arxiv_id_base"] == "2501.00004":
+            raise RuntimeError("bad output")
+        return _reject(paper)
+
+    monkeypatch.setattr("eegfm_digest.pipeline.triage_paper", fake_triage_paper)
+    upsert_threads: set[int] = set()
+    from eegfm_digest.db import DigestDB
+
+    original_upsert = DigestDB.upsert_triage
+
+    def recording_upsert(self, *args, **kwargs):  # noqa: ANN001
+        upsert_threads.add(threading.get_ident())
+        return original_upsert(self, *args, **kwargs)
+
+    monkeypatch.setattr(DigestDB, "upsert_triage", recording_upsert)
+
+    stats = run_month(_triage_only_cfg(tmp_path, llm_triage_workers=3), "2025-01", no_pdf=True, no_site=True)
+
+    assert len(call_threads) == 3 and main_thread not in call_threads
+    # SQLite writes stay on the calling thread (one connection, commit per upsert).
+    assert upsert_threads == {main_thread}
+    assert stats.triage_failures == 1
+    assert stats.failed_triage_ids == ("2501.00004",)
+    rows = _read_jsonl(tmp_path / "outputs" / "2025-01" / "triage.jsonl")
+    assert [r["arxiv_id_base"] for r in rows] == [
+        "2501.00001",
+        "2501.00002",
+        "2501.00003",
+        "2501.00005",
+        "2501.00006",
+    ]
+    conn = sqlite3.connect(tmp_path / "data" / "digest.sqlite")
+    try:
+        assert conn.execute("SELECT COUNT(*) FROM triage").fetchone()[0] == 5
+    finally:
+        conn.close()
+
+
+def test_pipeline_triage_skips_cached_rows(monkeypatch, tmp_path):
+    candidates = [_candidate(f"2501.0000{i}", f"2025-01-0{i}T00:00:00Z", f"Paper {i}") for i in range(1, 4)]
+    _patch_triage_env(monkeypatch, candidates)
+    calls: list[str] = []
+
+    def fake_triage_paper(paper, *_args, **_kwargs):  # noqa: ANN001
+        calls.append(paper["arxiv_id_base"])
+        return _reject(paper)
+
+    monkeypatch.setattr("eegfm_digest.pipeline.triage_paper", fake_triage_paper)
+    cfg = _triage_only_cfg(tmp_path, llm_triage_workers=4)
+    run_month(cfg, "2025-01", no_pdf=True, no_site=True)
+    assert sorted(calls) == ["2501.00001", "2501.00002", "2501.00003"]
+    calls.clear()
+    run_month(cfg, "2025-01", no_pdf=True, no_site=True)
+    assert calls == []
+
+
+def test_pipeline_concurrent_triage_rate_limit_keeps_finished_work(monkeypatch, tmp_path):
+    import threading
+    import time
+
+    candidates = [_candidate(f"2501.0000{i}", f"2025-01-0{i}T00:00:00Z", f"Paper {i}") for i in range(1, 10)]
+    _patch_triage_env(monkeypatch, candidates)
+    limited = threading.Event()
+    calls: list[str] = []
+    lock = threading.Lock()
+
+    def fake_triage_paper(paper, *_args, **_kwargs):  # noqa: ANN001
+        with lock:
+            calls.append(paper["arxiv_id_base"])
+        if paper["arxiv_id_base"] == "2501.00001":
+            limited.wait(timeout=10)
+            raise LLMRateLimitError("429 upstream")
+        if paper["arxiv_id_base"] == "2501.00002":
+            result = _reject(paper)
+            limited.set()
+            return result
+        time.sleep(0.3)  # keep the worker busy while the 429 is handled
+        return _reject(paper)
+
+    monkeypatch.setattr("eegfm_digest.pipeline.triage_paper", fake_triage_paper)
+
+    with pytest.raises(LLMRateLimitError):
+        run_month(_triage_only_cfg(tmp_path, llm_triage_workers=2), "2025-01", no_pdf=True, no_site=True)
+
+    conn = sqlite3.connect(tmp_path / "data" / "digest.sqlite")
+    try:
+        saved = {r[0] for r in conn.execute("SELECT arxiv_id_base FROM triage")}
+    finally:
+        conn.close()
+    # Paper 2 finished before the 429 surfaced and was persisted; queued
+    # papers were cancelled instead of burning more quota.
+    assert "2501.00002" in saved and "2501.00001" not in saved
+    assert len(calls) <= 4

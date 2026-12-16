@@ -38,6 +38,12 @@ class Config:
     llm_temperature_summary: float = 0.2
     llm_max_output_tokens_triage: int = 1024
     llm_max_output_tokens_summary: int = 2048
+    # Parallel triage calls per month (DB writes stay on the main thread).
+    llm_triage_workers: int = 1
+    # OpenAI-compatible `reasoning_effort` per stage; "" = provider default.
+    llm_reasoning_effort_triage: str = ""
+    llm_reasoning_effort_summary: str = ""
+    llm_timeout_seconds: float = 300.0
     daily_max_stragglers: int = 0
 
 
@@ -80,5 +86,9 @@ def load_config() -> Config:
         llm_temperature_summary=float(os.environ.get("LLM_TEMPERATURE_SUMMARY", "0.2")),
         llm_max_output_tokens_triage=int(os.environ.get("LLM_MAX_OUTPUT_TOKENS_TRIAGE", "1024")),
         llm_max_output_tokens_summary=int(os.environ.get("LLM_MAX_OUTPUT_TOKENS_SUMMARY", "2048")),
+        llm_triage_workers=max(1, int(os.environ.get("LLM_TRIAGE_WORKERS", "1"))),
+        llm_reasoning_effort_triage=os.environ.get("LLM_REASONING_EFFORT_TRIAGE", "").strip(),
+        llm_reasoning_effort_summary=os.environ.get("LLM_REASONING_EFFORT_SUMMARY", "").strip(),
+        llm_timeout_seconds=float(os.environ.get("LLM_TIMEOUT_SECONDS", "300")),
         daily_max_stragglers=max(0, int(os.environ.get("DAILY_MAX_STRAGGLERS", "0"))),
     )
