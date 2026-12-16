@@ -12,6 +12,7 @@ from dotenv import load_dotenv
 
 from .architecture import architecture_from_summary
 from .arxiv import fetch_month_candidates
+from .featured import load_featured_papers_map  # noqa: F401  (re-exported for callers/tests)
 from .backend_rows import build_backend_rows
 from .cache_meta import build_stage_metadata, is_cache_current
 from .config import Config, load_config
@@ -72,28 +73,6 @@ def _load_jsonl(path: Path) -> list[dict[str, Any]]:
     if not path.exists():
         return []
     return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
-
-
-def load_featured_papers_map(path: Path) -> dict[str, str | None]:
-    """Month YYYY-MM -> featured arxiv id base or None. Missing file yields {}."""
-    if not path.exists():
-        return {}
-    raw = _load_json(path)
-    if not isinstance(raw, dict):
-        raise RuntimeError(f"Invalid featured papers config at {path}: expected object mapping months to ids")
-    result: dict[str, str | None] = {}
-    for key, value in raw.items():
-        month = str(key).strip()
-        if not month:
-            continue
-        if value is None:
-            result[month] = None
-            continue
-        if isinstance(value, str) and not value.strip():
-            result[month] = None
-            continue
-        result[month] = str(value).strip()
-    return result
 
 
 def _is_invalid_featured_paper_error(exc: RuntimeError) -> bool:
