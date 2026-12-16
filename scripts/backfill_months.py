@@ -22,8 +22,10 @@ if __package__ in {None, ""}:
 
 from eegfm_digest.arxiv import ArxivFetchError  # noqa: E402
 from eegfm_digest.config import Config, load_config  # noqa: E402
+from eegfm_digest.db import DigestDB  # noqa: E402
 from eegfm_digest.llm import LLMCallConfig, LLMRateLimitError, provider_base_url  # noqa: E402
 from eegfm_digest.pipeline import run_month  # noqa: E402
+from eegfm_digest.row_views import is_fallback_triage  # noqa: E402
 from eegfm_digest.stage_context import load_triage_stage_context  # noqa: E402
 
 PROGRESS_FILE = "backfill_progress.json"
@@ -55,6 +57,34 @@ def triage_cache_version(cfg: Config) -> str:
     return str(load_triage_stage_context(llm_cfg).descriptor["cache_version"])
 
 
+def placeholder_triage_ids(cfg: Config, month: str) -> list[str]:
+    """This run's candidates whose stored triage is a failed-call placeholder.
+
+    ``run_month`` counts only raised exceptions as triage failures; a
+    ``triage_json_error`` reject is returned, persisted, and retried only
+    when the month runs again.  Daily runs never revisit old months, so the
+    backfill must not mark such a month complete.  Scoped to the candidates
+    ``run_month`` just wrote, so a stale placeholder for a paper the current
+    query no longer returns cannot pin a month as pending forever.
+    """
+    raw_path = cfg.output_dir / month / "arxiv_raw.json"
+    try:
+        candidates = json.loads(raw_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return []
+    candidate_ids = {str(c.get("arxiv_id_base", "")) for c in candidates if isinstance(c, dict)}
+    db = DigestDB(cfg.data_dir / "digest.sqlite")
+    try:
+        rows = db.list_triage_for_month(month)
+    finally:
+        db.close()
+    return sorted(
+        str(row.get("arxiv_id_base", ""))
+        for row in rows
+        if str(row.get("arxiv_id_base", "")) in candidate_ids and is_fallback_triage(row)
+    )
+
+
 def load_progress(path: Path, cache_version: str) -> set[str]:
     if not path.exists():
         return set()
@@ -76,7 +106,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--start", required=True, help="oldest month, YYYY-MM")
     parser.add_argument("--end", required=True, help="newest month, YYYY-MM")
-    parser.add_argument("--budget-minutes", type=float, default=300.0)
+    parser.add_argument("--budget-minutes", type=float, default=270.0)
     args = parser.parse_args(argv)
 
     cfg = load_config()
@@ -104,10 +134,12 @@ def main(argv: list[str] | None = None) -> int:
             f"candidates={stats.candidates} accepted={stats.accepted} summarized={stats.summarized} "
             f"triage_failures={stats.triage_failures} summary_failures={stats.summary_failures}"
         )
-        if stats.triage_failures:
+        placeholders = placeholder_triage_ids(cfg, month)
+        if stats.triage_failures or placeholders:
             # Daily runs never revisit old months, so leave it for the next
             # dispatch; cached rows make the retry cheap.
-            print(f"[backfill] {month} incomplete in {time.monotonic() - started:.0f}s: {summary}")
+            detail = f" placeholder_triage={','.join(placeholders)}" if placeholders else ""
+            print(f"[backfill] {month} incomplete in {time.monotonic() - started:.0f}s: {summary}{detail}")
             continue
         completed.add(month)
         save_progress(progress_path, version, completed)

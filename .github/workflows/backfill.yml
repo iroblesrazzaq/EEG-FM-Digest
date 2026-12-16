@@ -22,9 +22,9 @@ on:
         required: true
         default: '2026-11'
       time_budget_minutes:
-        description: 'Stop starting new months after this many minutes, leaving time to commit.'
+        description: 'Stop starting new months after this many minutes. The step is hard-capped at 320 min regardless.'
         required: false
-        default: '300'
+        default: '270'
 
 # Same group as Daily Digest / triage-suggestion so SQLite commits never race.
 concurrency:
@@ -99,6 +99,13 @@ jobs:
 
       - name: Backfill months
         id: pipeline
+        # The budget is only checked between months, and one large month can
+        # take over an hour. This step cap sits under the 350-min job timeout
+        # so a long month is cut here (step fails, job not cancelled) and the
+        # commit/push steps still run. SQLite commits after every triage and
+        # summary write, so a cut month loses no paid LLM work; it simply is
+        # not marked complete and resumes from cache next dispatch.
+        timeout-minutes: 320
         # Inputs via env (script-injection hardening, as in daily-digest.yml).
         env:
           LLM_PROVIDER: google
@@ -123,7 +130,7 @@ jobs:
           INPUT_START: ${{ inputs.start_month }}
           INPUT_END: ${{ inputs.end_month }}
           INPUT_BUDGET: ${{ inputs.time_budget_minutes }}
-        run: python scripts/backfill_months.py --start "$INPUT_START" --end "$INPUT_END" --budget-minutes "${INPUT_BUDGET:-300}"
+        run: python scripts/backfill_months.py --start "$INPUT_START" --end "$INPUT_END" --budget-minutes "${INPUT_BUDGET:-270}"
 
       - name: Commit outputs
         # Commit partial progress even when the budget, a 429, or an arXiv
@@ -133,6 +140,13 @@ jobs:
           set -euo pipefail
           git config user.name "eeg-fm-daily-digest[bot]"
           git config user.email "${{ steps.app_token.outputs.app-slug }}[bot]@users.noreply.github.com"
+          # A step-timeout kill can land mid-write; never publish truncated
+          # site JSON. Keep SQLite (transactional) and drop broken docs edits.
+          if ! python scripts/check_json_files.py $(git ls-files -m -o --exclude-standard -- 'docs/*.json'); then
+            echo "::warning::invalid JSON under docs/ after interrupted run; keeping SQLite, discarding docs changes"
+            git checkout -- docs/
+            git clean -fdq -- docs/
+          fi
           git add -A docs/ data/digest.sqlite
           if [ -f data/backfill_progress.json ]; then git add data/backfill_progress.json; fi
           if git diff --staged --quiet; then

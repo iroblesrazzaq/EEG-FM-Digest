@@ -3,7 +3,9 @@ import json
 from pathlib import Path
 
 import pytest
+import yaml
 
+from eegfm_digest.db import DigestDB
 from eegfm_digest.llm import LLMRateLimitError
 from eegfm_digest.pipeline import MonthRunStats
 
@@ -23,7 +25,7 @@ def backfill(tmp_path, monkeypatch):
     cfg = load_config()
     from dataclasses import replace
 
-    cfg = replace(cfg, data_dir=tmp_path)
+    cfg = replace(cfg, data_dir=tmp_path, output_dir=tmp_path / "outputs")
     monkeypatch.setattr(module, "load_config", lambda: cfg)
     monkeypatch.setattr(module, "triage_cache_version", lambda _cfg: "v-current")
     return module, tmp_path
@@ -91,3 +93,98 @@ def test_budget_stops_before_starting_next_month(backfill, monkeypatch):
     monkeypatch.setattr(module, "run_month", lambda _cfg, month: seen.append(month) or _stats(month))
     assert module.main(["--start", "2026-01", "--end", "2026-02", "--budget-minutes", "0"]) == 0
     assert seen == []
+
+
+def _seed_month(data_dir, month, candidate_ids, triage_rows):
+    """Write run_month's candidate list and stored triage rows for ``month``."""
+    out = data_dir / "outputs" / month
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "arxiv_raw.json").write_text(json.dumps([{"arxiv_id_base": i} for i in candidate_ids]))
+    db = DigestDB(data_dir / "digest.sqlite")
+    try:
+        for row in triage_rows:
+            db.upsert_triage(month, row)
+    finally:
+        db.close()
+
+
+def _triage(arxiv_id, decision="reject", reasons=("off-topic", "no pretraining")):
+    return {"arxiv_id_base": arxiv_id, "decision": decision, "confidence": 0.9, "reasons": list(reasons)}
+
+
+def test_month_with_placeholder_triage_for_candidate_stays_pending(backfill, monkeypatch, capsys):
+    module, data_dir = backfill
+    _seed_month(
+        data_dir,
+        "2026-02",
+        ["2602.00001", "2602.00002"],
+        [_triage("2602.00001", "accept"), _triage("2602.00002", reasons=("triage_json_error", "x"))],
+    )
+    # run_month returned normally with zero raised failures, yet a
+    # triage_json_error placeholder was persisted for a current candidate.
+    monkeypatch.setattr(module, "run_month", lambda _cfg, month: _stats(month))
+    assert module.main(["--start", "2026-02", "--end", "2026-02"]) == 0
+    assert not (data_dir / "backfill_progress.json").exists()
+    assert "placeholder_triage=2602.00002" in capsys.readouterr().out
+
+
+def test_stale_placeholder_for_non_candidate_does_not_block_completion(backfill, monkeypatch):
+    module, data_dir = backfill
+    _seed_month(
+        data_dir,
+        "2026-02",
+        ["2602.00001"],
+        [_triage("2602.00001", "accept"), _triage("2602.09999", reasons=("automatic_reject_fallback", "x"))],
+    )
+    monkeypatch.setattr(module, "run_month", lambda _cfg, month: _stats(month))
+    assert module.main(["--start", "2026-02", "--end", "2026-02"]) == 0
+    saved = json.loads((data_dir / "backfill_progress.json").read_text())
+    assert saved["completed_months"] == ["2026-02"]
+
+
+def test_editorial_override_of_placeholder_is_not_pending(backfill, monkeypatch):
+    module, data_dir = backfill
+    override = _triage("2602.00002", "accept", reasons=("triage_json_error", "editorial_override: curated"))
+    _seed_month(data_dir, "2026-02", ["2602.00002"], [override])
+    monkeypatch.setattr(module, "run_month", lambda _cfg, month: _stats(month))
+    module.main(["--start", "2026-02", "--end", "2026-02"])
+    assert json.loads((data_dir / "backfill_progress.json").read_text())["completed_months"] == ["2026-02"]
+
+
+def _backfill_workflow():
+    return yaml.safe_load(Path(".github/workflows/backfill.yml").read_text())
+
+
+def test_backfill_step_times_out_before_job_so_commit_still_runs():
+    wf = _backfill_workflow()
+    job = next(iter(wf["jobs"].values()))
+    steps = {s.get("name"): s for s in job["steps"]}
+    run_step = next(s for s in job["steps"] if s.get("id") == "pipeline")
+    commit_step = next(s for s in job["steps"] if "git commit" in str(s.get("run", "")))
+    assert run_step["timeout-minutes"] < job["timeout-minutes"]
+    assert "!cancelled()" in str(commit_step.get("if", ""))
+    later = job["steps"][job["steps"].index(run_step) + 1 :]
+    assert all("!cancelled()" in str(s.get("if", "")) for s in later if "git" in str(s.get("run", ""))), steps.keys()
+
+
+def test_backfill_budget_default_leaves_headroom_under_step_cap():
+    wf = _backfill_workflow()
+    on = wf.get("on", wf.get(True))
+    budget = float(on["workflow_dispatch"]["inputs"]["time_budget_minutes"]["default"])
+    job = next(iter(wf["jobs"].values()))
+    run_step = next(s for s in job["steps"] if s.get("id") == "pipeline")
+    assert budget < run_step["timeout-minutes"]
+    assert f"INPUT_BUDGET:-{int(budget)}" in run_step["run"]
+
+
+def test_check_json_files_flags_truncated_json(tmp_path):
+    spec = importlib.util.spec_from_file_location("check_json_files", Path("scripts/check_json_files.py"))
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    good = tmp_path / "good.json"
+    bad = tmp_path / "bad.json"
+    good.write_text('{"a": 1}')
+    bad.write_text('{"a": [1, 2')
+    assert module.main([str(good), str(tmp_path / "missing.json")]) == 0
+    assert module.main([str(good), str(bad)]) == 1
+    assert module.main([]) == 0
