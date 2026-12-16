@@ -59,7 +59,7 @@ def test_home_page_renders(browser, real_docs_site):
         page = context.new_page()
         page.goto(f"{real_docs_site['base_url']}/index.html")
 
-        assert "EEG-FM Digest" in page.title()
+        assert "Brain-FM Digest" in page.title()
 
         nav_links = page.locator("nav.site-nav a.site-nav-link")
         nav_texts = nav_links.all_text_contents()
