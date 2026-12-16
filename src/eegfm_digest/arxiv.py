@@ -8,7 +8,7 @@ from typing import Any
 
 import httpx
 
-from .keywords import QUERY
+from .keywords import QUERIES
 
 ARXIV_API_URL = "https://export.arxiv.org/api/query"
 ATOM_NS = {"atom": "http://www.w3.org/2005/Atom"}
@@ -218,18 +218,26 @@ def fetch_month_candidates(
     read_timeout_seconds: float = 60.0,
     retries: int = 2,
     retry_backoff_seconds: float = 2.0,
+    client: httpx.Client | None = None,
 ) -> list[dict[str, Any]]:
-    combined = fetch_query(
-        QUERY,
+    """Candidates first submitted in ``month``.
+
+    Uses the same ``submittedDate`` window as daily mode.  Without it the
+    newest ``max_candidates`` hits are fetched and filtered client-side,
+    which never reaches older months once the query is broad.
+    """
+    start, end = month_bounds(month)
+    return fetch_window_candidates(
+        start,
+        end,
         max_candidates,
         rate_limit_seconds,
         connect_timeout_seconds=connect_timeout_seconds,
         read_timeout_seconds=read_timeout_seconds,
         retries=retries,
         retry_backoff_seconds=retry_backoff_seconds,
+        client=client,
     )
-    filtered = [p for p in combined if in_month(p["published"], month)]
-    return dedupe_latest(filtered)
 
 
 def format_arxiv_datetime(dt: datetime) -> str:
@@ -262,9 +270,11 @@ def fetch_window_candidates(
 ) -> list[dict[str, Any]]:
     """Return candidates with ``submittedDate`` in ``[since, until)``.
 
-    The ``submittedDate:[...]`` filter is appended to ``QUERY`` to keep
-    the daily window tight at the source instead of paging through a
-    full month.  Client-side filtering still applies because arXiv's
+    Runs one query per modality group (``keywords.QUERIES``) with the
+    ``submittedDate:[...]`` filter appended, then unions and dedupes.
+    Each returned paper records ``query_groups`` (which groups matched)
+    for keyword-coverage auditing.  ``max_candidates`` caps each group
+    query.  Client-side filtering still applies because arXiv's
     minute-precision bounds are coarser than our window.
     """
     if until <= since:
@@ -277,23 +287,36 @@ def fetch_window_candidates(
         f"TO {format_arxiv_datetime(until_utc)}]"
     )
 
-    combined = fetch_query(
-        QUERY + date_filter,
-        max_candidates,
-        rate_limit_seconds,
-        connect_timeout_seconds=connect_timeout_seconds,
-        read_timeout_seconds=read_timeout_seconds,
-        retries=retries,
-        retry_backoff_seconds=retry_backoff_seconds,
-        client=client,
-    )
+    combined: list[dict[str, Any]] = []
+    matched_groups: dict[str, list[str]] = {}
+    for index, (group, query) in enumerate(QUERIES):
+        if index > 0:
+            time.sleep(rate_limit_seconds)
+        rows = fetch_query(
+            query + date_filter,
+            max_candidates,
+            rate_limit_seconds,
+            connect_timeout_seconds=connect_timeout_seconds,
+            read_timeout_seconds=read_timeout_seconds,
+            retries=retries,
+            retry_backoff_seconds=retry_backoff_seconds,
+            client=client,
+        )
+        for row in rows:
+            groups = matched_groups.setdefault(row["arxiv_id_base"], [])
+            if group not in groups:
+                groups.append(group)
+        combined.extend(rows)
 
     filtered = [
         p
         for p in combined
         if _in_window(p["published"], since_utc, until_utc)
     ]
-    return dedupe_latest(filtered)
+    deduped = dedupe_latest(filtered)
+    for paper in deduped:
+        paper["query_groups"] = list(matched_groups.get(paper["arxiv_id_base"], []))
+    return deduped
 
 
 def group_candidates_by_month(candidates: list[dict[str, Any]]) -> dict[str, list[dict[str, Any]]]:

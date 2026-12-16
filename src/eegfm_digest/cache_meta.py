@@ -4,7 +4,7 @@ import hashlib
 import json
 from typing import Any
 
-TRIAGE_STAGE_LOGIC_VERSION = "20260325-1"
+TRIAGE_STAGE_LOGIC_VERSION = "20261215-brainfm"
 SUMMARY_STAGE_LOGIC_VERSION = "20260325-1"
 
 
@@ -69,3 +69,21 @@ def is_cache_current(metadata: dict[str, Any] | None, cache_version: str) -> boo
     if not isinstance(metadata, dict):
         return False
     return str(metadata.get("cache_version", "")).strip() == cache_version
+
+
+def is_triage_cache_usable(cached: dict[str, Any] | None, cache_version: str) -> bool:
+    """Whether a cached triage record can be reused instead of calling the LLM.
+
+    Editorial overrides survive prompt/schema changes; placeholder rows
+    from failed calls never count as cached.
+    """
+    from .row_views import is_editorial_triage, is_fallback_triage
+
+    if not isinstance(cached, dict):
+        return False
+    data = cached.get("data")
+    if is_editorial_triage(data):
+        return True
+    if is_fallback_triage(data):
+        return False
+    return is_cache_current(cached.get("meta"), cache_version)

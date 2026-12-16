@@ -53,6 +53,7 @@ def test_triage_prompt_payload_is_title_and_abstract_only():
         "decision": "accept",
         "confidence": 0.7,
         "reasons": ["eeg is central", "pretraining is explicit"],
+        "modalities": ["eeg"],
     }
     llm = FakeLLM([json.dumps(model_out)])
     out = triage_paper(
@@ -75,6 +76,7 @@ def test_triage_prompt_payload_is_title_and_abstract_only():
         "decision": "accept",
         "confidence": 0.7,
         "reasons": ["eeg is central", "pretraining is explicit"],
+        "modalities": ["eeg"],
     }
 
 
@@ -93,6 +95,7 @@ def test_triage_repair_path():
         "decision": "accept",
         "confidence": 0.8,
         "reasons": ["eeg is central modality", "uses pretrained transferable representation"],
+        "modalities": ["eeg"],
     }
     llm = FakeLLM(["not json", json.dumps(repaired)])
     out = triage_paper(

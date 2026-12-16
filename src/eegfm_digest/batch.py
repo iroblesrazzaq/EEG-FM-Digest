@@ -14,7 +14,7 @@ from .architecture import architecture_from_summary
 from .arxiv import fetch_month_candidates
 from .featured import load_featured_papers_map  # noqa: F401  (re-exported for callers/tests)
 from .backend_rows import build_backend_rows
-from .cache_meta import build_stage_metadata, is_cache_current
+from .cache_meta import build_stage_metadata, is_cache_current, is_triage_cache_usable
 from .config import Config, load_config
 from .db import DigestDB
 from .llm import (
@@ -189,7 +189,7 @@ def _run_triage_phase_for_month(
             cached = None
         else:
             cached = db.get_triage_with_meta(aid)
-        if cached and is_cache_current(cached.get("meta"), triage_ctx.descriptor["cache_version"]):
+        if is_triage_cache_usable(cached, triage_ctx.descriptor["cache_version"]):
             triage_rows.append(normalize_triage_row(aid, cached["data"]))
             continue
         try:
@@ -209,6 +209,7 @@ def _run_triage_phase_for_month(
                 "decision": "reject",
                 "confidence": 0.0,
                 "reasons": [f"triage_exception:{type(exc).__name__}", "automatic_reject_fallback"],
+                "modalities": [],
             }
             triage_call_meta = {"repair_used": False}
         triage_rows.append(row)

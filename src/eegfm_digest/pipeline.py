@@ -11,7 +11,7 @@ from .architecture import architecture_from_summary
 from .arxiv import fetch_month_candidates, fetch_window_candidates
 from .featured import resolve_featured_paper
 from .backend_rows import build_backend_rows
-from .cache_meta import build_stage_metadata, is_cache_current
+from .cache_meta import build_stage_metadata, is_cache_current, is_triage_cache_usable
 from .config import Config
 from .db import DigestDB
 from .llm import LLMCallConfig, LLMRateLimitError, build_llm_call, load_api_key, provider_base_url
@@ -761,7 +761,7 @@ def run_month(
             arxiv_id_base = paper["arxiv_id_base"]
             try:
                 cached = None if force else db.get_triage_with_meta(arxiv_id_base)
-                if cached and is_cache_current(cached.get("meta"), triage_ctx.descriptor["cache_version"]):
+                if is_triage_cache_usable(cached, triage_ctx.descriptor["cache_version"]):
                     result_raw = cached["data"]
                 else:
                     result_raw, triage_call_meta = _run_triage_call_with_meta(

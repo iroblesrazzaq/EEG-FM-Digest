@@ -102,7 +102,7 @@ def test_models_nav_and_month_shell_include_arch_graph_script():
     assert "models/index.html" in month_html
     models_html = render_models_page()
     assert "<h1>Model Gallery</h1>" in models_html
-    assert "<title>EEG-FM Digest | Model Gallery</title>" in models_html
+    assert "<title>Brain-FM Digest | Model Gallery</title>" in models_html
     assert "data-view='models'" in models_html
     assert "arch-graph.js" in models_html
     assert 'class=\'site-nav-link active\'' in models_html or 'class="site-nav-link active"' in models_html

@@ -8,6 +8,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any
 
+from .row_views import triage_modalities
 from .summary_attempt import site_summary_failed_reason
 
 
@@ -52,6 +53,7 @@ def safe_triage(value: Any) -> dict[str, Any]:
         "decision": str(value.get("decision", "reject")),
         "confidence": safe_float(value.get("confidence", 0.0)),
         "reasons": [str(item) for item in reasons],
+        "modalities": triage_modalities(value),
     }
 
 
@@ -92,6 +94,7 @@ def paper_rows_from_backend(backend_rows: list[dict[str, Any]]) -> list[dict[str
             "categories": safe_str_list(row.get("categories")),
             "links": safe_links(row.get("links"), arxiv_id_base),
             "triage": triage,
+            "modalities": triage["modalities"],
             "summary": display_summary,
             "summary_failed_reason": failed_reason,
         }
@@ -119,7 +122,8 @@ def paper_rows_from_summaries(
             "authors": safe_str_list(meta.get("authors")),
             "categories": safe_str_list(summary.get("categories")),
             "links": safe_links(meta.get("links"), arxiv_id_base),
-            "triage": {"decision": "accept", "confidence": 0.0, "reasons": []},
+            "triage": {"decision": "accept", "confidence": 0.0, "reasons": [], "modalities": ["eeg"]},
+            "modalities": ["eeg"],
             "summary": summary,
             "summary_failed_reason": site_summary_failed_reason(
                 summary=summary,
