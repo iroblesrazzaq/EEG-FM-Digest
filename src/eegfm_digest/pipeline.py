@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 import sys
 import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
@@ -12,9 +13,9 @@ from .arxiv import fetch_month_candidates, fetch_window_candidates
 from .featured import resolve_featured_paper
 from .backend_rows import build_backend_rows
 from .cache_meta import build_stage_metadata, is_summary_cache_current, is_triage_cache_usable
-from .config import Config
+from .config import Config, stage_llm_config
 from .db import DigestDB
-from .llm import LLMCallConfig, LLMRateLimitError, build_llm_call, load_api_key, provider_base_url
+from .llm import LLMCallConfig, LLMRateLimitError, build_llm_call, load_api_key
 from .llm_logging import log_stage_failure, log_summary_attempt
 from .pdf import download_pdf, extract_text  # noqa: F401
 from .render import build_digest, write_json, write_jsonl
@@ -593,14 +594,7 @@ def resummarize_stragglers(
             return StragglerStats()
 
         api_key = load_api_key(cfg.llm_provider)
-        summary_llm_config = LLMCallConfig(
-            provider=cfg.llm_provider,
-            api_key=api_key,
-            model=cfg.llm_model_summary,
-            temperature=cfg.llm_temperature_summary,
-            max_output_tokens=cfg.llm_max_output_tokens_summary,
-            base_url=provider_base_url(cfg.llm_provider),
-        )
+        summary_llm_config = stage_llm_config(cfg, "summary", api_key=api_key)
         summary_llm = build_llm_call(summary_llm_config)
         try:
             summary_ctx = load_summary_stage_context(summary_llm_config)
@@ -703,6 +697,121 @@ def resummarize_stragglers(
         db.close()
 
 
+def _triage_candidates(
+    cfg: Config,
+    month: str,
+    candidates: list[dict],
+    db: DigestDB,
+    triage_llm,
+    triage_llm_config: LLMCallConfig,
+    triage_ctx,
+    *,
+    force: bool,
+) -> tuple[list[dict], int, list[str]]:
+    """Triage ``candidates``, calling the LLM for cache misses in parallel.
+
+    Up to ``cfg.llm_triage_workers`` LLM calls run at once; provider pacing
+    lives in the shared ``TokenRateLimiter`` inside the LLM caller.  All
+    SQLite reads/writes stay on this (the calling) thread because
+    ``DigestDB`` holds a single connection and commits per upsert.  Returns
+    rows in candidate order, the failure count, and failed ids.
+    """
+    rows_by_index: dict[int, dict] = {}
+    failed: dict[int, str] = {}
+    pending: list[tuple[int, dict]] = []
+
+    def record_failure(idx: int, arxiv_id_base: str, exc: Exception) -> None:
+        failed[idx] = arxiv_id_base
+        log_stage_failure(
+            "pipeline.triage",
+            arxiv_id_base=arxiv_id_base,
+            provider=triage_llm_config.provider,
+            model=triage_llm_config.model,
+            exc=exc,
+        )
+        print(
+            f"[pipeline] WARNING: triage failed for {arxiv_id_base}: "
+            f"{type(exc).__name__}: {exc}; skipping (will retry next run)",
+            file=sys.stderr,
+        )
+
+    cache_version = triage_ctx.descriptor["cache_version"]
+    for idx, paper in enumerate(candidates):
+        arxiv_id_base = paper["arxiv_id_base"]
+        try:
+            cached = None if force else db.get_triage_with_meta(arxiv_id_base)
+            if is_triage_cache_usable(cached, cache_version):
+                rows_by_index[idx] = normalize_triage_row(arxiv_id_base, cached["data"])
+            else:
+                pending.append((idx, paper))
+        except Exception as exc:
+            record_failure(idx, arxiv_id_base, exc)
+
+    def call_llm(paper: dict) -> tuple[dict, dict]:
+        result = _run_triage_call_with_meta(
+            paper,
+            triage_llm,
+            triage_ctx.triage_prompt,
+            triage_ctx.repair_prompt,
+            triage_ctx.schema,
+        )
+        # Legacy fixed pacing (per worker). Prefer LLM_TPM_LIMIT, which is
+        # shared across workers and counts actual prompt sizes.
+        if cfg.llm_triage_sleep_seconds > 0:
+            time.sleep(cfg.llm_triage_sleep_seconds)
+        return result
+
+    rate_limit_exc: LLMRateLimitError | None = None
+    if pending:
+        workers = min(max(1, cfg.llm_triage_workers), len(pending))
+        print(
+            f"[pipeline] triage {month}: {len(pending)} to call, "
+            f"{len(candidates) - len(pending)} cached, workers={workers}",
+            flush=True,
+        )
+        started = time.monotonic()
+        with ThreadPoolExecutor(max_workers=workers, thread_name_prefix="triage") as pool:
+            futures = {pool.submit(call_llm, paper): (idx, paper) for idx, paper in pending}
+            for future in as_completed(futures):
+                idx, paper = futures[future]
+                if future.cancelled():
+                    continue
+                arxiv_id_base = paper["arxiv_id_base"]
+                try:
+                    result_raw, triage_call_meta = future.result()
+                    db.upsert_triage(
+                        month,
+                        result_raw,
+                        meta=build_stage_metadata(
+                            triage_ctx.descriptor,
+                            repair_used=bool(triage_call_meta.get("repair_used", False)),
+                            updated_at_source=str(paper.get("updated", "")).strip() or None,
+                        ),
+                    )
+                    rows_by_index[idx] = normalize_triage_row(arxiv_id_base, result_raw)
+                except LLMRateLimitError as exc:
+                    # Stop queuing work; calls already in flight still finish
+                    # and are persisted above before the error propagates.
+                    if rate_limit_exc is None:
+                        rate_limit_exc = exc
+                        for other in futures:
+                            other.cancel()
+                except Exception as exc:
+                    record_failure(idx, arxiv_id_base, exc)
+        elapsed = time.monotonic() - started
+        print(
+            f"[pipeline] triage {month}: {len(pending)} calls in {elapsed:.0f}s "
+            f"({elapsed / len(pending):.1f}s/paper)",
+            flush=True,
+        )
+    if rate_limit_exc is not None:
+        raise rate_limit_exc
+
+    rows = [rows_by_index[i] for i in sorted(rows_by_index)]
+    failed_ids = [failed[i] for i in sorted(failed)]
+    return rows, len(failed_ids), failed_ids
+
+
 def run_month(
     cfg: Config,
     month: str,
@@ -730,22 +839,8 @@ def run_month(
         db.upsert_paper(month, c)
 
     api_key = load_api_key(cfg.llm_provider)
-    triage_llm_config = LLMCallConfig(
-        provider=cfg.llm_provider,
-        api_key=api_key,
-        model=cfg.llm_model_triage,
-        temperature=cfg.llm_temperature_triage,
-        max_output_tokens=cfg.llm_max_output_tokens_triage,
-        base_url=provider_base_url(cfg.llm_provider),
-    )
-    summary_llm_config = LLMCallConfig(
-        provider=cfg.llm_provider,
-        api_key=api_key,
-        model=cfg.llm_model_summary,
-        temperature=cfg.llm_temperature_summary,
-        max_output_tokens=cfg.llm_max_output_tokens_summary,
-        base_url=provider_base_url(cfg.llm_provider),
-    )
+    triage_llm_config = stage_llm_config(cfg, "triage", api_key=api_key)
+    summary_llm_config = stage_llm_config(cfg, "summary", api_key=api_key)
     triage_llm = build_llm_call(triage_llm_config)
     summary_llm = build_llm_call(summary_llm_config)
 
@@ -754,54 +849,16 @@ def run_month(
         summary_ctx = load_summary_stage_context(summary_llm_config)
 
         # Stage 2: triage
-        triage_rows: list[dict] = []
-        triage_failure_count = 0
-        failed_triage_ids: list[str] = []
-        for paper in candidates:
-            arxiv_id_base = paper["arxiv_id_base"]
-            try:
-                cached = None if force else db.get_triage_with_meta(arxiv_id_base)
-                if is_triage_cache_usable(cached, triage_ctx.descriptor["cache_version"]):
-                    result_raw = cached["data"]
-                else:
-                    result_raw, triage_call_meta = _run_triage_call_with_meta(
-                        paper,
-                        triage_llm,
-                        triage_ctx.triage_prompt,
-                        triage_ctx.repair_prompt,
-                        triage_ctx.schema,
-                    )
-                    db.upsert_triage(
-                        month,
-                        result_raw,
-                        meta=build_stage_metadata(
-                            triage_ctx.descriptor,
-                            repair_used=bool(triage_call_meta.get("repair_used", False)),
-                            updated_at_source=str(paper.get("updated", "")).strip() or None,
-                        ),
-                    )
-                    # Pace real LLM calls (not cache hits) under provider
-                    # tokens-per-minute limits instead of riding 429 backoff.
-                    if cfg.llm_triage_sleep_seconds > 0:
-                        time.sleep(cfg.llm_triage_sleep_seconds)
-                triage_rows.append(normalize_triage_row(arxiv_id_base, result_raw))
-            except Exception as exc:
-                if isinstance(exc, LLMRateLimitError):
-                    raise
-                triage_failure_count += 1
-                failed_triage_ids.append(arxiv_id_base)
-                log_stage_failure(
-                    "pipeline.triage",
-                    arxiv_id_base=arxiv_id_base,
-                    provider=triage_llm_config.provider,
-                    model=triage_llm_config.model,
-                    exc=exc,
-                )
-                print(
-                    f"[pipeline] WARNING: triage failed for {arxiv_id_base}: "
-                    f"{type(exc).__name__}: {exc}; skipping (will retry next run)",
-                    file=sys.stderr,
-                )
+        triage_rows, triage_failure_count, failed_triage_ids = _triage_candidates(
+            cfg,
+            month,
+            candidates,
+            db,
+            triage_llm,
+            triage_llm_config,
+            triage_ctx,
+            force=force,
+        )
 
         write_jsonl(month_out / "triage.jsonl", sorted(triage_rows, key=lambda x: x["arxiv_id_base"]))
 

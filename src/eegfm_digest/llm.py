@@ -3,9 +3,11 @@ from __future__ import annotations
 import json
 import os
 import re
+import threading
 import time
+from collections import deque
 from dataclasses import dataclass, replace
-from typing import Any, Protocol
+from typing import Any, Callable, Protocol
 
 OPENROUTER_BASE_URL = "https://openrouter.ai/api/v1"
 GOOGLE_OPENAI_BASE_URL = "https://generativelanguage.googleapis.com/v1beta/openai/"
@@ -14,7 +16,8 @@ OPENAI_COMPAT_PROVIDER_ALIASES = {"openai", "openrouter"} | GOOGLE_PROVIDER_ALIA
 DEFAULT_RATE_LIMIT_RETRIES = 5
 DEFAULT_RATE_LIMIT_BACKOFF_SECONDS = 5.0
 DEFAULT_RATE_LIMIT_MAX_SLEEP_SECONDS = 120.0
-DEFAULT_TRANSIENT_RETRIES = 2
+DEFAULT_TRANSIENT_RETRIES = 3
+DEFAULT_TIMEOUT_SECONDS = 300.0
 DEFAULT_TRANSIENT_BACKOFF_SECONDS = 2.0
 TRANSIENT_HTTP_STATUSES = frozenset(range(500, 600))
 _RETRY_IN_RE = re.compile(r"retry in\s+([0-9]+(?:\.[0-9]+)?)\s*s", re.IGNORECASE)
@@ -31,6 +34,11 @@ class LLMCallConfig:
     temperature: float
     max_output_tokens: int
     base_url: str | None = None
+    # Sent as OpenAI-compatible `reasoning_effort` when set. On Google AI
+    # Studio this maps to the Gemma/Gemini thinking level ("minimal" turns
+    # thinking off for gemma-4-31b-it). Not part of any cache descriptor.
+    reasoning_effort: str | None = None
+    timeout_seconds: float = DEFAULT_TIMEOUT_SECONDS
 
 
 @dataclass(frozen=True)
@@ -109,6 +117,114 @@ def rate_limit_sleep_seconds(
     return min(max(sleep_for, 0.0), max_sleep_seconds)
 
 
+class TokenRateLimiter:
+    """Thread-safe sliding-window limiter for tokens/requests per minute.
+
+    Every LLM call (triage, repair, summary) acquires its estimated input
+    tokens before it is sent, so concurrent workers share one free-tier
+    budget instead of each sleeping a fixed interval.  ``pause`` blocks all
+    callers after a 429 so parallel workers back off together.
+    """
+
+    WINDOW_SECONDS = 60.0
+
+    def __init__(
+        self,
+        tokens_per_minute: int = 0,
+        requests_per_minute: int = 0,
+        *,
+        clock: Callable[[], float] = time.monotonic,
+        sleep: Callable[[float], None] = time.sleep,
+    ):
+        self.tokens_per_minute = max(0, int(tokens_per_minute))
+        self.requests_per_minute = max(0, int(requests_per_minute))
+        self._clock = clock
+        self._sleep = sleep
+        self._lock = threading.Lock()
+        self._events: deque[tuple[float, int]] = deque()
+        self._blocked_until = 0.0
+
+    def pause(self, seconds: float) -> None:
+        with self._lock:
+            self._blocked_until = max(self._blocked_until, self._clock() + max(0.0, seconds))
+
+    def acquire(self, tokens: int) -> float:
+        """Block until ``tokens`` fit in the window; return seconds waited."""
+        if self.tokens_per_minute:
+            tokens = min(max(0, int(tokens)), self.tokens_per_minute)
+        waited = 0.0
+        while True:
+            with self._lock:
+                now = self._clock()
+                while self._events and now - self._events[0][0] >= self.WINDOW_SECONDS:
+                    self._events.popleft()
+                if now < self._blocked_until:
+                    wait = self._blocked_until - now
+                else:
+                    used = sum(t for _, t in self._events)
+                    over_tpm = bool(self.tokens_per_minute) and used + tokens > self.tokens_per_minute
+                    over_rpm = (
+                        bool(self.requests_per_minute) and len(self._events) >= self.requests_per_minute
+                    )
+                    if not (over_tpm or over_rpm):
+                        self._events.append((now, tokens))
+                        return waited
+                    wait = self.WINDOW_SECONDS - (now - self._events[0][0])
+            wait = max(wait, 0.05)
+            self._sleep(wait)
+            waited += wait
+
+
+_SHARED_LIMITERS: dict[tuple[str, str], TokenRateLimiter] = {}
+_SHARED_LIMITERS_LOCK = threading.Lock()
+
+
+def shared_rate_limiter(provider: str, model: str) -> TokenRateLimiter | None:
+    """One limiter per (provider, model) from LLM_TPM_LIMIT / LLM_RPM_LIMIT.
+
+    Free-tier quotas are per project and model, so triage and summary
+    callers for the same model share it.  Returns None when both are unset/0.
+    """
+    tpm = int(os.environ.get("LLM_TPM_LIMIT", "0") or 0)
+    rpm = int(os.environ.get("LLM_RPM_LIMIT", "0") or 0)
+    if tpm <= 0 and rpm <= 0:
+        return None
+    key = (normalize_provider(provider), model)
+    with _SHARED_LIMITERS_LOCK:
+        limiter = _SHARED_LIMITERS.get(key)
+        if (
+            limiter is None
+            or limiter.tokens_per_minute != max(0, tpm)
+            or limiter.requests_per_minute != max(0, rpm)
+        ):
+            limiter = TokenRateLimiter(tpm, rpm)
+            _SHARED_LIMITERS[key] = limiter
+        return limiter
+
+
+def _usage_fields(response: Any) -> dict[str, int]:
+    usage = getattr(response, "usage", None)
+    if usage is None:
+        return {}
+    out: dict[str, int] = {}
+    for name in ("prompt_tokens", "completion_tokens", "total_tokens"):
+        value = getattr(usage, name, None)
+        if isinstance(value, int):
+            out[name] = value
+    details = getattr(usage, "completion_tokens_details", None)
+    reasoning = getattr(details, "reasoning_tokens", None) if details is not None else None
+    if isinstance(reasoning, int):
+        out["reasoning_tokens"] = reasoning
+    return out
+
+
+def _is_reasoning_param_rejection(status_code: Any, detail: str) -> bool:
+    if status_code != 400:
+        return False
+    lowered = detail.lower()
+    return "reasoning" in lowered or "thinking" in lowered
+
+
 def normalize_provider(provider: str) -> str:
     normalized = provider.strip().lower().replace("-", "_")
     if normalized in GOOGLE_PROVIDER_ALIASES:
@@ -160,10 +276,19 @@ class OpenAICall:
         except ImportError as exc:
             raise RuntimeError("Missing `openai` package. Install project dependencies first.") from exc
 
+        # max_retries=0: the SDK would otherwise retry 429/5xx twice on its
+        # own, silently, before `call` sees (and logs) anything.  `call` owns
+        # all retry/backoff so every wait shows up in the job log.  The SDK
+        # default timeout (600s) also let one stuck request stall a worker
+        # for ten minutes.
         self._client = OpenAI(
             api_key=self.config.api_key,
             base_url=self.config.base_url,
+            max_retries=0,
+            timeout=self.config.timeout_seconds,
         )
+        self._limiter = shared_rate_limiter(self.config.provider, self.config.model)
+        self._reasoning_rejected = False
 
     def close(self) -> None:
         close_fn = getattr(self._client, "close", None)
@@ -245,6 +370,10 @@ class OpenAICall:
         }
         if schema is not None and provider_supports_json_object(self.config.provider):
             req["response_format"] = {"type": "json_object"}
+        if self.config.reasoning_effort and not getattr(self, "_reasoning_rejected", False):
+            req["reasoning_effort"] = self.config.reasoning_effort
+        limiter: TokenRateLimiter | None = getattr(self, "_limiter", None)
+        estimated_tokens = self.count_tokens(prompt)
 
         rate_backoff = float(
             os.environ.get("LLM_RATE_LIMIT_BACKOFF_SECONDS", str(DEFAULT_RATE_LIMIT_BACKOFF_SECONDS))
@@ -259,8 +388,12 @@ class OpenAICall:
         transient_retries = int(
             os.environ.get("LLM_TRANSIENT_RETRIES", str(DEFAULT_TRANSIENT_RETRIES))
         )
-        max_attempts = max(rate_retries, transient_retries) + 1
-        for attempt in range(max_attempts):
+        started = time.monotonic()
+        waited_for_limiter = 0.0
+        attempt = 0
+        while True:
+            if limiter is not None:
+                waited_for_limiter += limiter.acquire(estimated_tokens)
             try:
                 response = self._client.chat.completions.create(**req)
                 break
@@ -269,6 +402,19 @@ class OpenAICall:
                 response = getattr(exc, "response", None)
                 if status_code is None and response is not None:
                     status_code = getattr(response, "status_code", None)
+                if "reasoning_effort" in req and _is_reasoning_param_rejection(
+                    status_code, _exception_body_text(exc)
+                ):
+                    # Model does not accept this thinking level; fall back to
+                    # the provider default once and stop sending it.
+                    print(
+                        f"[llm] WARNING: reasoning_effort={req['reasoning_effort']!r} rejected "
+                        f"by model={self.config.model}; retrying without it",
+                        flush=True,
+                    )
+                    req.pop("reasoning_effort")
+                    self._reasoning_rejected = True
+                    continue
                 if status_code in {402, 429}:
                     full_detail = _exception_body_text(exc)
                     detail = full_detail[:500]
@@ -284,7 +430,10 @@ class OpenAICall:
                             f"{rate_retries + 1} sleep={sleep_for:.1f}s model={self.config.model}",
                             flush=True,
                         )
+                        if limiter is not None:
+                            limiter.pause(sleep_for)
                         time.sleep(sleep_for)
+                        attempt += 1
                         continue
                     raise LLMRateLimitError(
                         f"openai_compat_rate_limit_or_quota status={status_code} body={detail}"
@@ -293,9 +442,25 @@ class OpenAICall:
                     status_code is None and type(exc).__name__ in {"APIConnectionError", "APITimeoutError"}
                 )
                 if transient and attempt < transient_retries:
-                    time.sleep(transient_backoff * (2**attempt))
+                    sleep_for = transient_backoff * (2**attempt)
+                    print(
+                        f"[llm] transient status={status_code or type(exc).__name__} attempt={attempt + 1}/"
+                        f"{transient_retries + 1} sleep={sleep_for:.1f}s model={self.config.model}",
+                        flush=True,
+                    )
+                    time.sleep(sleep_for)
+                    attempt += 1
                     continue
                 raise
+
+        usage = _usage_fields(response)
+        usage_text = "".join(f" {k}={v}" for k, v in usage.items())
+        print(
+            f"[llm] call model={self.config.model} secs={time.monotonic() - started:.1f} "
+            f"limiter_wait={waited_for_limiter:.1f} attempts={attempt + 1}"
+            f" reasoning_effort={req.get('reasoning_effort', 'default')}{usage_text}",
+            flush=True,
+        )
 
         text = self._extract_text(response)
         if not text:

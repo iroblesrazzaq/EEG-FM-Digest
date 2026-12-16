@@ -15,7 +15,7 @@ from .arxiv import fetch_month_candidates
 from .featured import load_featured_papers_map  # noqa: F401  (re-exported for callers/tests)
 from .backend_rows import build_backend_rows
 from .cache_meta import build_stage_metadata, is_summary_cache_current, is_triage_cache_usable
-from .config import Config, load_config
+from .config import Config, load_config, stage_llm_config
 from .db import DigestDB
 from .llm import (
     LLMCallConfig,
@@ -23,7 +23,6 @@ from .llm import (
     build_llm_call,
     load_api_key,
     normalize_provider,
-    provider_base_url,
 )
 from .render import build_digest, write_json, write_jsonl
 from .row_views import empty_pdf_state, normalize_triage_row
@@ -488,24 +487,14 @@ def run_batch(config_path: Path) -> None:
 
     db = DigestDB(cfg.data_dir / "digest.sqlite")
     try:
-        triage_llm: Any = build_llm_call(
-            LLMCallConfig(
-                provider=triage_provider,
-                api_key=triage_api_key,
-                model=run_cfg.triage_model or cfg.llm_model_triage,
-                temperature=cfg.llm_temperature_triage,
-                max_output_tokens=cfg.llm_max_output_tokens_triage,
-                base_url=provider_base_url(triage_provider),
-            )
-        )
-        triage_llm_config = LLMCallConfig(
-            provider=triage_provider,
+        triage_llm_config = stage_llm_config(
+            cfg,
+            "triage",
             api_key=triage_api_key,
-            model=run_cfg.triage_model or cfg.llm_model_triage,
-            temperature=cfg.llm_temperature_triage,
-            max_output_tokens=cfg.llm_max_output_tokens_triage,
-            base_url=provider_base_url(triage_provider),
+            provider=triage_provider,
+            model=run_cfg.triage_model,
         )
+        triage_llm: Any = build_llm_call(triage_llm_config)
 
         try:
             for month in months:
@@ -518,13 +507,12 @@ def run_batch(config_path: Path) -> None:
         finally:
             triage_llm.close()
 
-        summary_llm_config = LLMCallConfig(
-            provider=summary_provider,
+        summary_llm_config = stage_llm_config(
+            cfg,
+            "summary",
             api_key=summary_api_key,
-            model=run_cfg.summary_model or cfg.llm_model_summary,
-            temperature=cfg.llm_temperature_summary,
-            max_output_tokens=cfg.llm_max_output_tokens_summary,
-            base_url=provider_base_url(summary_provider),
+            provider=summary_provider,
+            model=run_cfg.summary_model,
         )
         summary_llm: Any = build_llm_call(summary_llm_config)
         try:

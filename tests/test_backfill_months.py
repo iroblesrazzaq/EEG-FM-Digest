@@ -198,3 +198,48 @@ def test_discarding_docs_also_rolls_back_backfill_progress():
     # Months marked complete this run lost their page updates; they must rerun.
     assert "git checkout -- data/backfill_progress.json" in discard
     assert "rm -f data/backfill_progress.json" in discard
+
+
+def test_backfill_schedule_shares_sqlite_group_and_never_overlaps_itself():
+    wf = _backfill_workflow()
+    on = wf.get("on", wf.get(True))
+    assert wf["concurrency"] == {"group": "digest-sqlite-write", "cancel-in-progress": False}
+    job = next(iter(wf["jobs"].values()))
+    hours: list[int] = []
+    for entry in on["schedule"]:
+        minute, hour, dom, month, dow = entry["cron"].split()
+        assert (dom, month, dow) == ("*", "*", "*")
+        hours.extend(int(h) for h in hour.split(","))
+    hours.sort()
+    gaps = [(b - a) % 24 or 24 for a, b in zip(hours, hours[1:] + hours[:1])]
+    # A run must finish before the next slot, or two backfills could queue and
+    # the newer pending one would cancel a pending Daily Digest.
+    assert min(gaps) * 60 > job["timeout-minutes"]
+
+
+def test_scheduled_backfill_falls_back_to_dispatch_defaults():
+    wf = _backfill_workflow()
+    on = wf.get("on", wf.get(True))
+    inputs = on["workflow_dispatch"]["inputs"]
+    job = next(iter(wf["jobs"].values()))
+    run_step = next(s for s in job["steps"] if s.get("id") == "pipeline")
+    commit_step = next(s for s in job["steps"] if "git commit" in str(s.get("run", "")))
+    for step in (run_step, commit_step):
+        env = step["env"]
+        assert env["INPUT_START"] == f"${{{{ inputs.start_month || '{inputs['start_month']['default']}' }}}}"
+        assert env["INPUT_END"] == f"${{{{ inputs.end_month || '{inputs['end_month']['default']}' }}}}"
+    budget = inputs["time_budget_minutes"]["default"]
+    assert run_step["env"]["INPUT_BUDGET"] == f"${{{{ inputs.time_budget_minutes || '{budget}' }}}}"
+
+
+def test_backfill_paces_parallel_triage_with_shared_token_budget():
+    job = next(iter(_backfill_workflow()["jobs"].values()))
+    env = next(s for s in job["steps"] if s.get("id") == "pipeline")["env"]
+    assert int(env["LLM_TRIAGE_WORKERS"]) > 1
+    assert env["LLM_REASONING_EFFORT_TRIAGE"] == "minimal"
+    # Free tier is ~16k input tokens/min and 30 RPM; keep headroom.
+    assert 0 < int(env["LLM_TPM_LIMIT"]) < 16_000
+    assert 0 < int(env["LLM_RPM_LIMIT"]) < 30
+    # Fixed sleeps are redundant once the shared limiter paces every call.
+    assert float(env["LLM_TRIAGE_SLEEP_SECONDS"]) == 0
+    assert float(env["LLM_CALL_SLEEP_SECONDS"]) == 0

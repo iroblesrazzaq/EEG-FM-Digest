@@ -21,9 +21,9 @@ if __package__ in {None, ""}:
     sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from eegfm_digest.arxiv import ArxivFetchError  # noqa: E402
-from eegfm_digest.config import Config, load_config  # noqa: E402
+from eegfm_digest.config import Config, load_config, stage_llm_config  # noqa: E402
 from eegfm_digest.db import DigestDB  # noqa: E402
-from eegfm_digest.llm import LLMCallConfig, LLMRateLimitError, provider_base_url  # noqa: E402
+from eegfm_digest.llm import LLMRateLimitError  # noqa: E402
 from eegfm_digest.pipeline import run_month  # noqa: E402
 from eegfm_digest.row_views import is_fallback_triage  # noqa: E402
 from eegfm_digest.stage_context import load_triage_stage_context  # noqa: E402
@@ -46,14 +46,7 @@ def month_range_desc(start: str, end: str) -> list[str]:
 
 
 def triage_cache_version(cfg: Config) -> str:
-    llm_cfg = LLMCallConfig(
-        provider=cfg.llm_provider,
-        api_key="",
-        model=cfg.llm_model_triage,
-        temperature=cfg.llm_temperature_triage,
-        max_output_tokens=cfg.llm_max_output_tokens_triage,
-        base_url=provider_base_url(cfg.llm_provider),
-    )
+    llm_cfg = stage_llm_config(cfg, "triage", api_key="")
     return str(load_triage_stage_context(llm_cfg).descriptor["cache_version"])
 
 

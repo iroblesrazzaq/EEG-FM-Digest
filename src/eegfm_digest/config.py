@@ -4,7 +4,9 @@ from dataclasses import dataclass
 from pathlib import Path
 import os
 
-from .llm import infer_provider_from_env
+from typing import Literal
+
+from .llm import LLMCallConfig, infer_provider_from_env, normalize_provider, provider_base_url
 
 DEFAULT_LLM_MODEL = "gemma-4-31b-it"
 
@@ -38,6 +40,12 @@ class Config:
     llm_temperature_summary: float = 0.2
     llm_max_output_tokens_triage: int = 1024
     llm_max_output_tokens_summary: int = 2048
+    # Parallel triage calls per month (DB writes stay on the main thread).
+    llm_triage_workers: int = 1
+    # OpenAI-compatible `reasoning_effort` per stage; "" = provider default.
+    llm_reasoning_effort_triage: str = ""
+    llm_reasoning_effort_summary: str = ""
+    llm_timeout_seconds: float = 300.0
     daily_max_stragglers: int = 0
 
 
@@ -80,5 +88,49 @@ def load_config() -> Config:
         llm_temperature_summary=float(os.environ.get("LLM_TEMPERATURE_SUMMARY", "0.2")),
         llm_max_output_tokens_triage=int(os.environ.get("LLM_MAX_OUTPUT_TOKENS_TRIAGE", "1024")),
         llm_max_output_tokens_summary=int(os.environ.get("LLM_MAX_OUTPUT_TOKENS_SUMMARY", "2048")),
+        llm_triage_workers=max(1, int(os.environ.get("LLM_TRIAGE_WORKERS", "1"))),
+        llm_reasoning_effort_triage=os.environ.get("LLM_REASONING_EFFORT_TRIAGE", "").strip(),
+        llm_reasoning_effort_summary=os.environ.get("LLM_REASONING_EFFORT_SUMMARY", "").strip(),
+        llm_timeout_seconds=float(os.environ.get("LLM_TIMEOUT_SECONDS", "300")),
         daily_max_stragglers=max(0, int(os.environ.get("DAILY_MAX_STRAGGLERS", "0"))),
+    )
+
+
+def stage_llm_config(
+    cfg: Config,
+    stage: Literal["triage", "summary"],
+    *,
+    api_key: str,
+    provider: str | None = None,
+    model: str | None = None,
+) -> LLMCallConfig:
+    """Build a stage's LLMCallConfig from ``cfg``.
+
+    Every entrypoint (pipeline, batch, backfill, scripts) goes through this
+    so per-stage knobs such as reasoning effort and timeout cannot be
+    silently dropped by one caller.  ``provider``/``model`` override cfg
+    (batch configs choose them per run).
+    """
+    resolved_provider = normalize_provider(provider or cfg.llm_provider)
+    if stage == "triage":
+        default_model = cfg.llm_model_triage
+        temperature = cfg.llm_temperature_triage
+        max_output_tokens = cfg.llm_max_output_tokens_triage
+        reasoning_effort = cfg.llm_reasoning_effort_triage
+    elif stage == "summary":
+        default_model = cfg.llm_model_summary
+        temperature = cfg.llm_temperature_summary
+        max_output_tokens = cfg.llm_max_output_tokens_summary
+        reasoning_effort = cfg.llm_reasoning_effort_summary
+    else:
+        raise ValueError(f"unknown LLM stage: {stage!r}")
+    return LLMCallConfig(
+        provider=resolved_provider,
+        api_key=api_key,
+        model=model or default_model,
+        temperature=temperature,
+        max_output_tokens=max_output_tokens,
+        base_url=provider_base_url(resolved_provider),
+        reasoning_effort=reasoning_effort or None,
+        timeout_seconds=cfg.llm_timeout_seconds,
     )
