@@ -27,11 +27,11 @@
       "json_path": "digest/2026-11/papers.json",
       "month": "2026-11",
       "month_label": "November 2026",
-      "month_rev": "04d2b6b6c86ef678",
+      "month_rev": "fc43683448723667",
       "stats": {
-        "accepted": 29,
-        "candidates": 61,
-        "summarized": 29
+        "accepted": 42,
+        "candidates": 173,
+        "summarized": 36
       }
     },
     {
