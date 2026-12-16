@@ -865,8 +865,73 @@
         "pdf": "https://arxiv.org/pdf/2612.21455v1"
       },
       "published_date": "2026-12-14",
-      "summary": null,
-      "summary_failed_reason": "llm_invalid_json",
+      "summary": {
+        "arxiv_id_base": "2612.21455",
+        "categories": [
+          "cs.LG"
+        ],
+        "data_scale": {
+          "channels": 6.0,
+          "datasets": [
+            "Wearanize+"
+          ],
+          "eeg_hours": null,
+          "subjects": 96.0
+        },
+        "detailed_summary": "The study evaluates 16 foundation models across four taxonomies (PSG, EEG, PPG, and time-series) to assess their ability to decode clinically defined sleep stages from wearable signals. It finds that PSG-specific foundation models achieve the highest performance and provide consistent benefits over training from scratch, even without exact modality alignment. Using the Wearanize+ dataset, the authors demonstrate that combining representations from different model categories can further improve sleep-staging accuracy.",
+        "evaluation": {
+          "benchmarks": [
+            "Wearanize+ dataset"
+          ],
+          "headline_results": [
+            "PSG FMs (OSF, SleepGPT) achieved macro-F1 > 51%",
+            "TSFMs achieved macro-F1 46-49%",
+            "Fusion of SleepGPT and Chronos reached macro-F1 54.10%"
+          ],
+          "tasks": [
+            "Wearable sleep staging"
+          ]
+        },
+        "key_points": [
+          "Benchmark study: Evaluates the transferability of 16 physiological foundation models to consumer-grade wearable sleep staging.",
+          "PSG-specific pretraining is most effective, with models like OSF and SleepGPT achieving macro-F1 scores exceeding 51%.",
+          "Fusion of pretrained representations, such as SleepGPT and Chronos, can improve performance beyond any single model, reaching a macro-F1 of 54.10%."
+        ],
+        "limitations": [
+          "Mismatch between dense pretraining montages and sparse wearable EEG.",
+          "Difficulty of distinguishing fine-grained sleep stages from PPG alone.",
+          "Fusion benefits were not consistent across all model pairs.",
+          "No systematic relationship found between representational similarity and fusion gains."
+        ],
+        "method": {
+          "architecture": "Linear probing on frozen embeddings from 16 pretrained foundation models.",
+          "finetuning": "Linear classifier trained on extracted embeddings.",
+          "objective": "Sleep stage classification (Wake, N1, N2, N3, REM).",
+          "pretraining": "Evaluated models were pretrained on PSG, EEG, PPG, or general time-series data."
+        },
+        "notes": "{\"chars\": 21581, \"error\": null, \"pages\": 5, \"tool\": \"pymupdf\"};input_mode=fulltext;prompt_tokens=6688",
+        "one_liner": "A systematic evaluation of physiological foundation models' transferability to wearable sleep staging.",
+        "open_source": {
+          "code_url": null,
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "benchmark",
+        "published_date": "2026-12-14",
+        "tags": {
+          "backbone": [],
+          "objective": [],
+          "paper_type": [
+            "benchmark"
+          ],
+          "tokenization": [],
+          "topology": []
+        },
+        "title": "Making Sense of Sleep at Home: Staging Sleep on Consumer-Grade Wearables from Physiological Foundation Models",
+        "unique_contribution": "Demonstrates that PSG-specific foundation models generalize most effectively to wearable sleep staging, outperforming general EEG, PPG, and time-series models.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
       "title": "Making Sense of Sleep at Home: Staging Sleep on Consumer-Grade Wearables from Physiological Foundation Models",
       "triage": {
         "confidence": 0.9,
@@ -877,18 +942,161 @@
           "Fits the ecosystem criteria for benchmarking and evaluation of EEG-FMs."
         ]
       }
+    },
+    {
+      "arxiv_id": "2612.23873v1",
+      "arxiv_id_base": "2612.23873",
+      "authors": [
+        "Hyunwoo Seo",
+        "Byeongyeon So",
+        "Jiwon Kim",
+        "Seoyoung Jin",
+        "Minseong Kim",
+        "Youngjun Song",
+        "Woon-Hong Yeo",
+        "Chiehyeon Lim"
+      ],
+      "categories": [
+        "cs.LG",
+        "cs.AI"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2612.23873v1",
+        "pdf": "https://arxiv.org/pdf/2612.23873v1"
+      },
+      "published_date": "2026-12-15",
+      "summary": {
+        "arxiv_id_base": "2612.23873",
+        "categories": [
+          "cs.LG",
+          "cs.AI"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "27 datasets"
+          ],
+          "eeg_hours": 10956.0,
+          "subjects": null
+        },
+        "detailed_summary": "NERVE proposes a foundation model designed to overcome low signal-to-noise ratios (SNR), high inter-subject variability, and complex electrode-cortical spatial dependencies in EEG signals. It employs a noise-robust neural tokenizer for discrete tokenization via temporal-spectral reconstruction and an Electrode-Cortical-Routing (ECR) transformer to model latent cortical interactions. The model is pre-trained on 27 datasets and demonstrates superior robustness to noise and competitive performance across five BCI tasks compared to existing foundation models.",
+        "evaluation": {
+          "benchmarks": [
+            "8 public datasets",
+            "Consumer-grade EEG benchmark"
+          ],
+          "headline_results": [
+            "Competitive performance across 5 BCI tasks",
+            "Superior robustness to EMG, EOG, Gaussian, and Pink noise compared to BIOT, LaBraM, and CBraMod"
+          ],
+          "tasks": [
+            "BCI tasks"
+          ]
+        },
+        "key_points": [
+          "New EEG foundation model: NERVE addresses signal acquisition challenges including low SNR, high variability, and electrode-cortical spatial dependencies.",
+          "Method novelty: Combines a noise-robust neural tokenizer for discrete EEG tokens with an ECR transformer that models electrode interactions through latent cortical groups.",
+          "Strong evidence: Pre-trained on 10,956 hours of EEG data and shows improved robustness to diverse noise types (e.g., EMG, EOG) and gains on consumer-grade benchmarks."
+        ],
+        "limitations": [
+          "Synthetic perturbations may not fully capture real-world EEG artifact distributions.",
+          "Pre-training corpus lacks large-scale clinical EEG data (e.g., TUEG).",
+          "Scaling behavior with more diverse recordings remains to be investigated.",
+          "Needs further validation on in-the-wild clinical EEG with patient-specific pathology."
+        ],
+        "method": {
+          "architecture": "Electrode-Cortical-Routing (ECR) transformer",
+          "finetuning": "Evaluated on downstream BCI tasks",
+          "objective": "Masked neural code prediction with variability-robust regularization",
+          "pretraining": "Two-stage process: noise-robust neural tokenizer (temporal-spectral reconstruction) followed by masked patch prediction"
+        },
+        "notes": "{\"chars\": 138088, \"error\": null, \"pages\": 39, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8048;max_tokens=8000",
+        "one_liner": "A noise- and variability-robust EEG foundation model utilizing a neural tokenizer and electrode-cortical-routing transformer to handle signal acquisition challenges.",
+        "open_source": {
+          "code_url": "https://github.com/NERVE-2026/NERVE",
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "new_model",
+        "published_date": "2026-12-15",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [
+            "discrete-code-prediction",
+            "masked-reconstruction"
+          ],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [
+            "discrete-tokens"
+          ],
+          "topology": [
+            "channel-flexible"
+          ]
+        },
+        "title": "NERVE: Noise-Variability-Robust EEG Foundation Model with Soft Electrode-Cortical Interactions",
+        "unique_contribution": "Introduces a noise-robust neural tokenizer and an electrode-cortical-routing transformer to systematically address signal acquisition challenges like low SNR and latent spatial dependencies during pre-training.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "NERVE: Noise-Variability-Robust EEG Foundation Model with Soft Electrode-Cortical Interactions",
+      "triage": {
+        "confidence": 1.0,
+        "decision": "accept",
+        "reasons": [
+          "Explicitly proposes 'NERVE', a novel EEG foundation model designed as a universal representation learner.",
+          "Utilizes a pre-training strategy involving a noise-robust neural tokenizer and masked EEG patch prediction.",
+          "Demonstrates broad transferability by evaluating performance across diverse BCI tasks and comparing against existing EEG foundation models."
+        ]
+      }
+    },
+    {
+      "arxiv_id": "2612.24072v1",
+      "arxiv_id_base": "2612.24072",
+      "authors": [
+        "Zhige Chen",
+        "Zehao Liu",
+        "Chengxuan Qin",
+        "Rui Yang",
+        "Kay Chen Tan",
+        "Jibin Wu"
+      ],
+      "categories": [
+        "cs.LG"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2612.24072v1",
+        "pdf": "https://arxiv.org/pdf/2612.24072v1"
+      },
+      "published_date": "2026-12-15",
+      "summary": null,
+      "summary_failed_reason": "llm_invalid_json",
+      "title": "MIND-EEG: Scaling EEG Foundation Models with 800k Hours of Heterogeneous Data",
+      "triage": {
+        "confidence": 1.0,
+        "decision": "accept",
+        "reasons": [
+          "Explicitly introduces MIND-EEG as a general-purpose EEG foundation model.",
+          "Pretrained on a massive, heterogeneous corpus of 800k hours from 353 datasets for broad transfer.",
+          "Provides systematic scaling analysis of pretraining data and model capacity for EEG-FMs.",
+          "Evaluated across 20 diverse downstream datasets to demonstrate generalization."
+        ]
+      }
     }
   ],
   "stats": {
-    "accepted": 9,
-    "candidates": 30,
-    "summarized": 8
+    "accepted": 11,
+    "candidates": 35,
+    "summarized": 10
   },
   "top_picks": [
+    "2612.23873",
     "2612.20103",
     "2612.12572",
     "2612.10250",
-    "2612.05228",
-    "2612.04233"
+    "2612.05228"
   ]
 }
