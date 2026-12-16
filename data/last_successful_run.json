@@ -2,10 +2,10 @@
   "affected_months": [
     "2026-12"
   ],
-  "last_query_end_utc": "2026-12-15T07:28:56Z",
-  "last_success_utc": "2026-12-15T07:28:56Z",
-  "papers_accepted": 9,
-  "papers_fetched": 6,
-  "run_id": "2026-12-15T07:28:56Z",
+  "last_query_end_utc": "2026-12-16T04:42:19Z",
+  "last_success_utc": "2026-12-16T04:42:19Z",
+  "papers_accepted": 11,
+  "papers_fetched": 5,
+  "run_id": "2026-12-16T04:42:19Z",
   "version": 1
 }
