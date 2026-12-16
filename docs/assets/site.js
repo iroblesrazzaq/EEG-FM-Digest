@@ -43,6 +43,28 @@ const TAG_LABELS = {
   },
 };
 
+// First-class modality views (?modality=<code>). Short pill labels live in
+// TAG_LABELS.modality; these are the sub-digest names shown in the header.
+const MODALITY_PARAM = "modality";
+const MODALITY_CODES = Object.keys(TAG_LABELS.modality);
+const MODALITY_SITE_NAMES = {
+  eeg: "EEG Foundation Model Digest",
+  meg: "MEG Foundation Model Digest",
+  ieeg: "iEEG Foundation Model Digest",
+  spikes: "Spiking & Calcium Foundation Model Digest",
+  fmri: "fMRI Foundation Model Digest",
+  fnirs: "fNIRS Foundation Model Digest",
+};
+const MODALITY_TAB_NAMES = {
+  eeg: "EEG-FM Digest",
+  meg: "MEG-FM Digest",
+  ieeg: "iEEG-FM Digest",
+  spikes: "Spiking-FM Digest",
+  fmri: "fMRI-FM Digest",
+  fnirs: "fNIRS-FM Digest",
+};
+const BRAIN_TAB_NAME = "Brain-FM Digest";
+
 const MONTH_CACHE_SCHEMA_VERSION = "v1";
 const MONTH_CACHE_PREFIX = "eegfm:monthPayload";
 const monthPayloadMem = new Map();
@@ -543,6 +565,163 @@ function normalizeModalities(raw) {
   return out;
 }
 
+function normalizeModalityCode(value) {
+  const code = String(value || "").trim().toLowerCase();
+  return MODALITY_CODES.includes(code) ? code : "";
+}
+
+function readModalityFromUrl() {
+  if (typeof window === "undefined") {
+    return "";
+  }
+  try {
+    return normalizeModalityCode(new URLSearchParams(window.location.search).get(MODALITY_PARAM));
+  } catch (_err) {
+    return "";
+  }
+}
+
+function writeModalityToUrl(modality) {
+  if (typeof window === "undefined" || !window.history || !window.history.replaceState) {
+    return;
+  }
+  window.history.replaceState(window.history.state, "", withModality(window.location.href, modality));
+}
+
+// Adds/replaces/removes ?modality= on an internal href, keeping other query
+// params and the #fragment. External, mailto, and pure-fragment links pass through.
+function withModality(href, modality) {
+  const raw = String(href || "");
+  if (!raw || /^(mailto:|#)/i.test(raw)) {
+    return raw;
+  }
+  if (/^https?:/i.test(raw) && typeof window !== "undefined" && !raw.startsWith(window.location.origin)) {
+    return raw;
+  }
+  const hashIndex = raw.indexOf("#");
+  const hash = hashIndex >= 0 ? raw.slice(hashIndex) : "";
+  const beforeHash = hashIndex >= 0 ? raw.slice(0, hashIndex) : raw;
+  const queryIndex = beforeHash.indexOf("?");
+  const path = queryIndex >= 0 ? beforeHash.slice(0, queryIndex) : beforeHash;
+  const params = new URLSearchParams(queryIndex >= 0 ? beforeHash.slice(queryIndex + 1) : "");
+  if (modality) {
+    params.set(MODALITY_PARAM, modality);
+  } else {
+    params.delete(MODALITY_PARAM);
+  }
+  const query = params.toString();
+  return `${path}${query ? `?${query}` : ""}${hash}`;
+}
+
+function paperHasModality(paper, modality) {
+  return !modality || asArray(paper?.modalities).includes(modality);
+}
+
+function modalityLabel(modality) {
+  return modality ? tagValueLabel("modality", modality) : "";
+}
+
+// Per-modality accepted counts for a manifest row. Older manifests have no
+// modality_counts; everything in them was accepted as EEG.
+function rowModalityCount(row, modality) {
+  const accepted = safeNumber(row?.stats?.accepted, 0);
+  if (!modality) {
+    return accepted;
+  }
+  const counts = row?.modality_counts;
+  if (counts && typeof counts === "object") {
+    return safeNumber(counts[modality], 0);
+  }
+  return modality === "eeg" ? accepted : 0;
+}
+
+function manifestModalityTotals(monthRows) {
+  const totals = { "": 0 };
+  for (const code of MODALITY_CODES) {
+    totals[code] = 0;
+  }
+  for (const row of Array.isArray(monthRows) ? monthRows : []) {
+    for (const code of Object.keys(totals)) {
+      totals[code] += rowModalityCount(row, code);
+    }
+  }
+  return totals;
+}
+
+function paperModalityTotals(papers) {
+  const totals = { "": papers.length };
+  for (const code of MODALITY_CODES) {
+    totals[code] = papers.filter((paper) => paperHasModality(paper, code)).length;
+  }
+  return totals;
+}
+
+// Header chrome for the active modality: pill state and counts, sub-digest
+// title, tab title, and modality-carrying internal nav links.
+function syncModalityChrome(modality, totals) {
+  if (typeof document === "undefined") {
+    return;
+  }
+  document.querySelectorAll(".modality-nav .modality-pill").forEach((pill) => {
+    const code = normalizeModalityCode(pill.getAttribute("data-modality"));
+    const active = code === modality;
+    pill.classList.toggle("active", active);
+    if (active) {
+      pill.setAttribute("aria-current", "page");
+    } else {
+      pill.removeAttribute("aria-current");
+    }
+    const countEl = pill.querySelector(".modality-pill-count");
+    if (countEl) {
+      const value = totals && Object.prototype.hasOwnProperty.call(totals, code) ? totals[code] : null;
+      countEl.textContent = value === null ? "" : String(value);
+    }
+  });
+  document.querySelectorAll(".site-nav a.site-nav-link:not(.site-nav-link-repo), a.site-title-link").forEach((link) => {
+    if (!link.dataset.baseHref) {
+      link.dataset.baseHref = link.getAttribute("href") || "";
+    }
+    link.setAttribute("href", withModality(link.dataset.baseHref, modality));
+  });
+  const titleLink = document.querySelector(".site-title-link");
+  if (titleLink) {
+    if (!titleLink.dataset.baseTitle) {
+      titleLink.dataset.baseTitle = titleLink.textContent || "";
+    }
+    titleLink.textContent = modality ? MODALITY_SITE_NAMES[modality] : titleLink.dataset.baseTitle;
+  }
+  const root = document.documentElement;
+  if (!root.dataset.baseTitle) {
+    root.dataset.baseTitle = document.title;
+  }
+  document.title = modality
+    ? root.dataset.baseTitle.replace(BRAIN_TAB_NAME, MODALITY_TAB_NAMES[modality])
+    : root.dataset.baseTitle;
+  if (document.body) {
+    document.body.dataset.modality = modality || "all";
+  }
+}
+
+// Pills switch the view in place on pages that host the digest app; other
+// pages (About, Model Gallery) keep the plain links to the home view.
+function bindModalityNav(onChange) {
+  const nav = typeof document !== "undefined" ? document.querySelector(".modality-nav") : null;
+  if (!nav || nav.dataset.bound === "1") {
+    return;
+  }
+  nav.dataset.bound = "1";
+  nav.addEventListener("click", (event) => {
+    const pill = event.target && typeof event.target.closest === "function" ? event.target.closest(".modality-pill") : null;
+    if (!pill || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+      return;
+    }
+    event.preventDefault();
+    const modality = normalizeModalityCode(pill.getAttribute("data-modality"));
+    writeModalityToUrl(modality);
+    onChange(modality);
+  });
+}
+
 // Summary tags plus the triage-derived modality, so modality filters, chips,
 // and CSV export reuse the tag machinery.
 function paperTags(paper) {
@@ -649,6 +828,10 @@ function normalizeManifest(raw, fallbackMonths) {
         json_path: String(row.json_path || `digest/${month}/papers.json`),
         month_rev: normalizeMonthRev(row.month_rev),
         stats: normalizeStats(row.stats, []),
+        modality_counts:
+          row.modality_counts && typeof row.modality_counts === "object"
+            ? Object.fromEntries(MODALITY_CODES.map((code) => [code, safeNumber(row.modality_counts[code], 0)]))
+            : null,
         empty_state: String(row.empty_state || "unknown"),
         featured:
           row.featured && typeof row.featured === "object"
@@ -657,6 +840,9 @@ function normalizeManifest(raw, fallbackMonths) {
                 title: String(row.featured.title || "").trim(),
                 one_liner: String(row.featured.one_liner || "").trim(),
                 abs_url: String(row.featured.abs_url || "").trim(),
+                modalities: asArray(row.featured.modalities)
+                  .map((value) => normalizeModalityCode(value))
+                  .filter(Boolean),
               }
             : null,
       };
@@ -788,17 +974,15 @@ function sortPapers(papers, sortBy) {
 }
 
 function monthBaseCount(state) {
-  if (state.view === "month") {
-    return state.papers.length;
+  const papers = state.papers.filter((paper) => paperHasModality(paper, state.modality));
+  if (state.view === "month" || state.selectedMonth === "all") {
+    return papers.length;
   }
-  if (state.selectedMonth === "all") {
-    return state.papers.length;
-  }
-  return state.papers.filter((paper) => paper.month === state.selectedMonth).length;
+  return papers.filter((paper) => paper.month === state.selectedMonth).length;
 }
 
 function filteredPapersForState(state) {
-  let filtered = state.papers;
+  let filtered = state.papers.filter((paper) => paperHasModality(paper, state.modality));
   if (state.view === "explore" && state.selectedMonth !== "all") {
     filtered = filtered.filter((paper) => paper.month === state.selectedMonth);
   }
@@ -848,13 +1032,23 @@ function renderFeaturedNullState(app, state) {
   if (!slot) {
     return;
   }
-  if (state.view !== "month" || !state.hasFeaturedPaperId || state.featuredPaperId) {
+  if (state.view !== "month" || !state.hasFeaturedPaperId) {
     slot.innerHTML = "";
     return;
   }
+  if (state.featuredPaperId) {
+    const featured = state.papers.find((paper) => paper.arxiv_id_base === state.featuredPaperId);
+    if (!featured || paperHasModality(featured, state.modality)) {
+      slot.innerHTML = "";
+      return;
+    }
+  }
+  const text = state.modality && state.featuredPaperId
+    ? `This month's featured paper isn't tagged ${modalityLabel(state.modality)}.`
+    : "No featured paper this month. Check back soon!";
   slot.innerHTML = `
     <article class="card featured-empty-card" data-testid="featured-empty-card">
-      <p class="featured-empty-card-text">No featured paper this month. Check back soon!</p>
+      <p class="featured-empty-card-text">${esc(text)}</p>
     </article>
   `;
 }
@@ -1169,7 +1363,10 @@ function syncExploreExportState(app, state) {
   }
 }
 
-function renderTagGroups(state, tagOptions, compact, categories = TAG_ORDER) {
+// Tag categories offered as checkbox filters (modality has its own switcher).
+const FILTER_TAG_CATEGORIES = TAG_ORDER.filter((category) => category !== "modality");
+
+function renderTagGroups(state, tagOptions, compact, categories = FILTER_TAG_CATEGORIES) {
   const groups = categories.map((category) => {
     const mergedValues = new Set(tagOptions[category] || []);
     for (const value of state.selectedTags[category] || []) {
@@ -1378,16 +1575,10 @@ function renderMonthControls(app, state) {
   if (!controls) {
     return;
   }
-  const tagOptions = collectTagOptions(state.papers);
-  const modalityGroup = renderTagGroups(state, tagOptions, true, ["modality"]);
-  const tagGroups = renderTagGroups(
-    state,
-    tagOptions,
-    true,
-    TAG_ORDER.filter((category) => category !== "modality"),
-  );
+  // Modality is chosen with the header pills, not a tag checkbox.
+  const tagOptions = collectTagOptions(state.papers.filter((paper) => paperHasModality(paper, state.modality)));
+  const tagGroups = renderTagGroups(state, tagOptions, true, FILTER_TAG_CATEGORIES);
   controls.innerHTML = `
-    ${modalityGroup ? `<div class="modality-filter-row">${modalityGroup}</div>` : ""}
     <div class="control-row month-controls-row">
       <label class="control" for="sort-select">
         <span>Sort</span>
@@ -1443,6 +1634,7 @@ function renderResults(app, state) {
   }
 
   const hasAnyActiveFilter =
+    !!state.modality ||
     hasTagFilters(state) ||
     !!String(state.dateFrom || "").trim() ||
     !!String(state.dateTo || "").trim();
@@ -1468,16 +1660,21 @@ function renderResults(app, state) {
 
   if (state.view === "month") {
     const baseCount = monthBaseCount(state);
-    meta.textContent = `Showing ${filtered.length} of ${baseCount} accepted papers for ${monthDisplayLabel(state.month)}.`;
+    const kind = state.modality ? `${modalityLabel(state.modality)} papers` : "accepted papers";
+    meta.textContent = `Showing ${filtered.length} of ${baseCount} ${kind} for ${monthDisplayLabel(state.month)}.`;
   } else {
-    meta.textContent = `${filtered.length} results`;
+    meta.textContent = `${filtered.length} ${state.modality ? `${modalityLabel(state.modality)} ` : ""}results`;
   }
 
   if (!filtered.length) {
     const monthKey = state.view === "month" ? state.month : state.selectedMonth;
     const noFilters =
       !state.query && !hasTagFilters(state) && !String(state.dateFrom || "").trim() && !String(state.dateTo || "").trim();
-    if (monthKey === "all" && noFilters) {
+    if (state.modality && noFilters && state.papers.length) {
+      results.innerHTML = `<p class="empty-state">No ${esc(modalityLabel(state.modality))} papers ${
+        monthKey === "all" ? "match" : `in ${esc(monthDisplayLabel(monthKey))}`
+      }. <a href="${esc(withModality(window.location.href, ""))}">Show all brain FMs</a>.</p>`;
+    } else if (monthKey === "all" && noFilters) {
       results.innerHTML = "<p class='empty-state'>No accepted papers are available for the selected month set.</p>";
     } else if (monthKey !== "all" && noFilters) {
       results.innerHTML = `<p class="empty-state">${esc(monthEmptyMessage(monthKey, state.monthStats[monthKey]))}</p>`;
@@ -1607,11 +1804,32 @@ function renderHome(app, state) {
   controls.innerHTML = "";
   controls.style.display = "none";
 
+  // Under a modality view each month counts only that modality's papers and
+  // shows its featured paper only when the pick belongs to that modality.
+  const modality = state.modality || "";
+  const label = modalityLabel(modality);
+  const monthRows = state.monthRows.map((row) => {
+    if (!modality) {
+      return row;
+    }
+    const featuredMods = asArray(row.featured?.modalities);
+    const featuredMatches =
+      row.featured && (featuredMods.length ? featuredMods.includes(modality) : modality === "eeg");
+    return {
+      ...row,
+      href: withModality(row.href, modality),
+      stats: { ...row.stats, accepted: rowModalityCount(row, modality) },
+      featured: featuredMatches ? row.featured : null,
+      featuredHidden: Boolean(row.featured && !featuredMatches),
+    };
+  });
   // Chart uses the full manifest timeline so yearly totals include zero-accept months.
-  const rows = visibleMonthRows(state);
-  renderVolumeChart(chart, buildVolumeSeries(state.monthRows, state.latestMonth));
+  const rows = monthRows.filter((row) => monthHasPapers(row));
+  renderVolumeChart(chart, buildVolumeSeries(monthRows, state.latestMonth));
   if (!rows.length) {
-    results.innerHTML = "<p class='empty-state'>No monthly digests to show yet.</p>";
+    results.innerHTML = modality
+      ? `<p class='empty-state'>No ${esc(label)} papers in the digest yet.</p>`
+      : "<p class='empty-state'>No monthly digests to show yet.</p>";
     return;
   }
 
@@ -1648,6 +1866,12 @@ function renderHome(app, state) {
                   <p class="small">Featured paper</p>
                   <p class="featured-title"><a class="featured-paper-link" href="${esc(featured.abs_url || row.href)}">${esc(featured.title)}</a></p>
                   ${featured.one_liner ? `<p class="small">${esc(featured.one_liner)}</p>` : ""}
+                </div>
+              `
+              : row.featuredHidden
+              ? `
+                <div class="featured-paper featured-paper-empty">
+                  <p class="small">This month's featured paper isn't tagged ${esc(label)}.</p>
                 </div>
               `
               : `
@@ -1828,13 +2052,25 @@ async function setupDigestApp() {
     manifest = normalizeManifest(null, fallbackMonths);
   }
 
+  const manifestTotals = manifestModalityTotals(manifest.months);
+
   if (view === "home") {
     const state = {
       view,
+      modality: readModalityFromUrl(),
       monthRows: manifest.months,
       latestMonth: manifest.latest || (manifest.months[0] && manifest.months[0].month) || "",
     };
+    if (typeof window !== "undefined") {
+      window.__digestAppState = state;
+    }
+    syncModalityChrome(state.modality, manifestTotals);
     renderHome(app, state);
+    bindModalityNav((modality) => {
+      state.modality = modality;
+      syncModalityChrome(modality, manifestTotals);
+      renderHome(app, state);
+    });
     return true;
   }
 
@@ -1878,6 +2114,7 @@ async function setupDigestApp() {
 
   const state = {
     view: view === "all" ? "explore" : view,
+    modality: readModalityFromUrl(),
     month,
     monthRows: manifest.months,
     monthStats,
@@ -1908,13 +2145,32 @@ async function setupDigestApp() {
     window.__digestAppState = state;
   }
 
+  // Month pages count pills from the month's own papers; search counts
+  // across the whole archive from the manifest.
+  const pillTotals = () => (state.view === "month" ? paperModalityTotals(state.papers) : manifestTotals);
+  syncModalityChrome(state.modality, pillTotals());
   if (state.view === "month") {
     renderMonthControls(app, state);
     renderResults(app, state);
   } else {
     renderExploreControls(app, state);
     renderResults(app, state);
+    if (state.modality) {
+      void runExploreSearch(app, state, { commitQuery: false });
+    }
   }
+  bindModalityNav((modality) => {
+    state.modality = modality;
+    syncModalityChrome(modality, pillTotals());
+    if (state.view === "month") {
+      renderMonthControls(app, state);
+      renderResults(app, state);
+    } else if (modality && state.papers.length === 0 && !state.searchTriggered) {
+      void runExploreSearch(app, state, { commitQuery: false });
+    } else {
+      renderResults(app, state);
+    }
+  });
   return true;
 }
 
@@ -1926,6 +2182,7 @@ if (typeof window !== "undefined") {
     buildCurrentCsvForTest: () => buildResultsCsv(window.__digestAppState?.lastFilteredPapers || []),
     buildVolumeSeriesForTest: (monthRows, latestMonth) => buildVolumeSeries(monthRows, latestMonth),
     volumeAxisTicksForTest: (maxValue) => volumeAxisTicks(maxValue),
+    withModalityForTest: (href, modality) => withModality(href, modality),
     clearMemCacheForTest: () => clearMonthMemCache(),
     clearPersistentCacheForTest: () => clearMonthPersistentCache(),
     clearSessionCacheForTest: () => clearMonthSessionCache(),
@@ -1949,6 +2206,9 @@ function setupLegacySearch() {
 }
 
 document.addEventListener("DOMContentLoaded", async () => {
+  // Carry the modality across every page's nav links, including pages
+  // without the digest app (About, Model Gallery).
+  syncModalityChrome(readModalityFromUrl(), null);
   const mounted = await setupDigestApp();
   if (!mounted) {
     setupLegacySearch();

@@ -10,6 +10,8 @@ from .site_payload import month_manifest_item, month_payload
 from .site_templates import (
     render_explore_page,
     render_home_page,
+    MODALITY_VIEWS,
+    render_modality_entry_page,
     render_models_page,
     render_month_page,
     render_process_page,
@@ -68,6 +70,10 @@ def update_home(docs_dir: Path) -> None:
     process_dir = docs_dir / "process"
     process_dir.mkdir(parents=True, exist_ok=True)
     (process_dir / "index.html").write_text(render_process_page(), encoding="utf-8")
+    for code, _label, _name in MODALITY_VIEWS:
+        entry_dir = docs_dir / code
+        entry_dir.mkdir(parents=True, exist_ok=True)
+        (entry_dir / "index.html").write_text(render_modality_entry_page(code), encoding="utf-8")
     manifest = {
         "latest": months[0] if months else None,
         "months": [month_manifest_item(month_dir) for month_dir in month_dirs],

@@ -65,9 +65,20 @@ PROJECT_REPO_URL = "https://github.com/iroblesrazzaq/EEG-FM-Digest"
 PERSONAL_WEBSITE_URL = "https://iroblesrazzaq.github.io/"
 LINKEDIN_URL = "https://www.linkedin.com/in/ismaelroblesrazzaq"
 EMAIL_ADDRESS = "ismaelroblesrazzaq@gmail.com"
-ASSET_VERSION = "20261215-1"
+ASSET_VERSION = "20261216-1"
 SITE_TAB_TITLE_BASE = "Brain-FM Digest"
 MODELS_TAB_LABEL = "Model Gallery"
+
+# First-class modality views: (code, pill label, sub-digest name). The codes
+# match triage ``modalities``; each gets a short entry URL (docs/<code>/).
+MODALITY_VIEWS: list[tuple[str, str, str]] = [
+    ("eeg", "EEG", "EEG Foundation Model Digest"),
+    ("meg", "MEG", "MEG Foundation Model Digest"),
+    ("ieeg", "iEEG / ECoG", "iEEG Foundation Model Digest"),
+    ("spikes", "Spikes / Calcium", "Spiking & Calcium Foundation Model Digest"),
+    ("fmri", "fMRI", "fMRI Foundation Model Digest"),
+    ("fnirs", "fNIRS", "fNIRS Foundation Model Digest"),
+]
 
 ICON_SVGS = {
     "github": (
@@ -226,6 +237,7 @@ def nav_html(
         "</div>"
         f"<nav class='site-nav'>{links}{repo_link}</nav>"
         "</div>"
+        f"{modality_nav_html(home_href)}"
         "<div class='site-shell-meta'>"
         f"<p class='site-byline'>by <strong>{html.escape(AUTHOR_NAME)}</strong></p>"
         f"<div class='site-contact-links'>{contacts}</div>"
@@ -233,6 +245,35 @@ def nav_html(
         "</div>"
         "</header>"
     )
+
+
+def modality_nav_html(home_href: str) -> str:
+    """Modality switcher. Links work without JS (they open the home view for
+    that modality); site.js marks the active pill, adds counts, and switches
+    in place on the home, month, and search pages."""
+    pills = [("", "All brain FMs", home_href)] + [
+        (code, label, f"{home_href}?modality={code}") for code, label, _ in MODALITY_VIEWS
+    ]
+    links = "".join(
+        f"<a class='modality-pill' data-modality='{html.escape(code)}' href='{html.escape(href)}'>"
+        f"<span class='modality-pill-label'>{html.escape(label)}</span>"
+        "<span class='modality-pill-count'></span></a>"
+        for code, label, href in pills
+    )
+    return f"<nav class='modality-nav' aria-label='Recording modality'>{links}</nav>"
+
+
+def render_modality_entry_page(code: str) -> str:
+    """docs/<code>/index.html: a short, shareable URL for one modality view."""
+    name = next((n for c, _, n in MODALITY_VIEWS if c == code), code)
+    target = f"../index.html?modality={code}"
+    return f"""<!doctype html>
+<html><head><meta charset='utf-8'><title>{html.escape(name)}</title>
+<meta http-equiv='refresh' content='0; url={html.escape(target)}'>
+<link rel='canonical' href='{html.escape(target)}'>
+<script>location.replace({json.dumps(target)} + location.hash);</script>
+</head><body><p><a href='{html.escape(target)}'>{html.escape(name)}</a></p></body></html>
+"""
 
 
 def tab_title(suffix: str | None = None) -> str:

@@ -38,8 +38,10 @@ def test_site_js_renders_volume_chart_with_current_year_highlight():
     assert ".volume-y-axis" in style_css
     assert "max-width: 56px" not in style_css
     assert "byYear[year] = (byYear[year] || 0) + safeNumber(row?.stats?.accepted, 0)" in site_js
-    # Full manifest timeline — not visibleMonthRows (which drops zero-accept months).
-    assert "buildVolumeSeries(state.monthRows, state.latestMonth)" in site_js
+    # Full manifest timeline (modality-mapped copy of state.monthRows), not the
+    # visible rows (which drop zero-accept months).
+    assert "const monthRows = state.monthRows.map((row) => {" in site_js
+    assert "buildVolumeSeries(monthRows, state.latestMonth)" in site_js
     assert "buildVolumeSeries(rows, state.latestMonth)" not in site_js
     assert "buildVolumeSeriesForTest: (monthRows, latestMonth) => buildVolumeSeries(monthRows, latestMonth)" in site_js
 
@@ -64,7 +66,7 @@ def test_site_js_exposes_test_hooks_and_submit_driven_search():
     assert "await loadExploreMonthsLazy(app, state, state.monthRows, \"explore\");" in site_js
     assert "void loadExploreMonthsLazy(app, state, manifest.months, view);" not in site_js
     assert 'meta.textContent = "Searching...";' in site_js
-    assert "meta.textContent = `${filtered.length} results`;" in site_js
+    assert 'meta.textContent = `${filtered.length} ${state.modality ? `${modalityLabel(state.modality)} ` : ""}results`;' in site_js
     assert "Showing ${filtered.length} of ${baseCount} accepted papers ${scopeLabel}.${loadingMeta}" not in site_js
     assert "const loadingMeta =" not in site_js
     assert "const legacySession = monthStorage(\"session\");" in site_js
