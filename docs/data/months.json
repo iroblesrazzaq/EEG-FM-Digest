@@ -17,12 +17,17 @@
     },
     {
       "empty_state": "has_papers",
-      "featured": null,
+      "featured": {
+        "abs_url": "http://arxiv.org/abs/2611.03165v1",
+        "arxiv_id_base": "2611.03165",
+        "one_liner": "A systematic scaling study of the LaBraM EEG foundation model, expanding data up to 79,910 hours and model capacity up to 1.97 billion parameters.",
+        "title": "LaBraM at Scale: Scaling Data and Models for EEG Pretraining"
+      },
       "href": "digest/2026-11/index.html",
       "json_path": "digest/2026-11/papers.json",
       "month": "2026-11",
       "month_label": "November 2026",
-      "month_rev": "3ec1a981cb36076d",
+      "month_rev": "04d2b6b6c86ef678",
       "stats": {
         "accepted": 29,
         "candidates": 61,
@@ -31,12 +36,17 @@
     },
     {
       "empty_state": "has_papers",
-      "featured": null,
+      "featured": {
+        "abs_url": "http://arxiv.org/abs/2610.10571v1",
+        "arxiv_id_base": "2610.10571",
+        "one_liner": "A JEPA-based EEG foundation model using a Legendre-polynomial spherical prior and relational spectral regularization to handle diverse electrode geometries and frequency components.",
+        "title": "SPERA: Spherical Prior EEG Foundation Model with Geometry- and Frequency-Aware Latent Prediction"
+      },
       "href": "digest/2026-10/index.html",
       "json_path": "digest/2026-10/papers.json",
       "month": "2026-10",
       "month_label": "October 2026",
-      "month_rev": "6d32a64d723411ce",
+      "month_rev": "103ada39043fc98b",
       "stats": {
         "accepted": 18,
         "candidates": 45,
@@ -45,12 +55,17 @@
     },
     {
       "empty_state": "has_papers",
-      "featured": null,
+      "featured": {
+        "abs_url": "http://arxiv.org/abs/2609.06960v1",
+        "arxiv_id_base": "2609.06960",
+        "one_liner": "iBrain is a unified foundation model that jointly learns from heterogeneous invasive neural recordings, including iEEG and intracortical spiking activity.",
+        "title": "iBrain: A Unified Foundation Model Reading the Brain from Surface to Spikes"
+      },
       "href": "digest/2026-09/index.html",
       "json_path": "digest/2026-09/papers.json",
       "month": "2026-09",
       "month_label": "September 2026",
-      "month_rev": "865bf5e5be4f3bbe",
+      "month_rev": "10c3a6c7fc3cb56d",
       "stats": {
         "accepted": 21,
         "candidates": 49,
@@ -59,12 +74,17 @@
     },
     {
       "empty_state": "has_papers",
-      "featured": null,
+      "featured": {
+        "abs_url": "http://arxiv.org/abs/2608.11656v1",
+        "arxiv_id_base": "2608.11656",
+        "one_liner": "A non-generative EEG-language foundation model that aligns continuous EEG representations with natural-language semantics via latent embedding prediction.",
+        "title": "Continuous-Latent Predictive Modeling with Semantic Alignment for EEG-Language Foundation Models"
+      },
       "href": "digest/2026-08/index.html",
       "json_path": "digest/2026-08/papers.json",
       "month": "2026-08",
       "month_label": "August 2026",
-      "month_rev": "ed75315c1a8a4f10",
+      "month_rev": "79346855be266782",
       "stats": {
         "accepted": 11,
         "candidates": 29,
@@ -73,12 +93,17 @@
     },
     {
       "empty_state": "has_papers",
-      "featured": null,
+      "featured": {
+        "abs_url": "http://arxiv.org/abs/2607.03925v1",
+        "arxiv_id_base": "2607.03925",
+        "one_liner": "A unified framework for the continuous online adaptation of pretrained EEG foundation models to mitigate distribution shifts and task misalignment.",
+        "title": "NeuroOnline: Bridging Pretraining and Online Adaptation for EEG Foundation Models"
+      },
       "href": "digest/2026-07/index.html",
       "json_path": "digest/2026-07/papers.json",
       "month": "2026-07",
       "month_label": "July 2026",
-      "month_rev": "7352eace1543bc51",
+      "month_rev": "a1d831bc399a3a22",
       "stats": {
         "accepted": 15,
         "candidates": 33,
@@ -87,12 +112,17 @@
     },
     {
       "empty_state": "has_papers",
-      "featured": null,
+      "featured": {
+        "abs_url": "http://arxiv.org/abs/2606.20812v1",
+        "arxiv_id_base": "2606.20812",
+        "one_liner": "A sample-efficient EEG foundation model using continuous-time flow matching and a factorized SplitUNet architecture to avoid signal discretization.",
+        "title": "B[FM]$^2$: Brain Foundation Model via Flow Matching with SplitUNet"
+      },
       "href": "digest/2026-06/index.html",
       "json_path": "digest/2026-06/papers.json",
       "month": "2026-06",
       "month_label": "June 2026",
-      "month_rev": "9d5c956c87e1b3be",
+      "month_rev": "437df25718890504",
       "stats": {
         "accepted": 13,
         "candidates": 28,
@@ -101,12 +131,17 @@
     },
     {
       "empty_state": "has_papers",
-      "featured": null,
+      "featured": {
+        "abs_url": "http://arxiv.org/abs/2605.08495v1",
+        "arxiv_id_base": "2605.08495",
+        "one_liner": "A unified, open-source framework for benchmarking NeuroAI models across various brain recording modalities, starting with a large-scale EEG benchmark.",
+        "title": "NeuralBench: A Unifying Framework to Benchmark NeuroAI Models"
+      },
       "href": "digest/2026-05/index.html",
       "json_path": "digest/2026-05/papers.json",
       "month": "2026-05",
       "month_label": "May 2026",
-      "month_rev": "d0ecba787c986bbe",
+      "month_rev": "cd42acb71dbb28ae",
       "stats": {
         "accepted": 24,
         "candidates": 52,
@@ -115,12 +150,17 @@
     },
     {
       "empty_state": "has_papers",
-      "featured": null,
+      "featured": {
+        "abs_url": "http://arxiv.org/abs/2604.16926v1",
+        "arxiv_id_base": "2604.16926",
+        "one_liner": "A systematic benchmark (NeuroAdapt-Bench) evaluating the stability and effectiveness of test-time adaptation methods for EEG foundation models under various distribution shifts.",
+        "title": "Test-Time Adaptation for EEG Foundation Models: A Systematic Study under Real-World Distribution Shifts"
+      },
       "href": "digest/2026-04/index.html",
       "json_path": "digest/2026-04/papers.json",
       "month": "2026-04",
       "month_label": "April 2026",
-      "month_rev": "b9b6126485903e55",
+      "month_rev": "61e911951ed36e51",
       "stats": {
         "accepted": 7,
         "candidates": 19,

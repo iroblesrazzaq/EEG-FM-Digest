@@ -30,6 +30,7 @@ def _persisted_triage(arxiv_id_base: str, data: dict[str, Any]) -> dict[str, Any
         "decision": data["decision"],
         "confidence": float(data["confidence"]),
         "reasons": list(data["reasons"]),
+        "modalities": list(dict.fromkeys(str(m) for m in data.get("modalities", []))),
     }
 
 
@@ -82,6 +83,7 @@ def triage_paper_with_meta(
                     "decision": "reject",
                     "confidence": 0.0,
                     "reasons": ["triage_json_error", "insufficient_valid_output"],
+                    "modalities": [],
                 },
                 {"repair_used": True},
             )

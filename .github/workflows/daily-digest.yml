@@ -112,6 +112,8 @@ jobs:
           LLM_MAX_OUTPUT_TOKENS_SUMMARY: "2048"
           DAILY_MAX_STRAGGLERS: "8"
           LLM_CALL_SLEEP_SECONDS: "45"
+          # ~2k-token triage prompts: ~8s spacing stays under the 16k TPM cap.
+          LLM_TRIAGE_SLEEP_SECONDS: "8"
           LLM_RATE_LIMIT_RETRIES: "8"
           LLM_RATE_LIMIT_BACKOFF_SECONDS: "5"
           LLM_RATE_LIMIT_MAX_SLEEP_SECONDS: "90"

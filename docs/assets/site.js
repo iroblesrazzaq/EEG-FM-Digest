@@ -1,6 +1,17 @@
-const TAG_ORDER = ["paper_type", "backbone", "objective", "tokenization", "topology"];
+const TAG_ORDER = ["modality", "paper_type", "backbone", "objective", "tokenization", "topology"];
+// Payloads written before the Brain-FM expansion carry no modalities; every
+// paper accepted then was an EEG-FM, so EEG is the correct default.
+const LEGACY_MODALITIES = ["eeg"];
 
 const TAG_LABELS = {
+  modality: {
+    eeg: "EEG",
+    meg: "MEG",
+    ieeg: "iEEG / ECoG",
+    spikes: "Spikes / Calcium",
+    fmri: "fMRI",
+    fnirs: "fNIRS",
+  },
   paper_type: {
     "new-model": "New Model",
     "eeg-fm": "New Model",
@@ -508,10 +519,36 @@ function normalizePaper(raw, month) {
             reasons: asArray(raw.triage.reasons).map((item) => String(item)),
           }
         : { decision: "accept", confidence: 0, reasons: [] },
+    modalities: normalizeModalities(raw),
     summary,
     summary_failed_reason: String(raw.summary_failed_reason || "").trim(),
     architecture: normalizeArchitecture(raw.architecture),
   };
+}
+
+function normalizeModalities(raw) {
+  const source = Array.isArray(raw.modalities)
+    ? raw.modalities
+    : raw.triage && Array.isArray(raw.triage.modalities)
+    ? raw.triage.modalities
+    : LEGACY_MODALITIES;
+  const known = TAG_LABELS.modality;
+  const out = [];
+  for (const value of source) {
+    const code = String(value || "").trim().toLowerCase();
+    if (code && known[code] && !out.includes(code)) {
+      out.push(code);
+    }
+  }
+  return out;
+}
+
+// Summary tags plus the triage-derived modality, so modality filters, chips,
+// and CSV export reuse the tag machinery.
+function paperTags(paper) {
+  const tags = paper?.summary?.tags;
+  const base = tags && typeof tags === "object" ? tags : {};
+  return { ...base, modality: asArray(paper?.modalities) };
 }
 
 function normalizeArchitecture(raw) {
@@ -646,10 +683,7 @@ function collectTagOptions(papers) {
     byCategory[category] = new Set();
   }
   for (const paper of papers) {
-    const tags = paper.summary?.tags;
-    if (!tags || typeof tags !== "object") {
-      continue;
-    }
+    const tags = paperTags(paper);
     for (const category of TAG_ORDER) {
       for (const value of asArray(tags[category])) {
         const normalized = String(value || "").trim();
@@ -686,7 +720,7 @@ function hasTagFilters(state) {
 }
 
 function matchesTagFilters(paper, state) {
-  const tags = paper.summary?.tags;
+  const tags = paperTags(paper);
   for (const category of TAG_ORDER) {
     const selected = state.selectedTags[category];
     if (!selected || selected.size === 0) {
@@ -825,11 +859,8 @@ function renderFeaturedNullState(app, state) {
   `;
 }
 
-function renderTagChips(summary) {
-  const tags = summary?.tags;
-  if (!tags || typeof tags !== "object") {
-    return "";
-  }
+function renderTagChips(paper) {
+  const tags = paperTags(paper);
   const chips = [];
   for (const category of TAG_ORDER) {
     for (const rawValue of asArray(tags[category])) {
@@ -876,6 +907,7 @@ function renderPaperCard(paper, view, isFeatured) {
         ${featuredBadge}
         <h3><a href="${absUrl}">${title}</a></h3>
         ${metaHtml}
+        ${renderTagChips(paper)}
         <p class="summary-failed"><strong>Summary unavailable.</strong> ${esc(reason)}</p>
       </article>
     `;
@@ -896,7 +928,7 @@ function renderPaperCard(paper, view, isFeatured) {
   const detailHtml = detailed
     ? `<details class="summary-detail"><summary>Detailed summary</summary><p>${esc(detailed)}</p></details>`
     : "";
-  const tagsHtml = renderTagChips(summary);
+  const tagsHtml = renderTagChips(paper);
 
   const openSource = summary.open_source && typeof summary.open_source === "object" ? summary.open_source : {};
   const codeUrl = String(openSource.code_url || "").trim();
@@ -1062,6 +1094,7 @@ function buildResultsCsv(papers) {
     "key_points",
     "abs_url",
     "pdf_url",
+    "modality",
     "paper_type",
     "backbone",
     "objective",
@@ -1071,7 +1104,7 @@ function buildResultsCsv(papers) {
   const rows = [csvLine(header)];
   for (const paper of papers) {
     const summary = paper.summary || {};
-    const tags = summary.tags && typeof summary.tags === "object" ? summary.tags : {};
+    const tags = paperTags(paper);
     rows.push(
       csvLine([
         paper.month,
@@ -1087,6 +1120,7 @@ function buildResultsCsv(papers) {
         asArray(summary.key_points).join(" | "),
         paper.links?.abs || "",
         paper.links?.pdf || "",
+        asArray(tags.modality).join("; "),
         asArray(tags.paper_type).join("; "),
         asArray(tags.backbone).join("; "),
         asArray(tags.objective).join("; "),
@@ -1135,8 +1169,8 @@ function syncExploreExportState(app, state) {
   }
 }
 
-function renderTagGroups(state, tagOptions, compact) {
-  const groups = TAG_ORDER.map((category) => {
+function renderTagGroups(state, tagOptions, compact, categories = TAG_ORDER) {
+  const groups = categories.map((category) => {
     const mergedValues = new Set(tagOptions[category] || []);
     for (const value of state.selectedTags[category] || []) {
       mergedValues.add(value);
@@ -1345,8 +1379,15 @@ function renderMonthControls(app, state) {
     return;
   }
   const tagOptions = collectTagOptions(state.papers);
-  const tagGroups = renderTagGroups(state, tagOptions, true);
+  const modalityGroup = renderTagGroups(state, tagOptions, true, ["modality"]);
+  const tagGroups = renderTagGroups(
+    state,
+    tagOptions,
+    true,
+    TAG_ORDER.filter((category) => category !== "modality"),
+  );
   controls.innerHTML = `
+    ${modalityGroup ? `<div class="modality-filter-row">${modalityGroup}</div>` : ""}
     <div class="control-row month-controls-row">
       <label class="control" for="sort-select">
         <span>Sort</span>

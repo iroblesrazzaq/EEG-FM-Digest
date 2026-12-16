@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 from typing import Any
 
+from .row_views import triage_modalities
 from .llm import LLMCaller, parse_json_text
 from .triage import validate_json
 
@@ -37,6 +38,7 @@ def _summary_triage_payload(triage: dict[str, Any]) -> dict[str, Any]:
         "decision": triage.get("decision", "reject"),
         "confidence": float(triage.get("confidence", 0.0)),
         "reasons": reasons,
+        "modalities": triage_modalities(triage),
     }
 
 

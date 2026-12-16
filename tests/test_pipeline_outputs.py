@@ -143,7 +143,7 @@ def test_pipeline_writes_backend_rows_and_skips_site(monkeypatch, tmp_path):
     digest = json.loads((month_out / "digest.json").read_text(encoding="utf-8"))
 
     assert [row["arxiv_id_base"] for row in backend_rows] == ["2501.00001", "2501.00002"]
-    assert set(triage_rows[0].keys()) == {"arxiv_id_base", "decision", "confidence", "reasons"}
+    assert set(triage_rows[0].keys()) == {"arxiv_id_base", "decision", "confidence", "reasons", "modalities"}
     assert len(paper_rows) == 1
     assert digest["featured_paper"] is None
 

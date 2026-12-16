@@ -1,15 +1,15 @@
 # SPEC.md
 
 ## 1) Overview
-Implement an incremental “EEG Foundation Model Digest” pipeline.  Historically the pipeline was run once per month; the canonical production mode is now a daily incremental run that re-triages only papers submitted since the last successful run.  The site is still organized one page per month.
+Implement an incremental “Brain Foundation Model Digest” pipeline (originally EEG-only; since Dec 2026 it covers EEG, MEG, iEEG, spikes/calcium, fMRI, and fNIRS).  Historically the pipeline was run once per month; the canonical production mode is now a daily incremental run that re-triages only papers submitted since the last successful run.  The site is still organized one page per month.
 
 Current provider plan:
 - GitHub-hosted scheduled and manual runs use Google AI Studio with `gemma-4-31b-it`
 - OpenRouter remains a supported fallback/provider option for local or batch runs
 
 ### Pipeline stages
-- **Stage 1 (Retrieve):** Query arXiv by relevant categories and a high-recall **title+abstract keyword strategy**.
-- **Stage 2 (Triage):** A configured **Google AI Studio or OpenRouter model** reviews title+abstract and decides whether it is an **EEG-FM** paper (strict JSON output).
+- **Stage 1 (Retrieve):** Query arXiv with one high-recall **title+abstract keyword query per modality group**, unioned.
+- **Stage 2 (Triage):** A configured **Google AI Studio or OpenRouter model** reviews title+abstract and decides whether it is a **Brain-FM** paper and which recording **modalities** it covers (strict JSON output).
 - **Stage 3 (Deep summary):** Download PDF for accepted papers, extract text, and use a stronger configured **Google AI Studio or OpenRouter model** to generate a **deep structured summary** (strict JSON output).
 - **Stage 4 (Publish):** Generate a static GitHub Pages site in `docs/` with **one subpage per month** containing paper cards.
 
@@ -32,17 +32,22 @@ Public site artifacts (GitHub Pages):
 
 ## 2) Definitions
 
-### 2.1 What counts as an EEG Foundation Model paper (EEG-FM)
-A paper is EEG-FM if:
-- EEG is a **primary modality** (EEG / electroencephalography / brainwaves / BCI using EEG),
+### 2.1 What counts as a Brain Foundation Model paper (Brain-FM)
+A paper is Brain-FM if:
+- Recordings of brain activity in an in-scope modality are a **primary** data source: `eeg`, `meg`, `ieeg` (iEEG/ECoG/sEEG), `spikes` (single/multi-unit, LFP, Neuropixels, intracortical, calcium imaging; human or animal), `fmri`, `fnirs`,
 AND
-- The work centers on a **general-purpose pretrained representation/model** intended to transfer/generalize across tasks, datasets, subjects, or settings, often via SSL/pretraining, large-scale training, or “foundation model” framing.
+- The work centers on a **general-purpose pretrained representation/model** intended to transfer/generalize across tasks, datasets, subjects, animals, or recording setups, often via SSL/pretraining, large-scale training, or “foundation model” framing.
+
+Also in scope (ecosystem): benchmarks, adaptation/post-training, applying non-brain FMs (time-series FMs, LLMs, vision/audio) to brain data when framed as FM transfer, scaling/interpretability analyses, pretraining corpora/infrastructure, surveys/roadmaps.
 
 Include borderline papers if plausibly relevant but unclear from abstract (`decision="borderline"`).
 
 Exclude:
-- purely supervised single-task EEG models with no pretraining/transfer/generalization framing
-- non-EEG modalities only (MEG-only, fMRI-only) unless EEG is central
+- purely supervised single-task models with no pretraining/transfer/generalization framing
+- structural imaging only (sMRI, DTI, CT, PET); spiking neural networks without recorded neural data; non-brain biosignals only
+- LLM/vision-to-brain encoding/alignment analyses that do not pretrain a reusable brain-data model
+
+The full operational definition is `prompts/triage.md`.
 
 ## 3) Stage 1: arXiv candidate retrieval
 
@@ -50,29 +55,26 @@ Exclude:
 None.  Retrieval is keyword-only; Stage 2 LLM triage is the precision gate.
 
 ### 3.2 Keyword strategy (title+abstract)
+Source of truth: `src/eegfm_digest/keywords.py`.  One query per modality group
+(`eeg`, `meg`, `ieeg`, `spikes`, `fmri`, `fnirs`, `general`), each:
 
-EEG anchor terms (OR):
-- `eeg`
-- `electroencephalograph*`
-- `brainwave*`
+- `(modality terms, OR) AND (FM terms, OR)`
 
-FM / pretraining anchor terms (OR):
-- `"foundation model"` OR `"brain foundation model"`
-- `pretrain*` / `pre-training` / `pretrained`
-- `"self-supervised"` / `"self supervised"`
-- `"representation learning"`
-- `masked`
-- `transfer` OR `generaliz*`
+FM terms = explicit framing (`"foundation model(s)"`, `pretrain`, `"pre-trained"`, `"pre-training"`, `"self-supervised"`, `"masked autoencoder"`, `"large-scale"`, `generalist`, `"scaling law(s)"`) + broad recall terms (`transfer`, `generalization`, `generalizable`, `"representation learning"`, `masked`, `contrastive`).
 
-### 3.3 arXiv query implementation (literal string)
-Single merged query — EEG anchor terms AND the union of FM/pretraining anchor terms:
+arXiv API constraints (measured; keep these when editing terms):
+- every term gets its own `all:` prefix — `all:(a OR b)` grouping drops matches
+- no wildcards — they are not stemmed (`generaliz*` matched 3 papers where `generalization` matched 42); plain words are stemmed (`pretrain` covers pretrained/pretraining)
+- hyphenated words are phrases and must be listed explicitly (`"pre-trained"`)
+- a single merged query times out at page size 100, hence one query per group
+- ambiguous anchors were removed after sampling (e.g. `two-photon`, `electrophysiology`, `near-infrared spectroscopy`, bare `intracranial`, `neuroimaging`)
 
-- `all:(eeg OR electroencephalograph* OR brainwave*) AND all:("foundation model" OR pretrain OR pretrained OR "self-supervised" OR "self supervised" OR "representation learning" OR masked OR transfer OR generaliz*)`
-
-Implementation notes:
+### 3.3 arXiv query implementation
 - Use arXiv API endpoint `https://export.arxiv.org/api/query`
+- Each group query gets `AND submittedDate:[YYYYMMDDHHMM TO YYYYMMDDHHMM]` for the run window (month mode uses the month bounds).
 - Parameters: `search_query`, `start`, `max_results`, `sortBy=submittedDate`, `sortOrder=descending`
 - Paginate until fewer than `max_results` returned or `start` exceeds a configured cap.
+- Union + dedupe across groups; each candidate records `query_groups` (which groups matched).
 
 ### 3.4 Time window
 For run month `YYYY-MM`, include papers with `published` in:
@@ -101,6 +103,7 @@ Model output keys:
 - `decision` in `["accept", "reject", "borderline"]`
 - `confidence` in `[0,1]`
 - `reasons` (2-4 short evidence-based strings)
+- `modalities` (0-4 of `eeg|meg|ieeg|spikes|fmri|fnirs`; drives the site's modality filter). Rows written before the Brain-FM scope have no `modalities` and are treated as `["eeg"]`.
 
 Persistence rule:
 - pipeline deterministically attaches `arxiv_id_base` outside model output.
@@ -112,6 +115,7 @@ Decision logic:
 If parse/schema fails:
 - retry once with `prompts/repair_json.md`
 - if still failing: store error, mark reject with `confidence=0.0` and reason `triage_json_error`
+- placeholder rows (`triage_json_error`, `triage_exception:*`, `automatic_reject_fallback`) are never served from cache; the next run retries them. Rows with an `editorial_override:*` reason stay cached across prompt changes.
 
 ## 5) Stage 3: Deep summary (PDF + extraction + strong LLM model)
 
@@ -267,6 +271,8 @@ Optional:
 
 ## 11) GitHub Actions
 - `.github/workflows/daily-digest.yml`: production incremental workflow. Runs on a `0 10 * * *` cron and also supports `workflow_dispatch` for verification runs and backfills. It runs `python -m eegfm_digest.run --daily`, then commits outputs + `data/digest.sqlite` even if the pipeline hard-failed (429 / arXiv), and commits `data/last_successful_run.json` only on pipeline success so a run-log advance is never orphaned from the data it describes. Push mints a new GitHub App installation token. The checkout token expires after one hour, and the daily pipeline regularly runs longer than that.
-- Workflows must never auto-set `featured_paper`; leave it `null` unless the CLI flag is provided manually.
+- Workflows must never auto-select a `featured_paper`. Month rebuilds resolve it from the explicit `--feature-paper` flag, else the curated `configs/featured_papers.json`, else the previous local `digest.json`; a fallback id that is not an accepted paper is dropped with a warning.
+- `.github/workflows/backfill.yml`: `workflow_dispatch` with `start_month`/`end_month`; runs `scripts/backfill_months.py`, which calls `run_month` newest-first under a time budget, records finished months in `data/backfill_progress.json` (keyed by triage cache version), and commits partial progress. Re-dispatch to resume.
+- `awesome-sync.yml` only syncs `new_model` papers whose modalities include `eeg`.
 - Test workflow: runs pytest on push/PR.
 - Manual / ad-hoc single-month runs use the CLI locally with `--month` (no scheduled workflow).

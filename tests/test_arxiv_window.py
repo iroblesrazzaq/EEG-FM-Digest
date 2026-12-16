@@ -5,11 +5,13 @@ import pytest
 
 from eegfm_digest.arxiv import (
     ArxivFetchError,
+    fetch_month_candidates,
     fetch_query,
     fetch_window_candidates,
     format_arxiv_datetime,
     group_candidates_by_month,
 )
+from eegfm_digest.keywords import QUERIES
 
 
 FEED_WINDOW = """\
@@ -88,10 +90,39 @@ def test_fetch_window_candidates_adds_date_filter_to_query(monkeypatch):
         client=client,
     )
 
-    assert len(client.calls) == 1  # single merged QUERY
+    assert len(client.calls) == len(QUERIES)  # one query per modality group
     for params in client.calls:
         q = params["search_query"]
         assert "submittedDate:[202604220000 TO 202604230000]" in q
+
+
+def test_fetch_window_candidates_dedupes_across_groups_and_records_matches(monkeypatch):
+    monkeypatch.setattr("eegfm_digest.arxiv.time.sleep", lambda *a, **k: None)
+    client = _CapturingClient()  # every group query returns the same feed
+    papers = fetch_window_candidates(
+        datetime(2026, 4, 22, 0, 0, tzinfo=timezone.utc),
+        datetime(2026, 4, 23, 0, 0, tzinfo=timezone.utc),
+        max_candidates=10,
+        rate_limit_seconds=0,
+        retries=0,
+        retry_backoff_seconds=0,
+        client=client,
+    )
+    assert [p["arxiv_id_base"] for p in papers] == ["2604.00010", "2604.00011"]
+    assert papers[0]["query_groups"] == [group for group, _ in QUERIES]
+
+
+def test_fetch_month_candidates_queries_month_window(monkeypatch):
+    monkeypatch.setattr("eegfm_digest.arxiv.time.sleep", lambda *a, **k: None)
+    client = _CapturingClient()
+    fetch_month_candidates(10, "2026-04", 0, retries=0, retry_backoff_seconds=0, client=client)
+    assert all("submittedDate:[202604010000 TO 202605010000]" in c["search_query"] for c in client.calls)
+
+
+def test_queries_avoid_known_arxiv_api_pitfalls():
+    for _group, query in QUERIES:
+        assert "*" not in query  # wildcards are unstemmed and drop matches
+        assert "all:(" not in query  # grouped field prefixes drop matches
 
 
 def test_fetch_window_candidates_filters_papers_outside_window(monkeypatch):

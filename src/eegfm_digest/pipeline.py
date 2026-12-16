@@ -9,8 +9,9 @@ from pathlib import Path
 
 from .architecture import architecture_from_summary
 from .arxiv import fetch_month_candidates, fetch_window_candidates
+from .featured import resolve_featured_paper
 from .backend_rows import build_backend_rows
-from .cache_meta import build_stage_metadata, is_cache_current
+from .cache_meta import build_stage_metadata, is_summary_cache_current, is_triage_cache_usable
 from .config import Config
 from .db import DigestDB
 from .llm import LLMCallConfig, LLMRateLimitError, build_llm_call, load_api_key, provider_base_url
@@ -214,7 +215,7 @@ def _summarize_one_paper(
         cached_meta = _cached_meta(cached_summary)
         cache_current = bool(
             cached_summary
-            and is_cache_current(cached_meta, summary_ctx.descriptor["cache_version"])
+            and is_summary_cache_current(cached_meta, summary_ctx.descriptor)
         )
         cached_data = cached_summary["data"] if cached_summary else None
         cached_usable = (
@@ -531,15 +532,12 @@ def _rerender_month_from_db(
     )
     write_jsonl(month_out / "backend_rows.jsonl", backend_rows)
 
-    featured_paper = None
-    digest_path = month_out / "digest.json"
-    if digest_path.exists():
-        try:
-            existing = json.loads(digest_path.read_text(encoding="utf-8"))
-            featured_paper = existing.get("featured_paper")
-        except (json.JSONDecodeError, OSError):
-            featured_paper = None
-
+    featured_paper = resolve_featured_paper(
+        month,
+        triage_rows,
+        featured_map_path=cfg.featured_papers_path,
+        existing_digest_path=month_out / "digest.json",
+    )
     digest = build_digest(
         month, candidates, triage_rows, digest_summaries, featured_paper=featured_paper
     )
@@ -763,7 +761,7 @@ def run_month(
             arxiv_id_base = paper["arxiv_id_base"]
             try:
                 cached = None if force else db.get_triage_with_meta(arxiv_id_base)
-                if cached and is_cache_current(cached.get("meta"), triage_ctx.descriptor["cache_version"]):
+                if is_triage_cache_usable(cached, triage_ctx.descriptor["cache_version"]):
                     result_raw = cached["data"]
                 else:
                     result_raw, triage_call_meta = _run_triage_call_with_meta(
@@ -782,6 +780,10 @@ def run_month(
                             updated_at_source=str(paper.get("updated", "")).strip() or None,
                         ),
                     )
+                    # Pace real LLM calls (not cache hits) under provider
+                    # tokens-per-minute limits instead of riding 429 backoff.
+                    if cfg.llm_triage_sleep_seconds > 0:
+                        time.sleep(cfg.llm_triage_sleep_seconds)
                 triage_rows.append(normalize_triage_row(arxiv_id_base, result_raw))
             except Exception as exc:
                 if isinstance(exc, LLMRateLimitError):
@@ -874,7 +876,14 @@ def run_month(
         )
         write_jsonl(month_out / "backend_rows.jsonl", backend_rows)
 
-        digest = build_digest(month, candidates, triage_rows, summaries, featured_paper=feature_paper)
+        featured_paper = resolve_featured_paper(
+            month,
+            triage_rows,
+            explicit=feature_paper,
+            featured_map_path=cfg.featured_papers_path,
+            existing_digest_path=month_out / "digest.json",
+        )
+        digest = build_digest(month, candidates, triage_rows, summaries, featured_paper=featured_paper)
         write_json(month_out / "digest.json", digest)
         if not no_site:
             metadata_map = {c["arxiv_id_base"]: c for c in candidates}

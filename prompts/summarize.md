@@ -1,4 +1,5 @@
-You are writing a deep structured digest summary for an EEG-FM paper.
+You are writing a deep structured digest summary for a brain foundation model (Brain-FM) paper.
+The input `triage.modalities` lists the brain-recording modalities the paper covers (eeg, meg, ieeg, spikes = spiking/LFP/calcium-imaging population recordings, fmri, fnirs). Name the modality accurately in your text; never call a non-EEG paper an EEG paper.
 
 Rules:
 - Use ONLY the provided metadata/abstract/text fields (`fulltext` or `fulltext_slices`).
@@ -34,12 +35,12 @@ What to focus on:
   3) what evidence is presented (dataset/task/result level) if available.
 - key_points: 2-3 concise bullet-style points for UI display.
   The first bullet MUST state what the paper is, starting with paper type in natural wording, e.g.,
-  "New EEG foundation model: ..."
+  "New EEG foundation model: ...", "New fMRI foundation model: ...", or "Benchmark for neural population foundation models: ..."
   Do not use templated labels like "What it is:", "Core method/evidence:", or "Main practical takeaway:".
   Remaining bullet(s) should cover method novelty and strongest concrete evidence/result.
   Avoid copying `unique_contribution` verbatim; partial semantic overlap is allowed.
   Also avoid repeating the same opening clause between `key_points` and `unique_contribution`.
-- data_scale: datasets, subjects, eeg_hours, channels (if present)
+- data_scale: datasets, subjects, eeg_hours, channels (if present). Despite its name, `eeg_hours` holds total hours of brain recordings of any modality; `channels` holds sensors/electrodes/units/parcels as reported. For animal recordings, count animals as subjects.
 - method: architecture + objective + pretraining + finetuning (if present)
 - evaluation: tasks/benchmarks/headline results (if present)
 - open_source: code/weights/license if explicitly mentioned

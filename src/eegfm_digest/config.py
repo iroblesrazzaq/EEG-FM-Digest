@@ -23,6 +23,7 @@ class Config:
     output_dir: Path = Path("outputs")
     data_dir: Path = Path("data")
     docs_dir: Path = Path("docs")
+    featured_papers_path: Path = Path("configs/featured_papers.json")
     max_candidates: int = 1000
     max_accepted: int = 80
     include_borderline: bool = False
@@ -32,6 +33,7 @@ class Config:
     summary_excerpt_chars: int = 18_000
     summary_max_input_tokens: int = 120_000
     llm_call_sleep_seconds: float = 0.0
+    llm_triage_sleep_seconds: float = 0.0
     llm_temperature_triage: float = 0.2
     llm_temperature_summary: float = 0.2
     llm_max_output_tokens_triage: int = 1024
@@ -63,6 +65,7 @@ def load_config() -> Config:
         output_dir=Path(os.environ.get("OUTPUT_DIR", "outputs")),
         data_dir=Path(os.environ.get("DATA_DIR", "data")),
         docs_dir=Path(os.environ.get("DOCS_DIR", "docs")),
+        featured_papers_path=Path(os.environ.get("FEATURED_PAPERS_PATH", "configs/featured_papers.json")),
         max_candidates=int(os.environ.get("MAX_CANDIDATES", "1000")),
         max_accepted=int(os.environ.get("MAX_ACCEPTED", "80")),
         include_borderline=os.environ.get("INCLUDE_BORDERLINE", "false").lower() in {"1", "true", "yes"},
@@ -72,6 +75,7 @@ def load_config() -> Config:
         summary_excerpt_chars=int(os.environ.get("SUMMARY_EXCERPT_CHARS", "18000")),
         summary_max_input_tokens=int(os.environ.get("SUMMARY_MAX_INPUT_TOKENS", "120000")),
         llm_call_sleep_seconds=float(os.environ.get("LLM_CALL_SLEEP_SECONDS", "0")),
+        llm_triage_sleep_seconds=float(os.environ.get("LLM_TRIAGE_SLEEP_SECONDS", "0")),
         llm_temperature_triage=float(os.environ.get("LLM_TEMPERATURE_TRIAGE", "0.2")),
         llm_temperature_summary=float(os.environ.get("LLM_TEMPERATURE_SUMMARY", "0.2")),
         llm_max_output_tokens_triage=int(os.environ.get("LLM_MAX_OUTPUT_TOKENS_TRIAGE", "1024")),

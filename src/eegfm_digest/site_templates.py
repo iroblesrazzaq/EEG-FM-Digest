@@ -6,31 +6,32 @@ import html
 import json
 from typing import Any
 
-from .keywords import EEG_KEYWORDS, FM_KEYWORDS_SET_A, FM_KEYWORDS_SET_B
+from .keywords import FM_KEYWORDS_BROAD, FM_KEYWORDS_STRONG, MODALITY_GROUP_LABELS, MODALITY_KEYWORDS
 from .resources import prompt_path
 
 SHORT_BLURB = (
-    "This digest serves as a monthly update on the current EEG foundation model literature on arXiv. "
+    "This digest serves as a monthly update on the current brain foundation model literature on arXiv — EEG, MEG, iEEG, spiking/calcium, fMRI, and fNIRS. "
     "We filter with arXiv title and abstract keywords, and a triage LLM to decide on papers that qualify. "
     "Then, we generate a summary of the entire paper with an LLM. "
     "I manually choose the featured paper of the month."
 )
 
 PROCESS_DETAILS_INTRO = (
-    "This digest serves as a monthly update on the current EEG foundation model literature. "
-    "I built it so I can keep up to date with the latest EEG FM papers, mostly using Codex 5.3. "
+    "This digest serves as a monthly update on the current brain foundation model literature. "
+    "It started as an EEG-only digest and now covers EEG, MEG, iEEG, spiking/calcium, fMRI, and fNIRS. "
+    "I built it so I can keep up to date with the latest brain FM papers, mostly using Codex 5.3. "
     "The process is as follows:"
 )
 
 PROCESS_DETAILS_STEPS = [
     (
-        "First we call the arXiv API to retrieve papers with EEG-FM-related terms in their title and abstract. "
+        "First we call the arXiv API to retrieve papers that pair a brain-recording term with an FM term in their title and abstract. "
         "This yielded me 492 candidate papers."
     ),
     (
         "Then, I use an LLM on the title and abstract to triage all papers returned by the arXiv search. "
         "The model returns a decision (accept, reject, borderline), its confidence, and 2-4 reasons "
-        "for its decision. 94 papers passed this step."
+        "for its decision, plus the recording modalities the paper covers. 94 papers passed this step."
     ),
     (
         "Finally, for all models accepted by the triage LLM, we download the pdf, extract text with PyMuPDF, "
@@ -43,7 +44,7 @@ PROCESS_DETAILS_FOOTER = (
     "For all previous papers (2021 - Jan 2026), running this whole process cost ~3 million tokens, so each accepted paper costs "
     "~30,000 tokens (including averaged triage costs for papers that don't pass). Crucially, this digest "
     "excludes models pretrained on data from one specific task and fine-tuned specifically for that same task "
-    "- we define an EEG FM as a large model pretrained on EEG data, built with the potential and intention "
+    "- we define a brain FM as a large model pretrained on recordings of brain activity, built with the potential and intention "
     "for broad transfer. I update the digest at least once a month, hopefully every week if I'm diligent."
 )
 
@@ -64,8 +65,8 @@ PROJECT_REPO_URL = "https://github.com/iroblesrazzaq/EEG-FM-Digest"
 PERSONAL_WEBSITE_URL = "https://iroblesrazzaq.github.io/"
 LINKEDIN_URL = "https://www.linkedin.com/in/ismaelroblesrazzaq"
 EMAIL_ADDRESS = "ismaelroblesrazzaq@gmail.com"
-ASSET_VERSION = "20260910-9"
-SITE_TAB_TITLE_BASE = "EEG-FM Digest"
+ASSET_VERSION = "20261215-1"
+SITE_TAB_TITLE_BASE = "Brain-FM Digest"
 MODELS_TAB_LABEL = "Model Gallery"
 
 ICON_SVGS = {
@@ -221,7 +222,7 @@ def nav_html(
         "<div class='site-shell-inner'>"
         "<div class='site-shell-top'>"
         "<div class='site-brand'>"
-        f"<p class='site-title'><a class='site-title-link' href='{html.escape(home_href)}'>EEG Foundation Model Digest</a></p>"
+        f"<p class='site-title'><a class='site-title-link' href='{html.escape(home_href)}'>Brain Foundation Model Digest</a></p>"
         "</div>"
         f"<nav class='site-nav'>{links}{repo_link}</nav>"
         "</div>"
@@ -253,6 +254,11 @@ def month_tab_label(month: str) -> str:
 def render_process_page() -> str:
     step_items = "".join(f"<li>{html.escape(text)}</li>" for text in PROCESS_DETAILS_STEPS)
     limitation_items = "".join(f"<li>{html.escape(text)}</li>" for text in PROCESS_LIMITATIONS)
+    modality_sections = "\n".join(
+        f"<section>\n<p><strong>{html.escape(MODALITY_GROUP_LABELS[group])}</strong></p>\n"
+        f"{keyword_list_html(terms)}\n</section>"
+        for group, terms in MODALITY_KEYWORDS.items()
+    )
     triage_prompt = html.escape(load_prompt_text(prompt_path("triage.md")))
     summary_prompt = html.escape(load_prompt_text(prompt_path("summarize.md")))
     nav = relative_nav("process", 1)
@@ -270,19 +276,16 @@ def render_process_page() -> str:
 <ul>{limitation_items}</ul>
 <h2>arXiv Retrieval Keywords</h2>
 <section class='prompt-details keyword-details'>
-<p class='small'>Matching requires one EEG term plus one FM term set in title/abstract.</p>
+<p class='small'>One arXiv query per modality group: a paper matches when its title/abstract has one modality term AND one FM term. Results are unioned, then triaged.</p>
 <div class='keyword-grid'>
+{modality_sections}
 <section>
-<p><strong>EEG term set</strong> (used in both queries)</p>
-{keyword_list_html(EEG_KEYWORDS)}
+<p><strong>FM terms (explicit framing)</strong></p>
+{keyword_list_html(FM_KEYWORDS_STRONG)}
 </section>
 <section>
-<p><strong>FM term set A</strong></p>
-{keyword_list_html(FM_KEYWORDS_SET_A)}
-</section>
-<section>
-<p><strong>FM term set B</strong></p>
-{keyword_list_html(FM_KEYWORDS_SET_B)}
+<p><strong>FM terms (broad, for recall)</strong></p>
+{keyword_list_html(FM_KEYWORDS_BROAD)}
 </section>
 </div>
 </section>
@@ -326,7 +329,7 @@ def render_month_page(
     <section class='hero-banner month-hero'>
       <p class='hero-kicker'>Monthly Digest</p>
       <h1>{month_title} Digest</h1>
-      <p class='sub'>Accepted EEG-FM papers and summaries for this month.</p>
+      <p class='sub'>Accepted brain FM papers and summaries for this month.</p>
     </section>
     <section id='featured-paper'></section>
     <section id='controls' class='controls'></section>
@@ -384,7 +387,7 @@ def render_models_page() -> str:
 <section class='hero-banner'>
   <p class='hero-kicker'>Open weights</p>
   <h1>{html.escape(MODELS_TAB_LABEL)}</h1>
-  <p class='sub'>Architecture diagrams for EEG foundation models in this digest.</p>
+  <p class='sub'>Architecture diagrams for brain foundation models in this digest.</p>
 </section>
 <section id='results'></section>
 </main>

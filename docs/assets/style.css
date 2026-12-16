@@ -414,7 +414,7 @@ button:disabled {
 }
 
 #digest-app[data-view="explore"] .tag-filter-grid {
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
 }
 
 .tag-filter-grid.compact {
@@ -427,6 +427,21 @@ button:disabled {
   border-radius: 12px;
   padding: 8px 10px 10px 10px;
   background: var(--surface);
+}
+
+.modality-filter-row .tag-filter-grid {
+  margin-top: 0;
+  margin-bottom: 10px;
+  grid-template-columns: 1fr;
+}
+
+.tag-filter-modality {
+  background: var(--accent-soft);
+  border-color: var(--line-strong);
+}
+
+.tag-filter-modality legend {
+  color: var(--accent-deep);
 }
 
 .tag-filter-paper_type {
@@ -724,6 +739,12 @@ button:disabled {
   border: 1px solid transparent;
   border-radius: 999px;
   font-weight: 600;
+}
+
+.chip-modality {
+  background: var(--accent-soft);
+  border-color: var(--line-strong);
+  color: var(--accent-deep);
 }
 
 .chip-paper_type {

@@ -12,8 +12,9 @@ from dotenv import load_dotenv
 
 from .architecture import architecture_from_summary
 from .arxiv import fetch_month_candidates
+from .featured import load_featured_papers_map  # noqa: F401  (re-exported for callers/tests)
 from .backend_rows import build_backend_rows
-from .cache_meta import build_stage_metadata, is_cache_current
+from .cache_meta import build_stage_metadata, is_summary_cache_current, is_triage_cache_usable
 from .config import Config, load_config
 from .db import DigestDB
 from .llm import (
@@ -72,28 +73,6 @@ def _load_jsonl(path: Path) -> list[dict[str, Any]]:
     if not path.exists():
         return []
     return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
-
-
-def load_featured_papers_map(path: Path) -> dict[str, str | None]:
-    """Month YYYY-MM -> featured arxiv id base or None. Missing file yields {}."""
-    if not path.exists():
-        return {}
-    raw = _load_json(path)
-    if not isinstance(raw, dict):
-        raise RuntimeError(f"Invalid featured papers config at {path}: expected object mapping months to ids")
-    result: dict[str, str | None] = {}
-    for key, value in raw.items():
-        month = str(key).strip()
-        if not month:
-            continue
-        if value is None:
-            result[month] = None
-            continue
-        if isinstance(value, str) and not value.strip():
-            result[month] = None
-            continue
-        result[month] = str(value).strip()
-    return result
 
 
 def _is_invalid_featured_paper_error(exc: RuntimeError) -> bool:
@@ -210,7 +189,7 @@ def _run_triage_phase_for_month(
             cached = None
         else:
             cached = db.get_triage_with_meta(aid)
-        if cached and is_cache_current(cached.get("meta"), triage_ctx.descriptor["cache_version"]):
+        if is_triage_cache_usable(cached, triage_ctx.descriptor["cache_version"]):
             triage_rows.append(normalize_triage_row(aid, cached["data"]))
             continue
         try:
@@ -230,6 +209,7 @@ def _run_triage_phase_for_month(
                 "decision": "reject",
                 "confidence": 0.0,
                 "reasons": [f"triage_exception:{type(exc).__name__}", "automatic_reject_fallback"],
+                "modalities": [],
             }
             triage_call_meta = {"repair_used": False}
         triage_rows.append(row)
@@ -329,7 +309,7 @@ def _run_summary_phase_for_month(
         cached_summary = None if run_cfg.summary_force else db.get_summary_with_meta(aid)
         cache_current = bool(
             cached_summary
-            and is_cache_current(cached_summary.get("meta"), summary_ctx.descriptor["cache_version"])
+            and is_summary_cache_current(cached_summary.get("meta"), summary_ctx.descriptor)
         )
         cached_data = cached_summary["data"] if cached_summary else None
         if cache_current and summary_used_fulltext(cached_data):

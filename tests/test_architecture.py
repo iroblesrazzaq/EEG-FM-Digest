@@ -358,7 +358,7 @@ def test_batch_cache_hit_keeps_sqlite_architecture(monkeypatch, tmp_path: Path):
     db.upsert_summary(month, summary, meta={"cache_version": "x", "architecture": architecture})
     db.close()
 
-    monkeypatch.setattr("eegfm_digest.batch.is_cache_current", lambda *_a, **_k: True)
+    monkeypatch.setattr("eegfm_digest.batch.is_summary_cache_current", lambda *_a, **_k: True)
 
     class DummyLm:
         def close(self) -> None:

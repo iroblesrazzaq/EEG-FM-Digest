@@ -84,6 +84,25 @@ def test_load_digest_papers_keeps_new_models_only(tmp_path, monkeypatch):
     assert "method" not in {paper.title for paper in papers}
 
 
+def test_load_digest_papers_keeps_eeg_models_only(tmp_path, monkeypatch):
+    module = _load_sync_module()
+    month = "2026-12"
+    month_dir = tmp_path / "docs" / "digest" / month
+    month_dir.mkdir(parents=True)
+    rows = [
+        dict(_paper(arxiv_id="2612.00001", title="EEG FM", paper_type="new_model"), modalities=["eeg"]),
+        dict(_paper(arxiv_id="2612.00002", title="fMRI FM", paper_type="new_model"), modalities=["fmri"]),
+        dict(_paper(arxiv_id="2612.00003", title="EEG+MEG FM", paper_type="new_model"), modalities=["meg", "eeg"]),
+        _paper(arxiv_id="2612.00004", title="Legacy EEG FM", paper_type="new_model"),
+    ]
+    (month_dir / "papers.json").write_text(json.dumps({"papers": rows}), encoding="utf-8")
+    monkeypatch.chdir(tmp_path)
+
+    papers = module.load_digest_papers(month, docs_dir=Path("docs"))
+
+    assert [paper.arxiv_id for paper in papers] == ["2612.00001", "2612.00003", "2612.00004"]
+
+
 def test_format_markdown_entry_matches_awesome_list_style():
     module = _load_sync_module()
     entry = module.PaperEntry(
