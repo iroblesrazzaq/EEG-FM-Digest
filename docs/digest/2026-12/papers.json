@@ -25,6 +25,9 @@
         "abs": "http://arxiv.org/abs/2612.03068v1",
         "pdf": "https://arxiv.org/pdf/2612.03068v1"
       },
+      "modalities": [
+        "eeg"
+      ],
       "published_date": "2026-12-02",
       "summary": {
         "arxiv_id_base": "2612.03068",
@@ -117,6 +120,9 @@
       "triage": {
         "confidence": 0.9,
         "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
         "reasons": [
           "EEG is the central modality of the study.",
           "The paper explicitly benchmarks and evaluates the added value of EEG-specific foundation models compared to cross-modal vision backbones.",
@@ -143,6 +149,9 @@
         "abs": "http://arxiv.org/abs/2612.04233v1",
         "pdf": "https://arxiv.org/pdf/2612.04233v1"
       },
+      "modalities": [
+        "eeg"
+      ],
       "published_date": "2026-12-02",
       "summary": {
         "arxiv_id_base": "2612.04233",
@@ -233,6 +242,9 @@
       "triage": {
         "confidence": 1.0,
         "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
         "reasons": [
           "Explicitly focuses on 'EEG foundation models' in the title and abstract.",
           "Compares multiple pretraining objectives (MAE, AR, SLCL) for creating reusable EEG representations.",
@@ -254,6 +266,9 @@
         "abs": "http://arxiv.org/abs/2612.05228v1",
         "pdf": "https://arxiv.org/pdf/2612.05228v1"
       },
+      "modalities": [
+        "eeg"
+      ],
       "published_date": "2026-12-03",
       "summary": {
         "arxiv_id_base": "2612.05228",
@@ -335,6 +350,9 @@
       "triage": {
         "confidence": 1.0,
         "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
         "reasons": [
           "Explicitly evaluates seven EEG foundation models across multiple psychiatric classification tasks.",
           "Focuses on benchmarking and zero-shot cross-site transfer of pretrained EEG representations.",
@@ -360,6 +378,9 @@
         "abs": "http://arxiv.org/abs/2612.10250v1",
         "pdf": "https://arxiv.org/pdf/2612.10250v1"
       },
+      "modalities": [
+        "eeg"
+      ],
       "published_date": "2026-12-07",
       "summary": {
         "arxiv_id_base": "2612.10250",
@@ -441,6 +462,9 @@
       "triage": {
         "confidence": 1.0,
         "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
         "reasons": [
           "Explicitly targets the fine-tuning of large-scale EEG foundation models.",
           "Focuses on the EEG-FM ecosystem by proposing a parameter-efficient quantum alternative to classical classification heads for pretrained backbones.",
@@ -466,6 +490,9 @@
         "abs": "http://arxiv.org/abs/2612.10634v1",
         "pdf": "https://arxiv.org/pdf/2612.10634v1"
       },
+      "modalities": [
+        "eeg"
+      ],
       "published_date": "2026-12-07",
       "summary": {
         "arxiv_id_base": "2612.10634",
@@ -541,6 +568,9 @@
       "triage": {
         "confidence": 0.9,
         "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
         "reasons": [
           "Presents NeuroSync-Bench, a benchmark specifically designed for multimodal brain representation learning involving EEG.",
           "Explicitly evaluates the performance of five frozen foundation models, including a specific EEG model.",
@@ -564,6 +594,9 @@
         "abs": "http://arxiv.org/abs/2612.12572v1",
         "pdf": "https://arxiv.org/pdf/2612.12572v1"
       },
+      "modalities": [
+        "eeg"
+      ],
       "published_date": "2026-12-08",
       "summary": {
         "arxiv_id_base": "2612.12572",
@@ -638,6 +671,9 @@
       "triage": {
         "confidence": 1.0,
         "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
         "reasons": [
           "Explicitly targets EEG foundation models in both the title and abstract.",
           "Proposes ROSA, a continual adaptation framework specifically for pretrained EEG encoders.",
@@ -661,6 +697,9 @@
         "abs": "http://arxiv.org/abs/2612.19523v1",
         "pdf": "https://arxiv.org/pdf/2612.19523v1"
       },
+      "modalities": [
+        "eeg"
+      ],
       "published_date": "2026-12-12",
       "summary": {
         "arxiv_id_base": "2612.19523",
@@ -741,6 +780,9 @@
       "triage": {
         "confidence": 0.9,
         "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
         "reasons": [
           "EEG is the primary modality used for Parkinson's disease detection.",
           "The paper explicitly evaluates and benchmarks existing EEG foundation models (NeuroGPT, CBraMod, and LEAD).",
@@ -768,6 +810,9 @@
         "abs": "http://arxiv.org/abs/2612.20103v1",
         "pdf": "https://arxiv.org/pdf/2612.20103v1"
       },
+      "modalities": [
+        "eeg"
+      ],
       "published_date": "2026-12-12",
       "summary": {
         "arxiv_id_base": "2612.20103",
@@ -842,6 +887,9 @@
       "triage": {
         "confidence": 1.0,
         "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
         "reasons": [
           "Explicitly evaluates 14 EEG foundation models using the EEG-FM-Compass benchmark.",
           "Focuses on the transferability of pretrained representations from the Universal Brain Model (UBM) for EEG decoding.",
@@ -864,6 +912,9 @@
         "abs": "http://arxiv.org/abs/2612.21455v1",
         "pdf": "https://arxiv.org/pdf/2612.21455v1"
       },
+      "modalities": [
+        "eeg"
+      ],
       "published_date": "2026-12-14",
       "summary": {
         "arxiv_id_base": "2612.21455",
@@ -936,6 +987,9 @@
       "triage": {
         "confidence": 0.9,
         "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
         "reasons": [
           "Explicitly evaluates 'Physiological foundation models (FMs)' including a specific EEG taxonomy.",
           "Focuses on the transferability of pretrained representations to wearable sleep staging.",
@@ -964,6 +1018,9 @@
         "abs": "http://arxiv.org/abs/2612.23873v1",
         "pdf": "https://arxiv.org/pdf/2612.23873v1"
       },
+      "modalities": [
+        "eeg"
+      ],
       "published_date": "2026-12-15",
       "summary": {
         "arxiv_id_base": "2612.23873",
@@ -1046,6 +1103,9 @@
       "triage": {
         "confidence": 1.0,
         "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
         "reasons": [
           "Explicitly proposes 'NERVE', a novel EEG foundation model designed as a universal representation learner.",
           "Utilizes a pre-training strategy involving a noise-robust neural tokenizer and masked EEG patch prediction.",
@@ -1054,6 +1114,13 @@
       }
     },
     {
+      "architecture": {
+        "fact_sheet": null,
+        "hf_repo": null,
+        "hfviewer_url": null,
+        "skip_reason": "not_huggingface",
+        "status": "skipped"
+      },
       "arxiv_id": "2612.24072v1",
       "arxiv_id_base": "2612.24072",
       "authors": [
@@ -1071,13 +1138,91 @@
         "abs": "http://arxiv.org/abs/2612.24072v1",
         "pdf": "https://arxiv.org/pdf/2612.24072v1"
       },
+      "modalities": [
+        "eeg"
+      ],
       "published_date": "2026-12-15",
-      "summary": null,
-      "summary_failed_reason": "llm_invalid_json",
+      "summary": {
+        "arxiv_id_base": "2612.24072",
+        "categories": [
+          "cs.LG"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "353 heterogeneous datasets"
+          ],
+          "eeg_hours": 800000.0,
+          "subjects": null
+        },
+        "detailed_summary": "The paper introduces MIND-EEG, a general-purpose EEG foundation model designed to handle heterogeneous recordings via common head-space normalization and topographic tokenization. It is pretrained on a massive corpus of 800k hours from 353 datasets using a topographic-temporal masked reconstruction objective. Evaluation across 20 downstream datasets shows that MIND-EEG outperforms 20 existing models and exhibits consistent performance gains as both pretraining data volume and parameter count increase.",
+        "evaluation": {
+          "benchmarks": [
+            "20 downstream EEG datasets"
+          ],
+          "headline_results": [
+            "Outperformed 20 comparison models across 20 datasets",
+            "Consistent performance gains with increased data and model scale"
+          ],
+          "tasks": [
+            "Cross-subject classification",
+            "Within-subject classification"
+          ]
+        },
+        "key_points": [
+          "MIND-EEG is pretrained on 800k hours of heterogeneous data from 353 datasets, the largest reported multi-domain corpus for a general-purpose EEG FM.",
+          "Uses common head-space normalization and topographic tokenization to accommodate diverse electrode configurations and sampling rates.",
+          "Shows that increasing data from 56k to 800k hours and parameters from 18M to 108M improves cross-subject balanced accuracy by 3.5% and 5.1% respectively."
+        ],
+        "limitations": [
+          "High computational cost associated with pretraining on 800k hours of data",
+          "Dependence on accurate electrode coordinates for topographic tokenization",
+          "Potential for performance gains to plateau at even larger scales"
+        ],
+        "method": {
+          "architecture": "Transformer Encoder with physical-time attention and Temporal-RoPE",
+          "finetuning": "Evaluated on 20 downstream datasets in cross-subject and within-subject settings",
+          "objective": "Topographic-temporal masked reconstruction",
+          "pretraining": "Pretrained on 800k hours of EEG data using topographic tokenization"
+        },
+        "notes": "{\"chars\": 146811, \"error\": null, \"pages\": 48, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8249;max_tokens=8000",
+        "one_liner": "A topography-aware EEG foundation model pretrained on 800,000 hours of heterogeneous data to demonstrate the benefits of scaling both data and model capacity.",
+        "open_source": {
+          "code_url": "mind.eeg.fm",
+          "license": "unknown",
+          "weights_url": "mind.eeg.fm"
+        },
+        "paper_type": "new_model",
+        "published_date": "2026-12-15",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [
+            "masked-reconstruction"
+          ],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [
+            "time-patch"
+          ],
+          "topology": [
+            "channel-flexible"
+          ]
+        },
+        "title": "MIND-EEG: Scaling EEG Foundation Models with 800k Hours of Heterogeneous Data",
+        "unique_contribution": "Demonstrates that scaling both pretraining data (up to 800k hours) and model capacity (up to 108M parameters) consistently improves the downstream generalization of EEG foundation models.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
       "title": "MIND-EEG: Scaling EEG Foundation Models with 800k Hours of Heterogeneous Data",
       "triage": {
         "confidence": 1.0,
         "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
         "reasons": [
           "Explicitly introduces MIND-EEG as a general-purpose EEG foundation model.",
           "Pretrained on a massive, heterogeneous corpus of 800k hours from 353 datasets for broad transfer.",
@@ -1090,13 +1235,13 @@
   "stats": {
     "accepted": 11,
     "candidates": 35,
-    "summarized": 10
+    "summarized": 11
   },
   "top_picks": [
+    "2612.24072",
     "2612.23873",
     "2612.20103",
     "2612.12572",
-    "2612.10250",
-    "2612.05228"
+    "2612.10250"
   ]
 }
