@@ -10,7 +10,16 @@ name: Backfill
 # Resumable: SQLite is committed even when the time budget or a 429 stops
 # the run, and cached rows are skipped next time. Re-dispatch with the same
 # range until the summary reports no remaining months.
+#
+# The schedule resumes the default range (2021-01..2026-11) twice a day until
+# data/backfill_progress.json covers it; after that a scheduled run exits in
+# about a minute with "remaining months: 0". Delete the schedule once done.
+# Slots are 12h apart and the job is capped at 350 min, so two backfills
+# never queue together in the shared group, where a newer pending run would
+# cancel a pending Daily Digest.
 on:
+  schedule:
+    - cron: '23 6,18 * * *'
   workflow_dispatch:
     inputs:
       start_month:
@@ -112,24 +121,34 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL_TRIAGE: gemma-4-31b-it
           GEMINI_MODEL_SUMMARY: gemma-4-31b-it
-          # Gemma free tier: ~16k input tokens/min. A triage prompt is ~2k
-          # tokens, so ~8s spacing keeps triage under the cap; summaries keep
-          # the daily job's caps and 45s spacing.
-          LLM_TRIAGE_SLEEP_SECONDS: "8"
+          # Speed (see PR "Make the history backfill fast"):
+          # - "minimal" turns off Gemma 4 thinking for triage; with default
+          #   thinking a ~200-token JSON verdict took 12-250s per call.
+          # - Up to 4 triage calls in flight, all paced by one shared
+          #   sliding-window budget under the free tier (~16k input
+          #   tokens/min, 30 RPM) instead of fixed sleeps. The limiter covers
+          #   summaries too, so LLM_CALL_SLEEP_SECONDS is 0 here.
+          LLM_REASONING_EFFORT_TRIAGE: minimal
+          LLM_TRIAGE_WORKERS: "4"
+          LLM_TPM_LIMIT: "13000"
+          LLM_RPM_LIMIT: "25"
+          LLM_TRIAGE_SLEEP_SECONDS: "0"
+          LLM_TIMEOUT_SECONDS: "300"
           SUMMARY_MAX_INPUT_TOKENS: "8000"
           SUMMARY_EXCERPT_CHARS: "8000"
           TEXT_HEAD_CHARS: "24000"
           TEXT_TAIL_CHARS: "2000"
           LLM_MAX_OUTPUT_TOKENS_SUMMARY: "2048"
-          LLM_CALL_SLEEP_SECONDS: "45"
+          LLM_CALL_SLEEP_SECONDS: "0"
           LLM_RATE_LIMIT_RETRIES: "8"
           LLM_RATE_LIMIT_BACKOFF_SECONDS: "5"
           LLM_RATE_LIMIT_MAX_SLEEP_SECONDS: "90"
           ARXIV_RETRIES: "4"
           ARXIV_RETRY_BACKOFF_SECONDS: "3"
-          INPUT_START: ${{ inputs.start_month }}
-          INPUT_END: ${{ inputs.end_month }}
-          INPUT_BUDGET: ${{ inputs.time_budget_minutes }}
+          # Scheduled runs have no inputs; fall back to the dispatch defaults.
+          INPUT_START: ${{ inputs.start_month || '2021-01' }}
+          INPUT_END: ${{ inputs.end_month || '2026-11' }}
+          INPUT_BUDGET: ${{ inputs.time_budget_minutes || '270' }}
         run: python scripts/backfill_months.py --start "$INPUT_START" --end "$INPUT_END" --budget-minutes "${INPUT_BUDGET:-270}"
 
       - name: Commit outputs
@@ -163,8 +182,8 @@ jobs:
             git commit -m "auto: backfill ${INPUT_END}..${INPUT_START} $(date -u +%Y-%m-%dT%H:%M:%SZ)"
           fi
         env:
-          INPUT_START: ${{ inputs.start_month }}
-          INPUT_END: ${{ inputs.end_month }}
+          INPUT_START: ${{ inputs.start_month || '2021-01' }}
+          INPUT_END: ${{ inputs.end_month || '2026-11' }}
 
       # Installation tokens last 1 hour. The pipeline often runs longer than
       # that, so the token persisted by actions/checkout is expired by the time
