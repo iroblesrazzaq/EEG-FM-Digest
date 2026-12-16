@@ -899,3 +899,30 @@ def test_load_config_reads_triage_speed_knobs(monkeypatch):
     assert cfg.llm_timeout_seconds == 120.0
     monkeypatch.setenv("LLM_TRIAGE_WORKERS", "0")
     assert load_config().llm_triage_workers == 1
+
+
+def test_stage_llm_config_carries_every_stage_knob():
+    from eegfm_digest.config import stage_llm_config
+
+    cfg = Config(
+        llm_model_triage="t-model",
+        llm_model_summary="s-model",
+        llm_provider="gemini",
+        llm_temperature_triage=0.1,
+        llm_temperature_summary=0.3,
+        llm_max_output_tokens_triage=512,
+        llm_max_output_tokens_summary=4096,
+        llm_reasoning_effort_triage="minimal",
+        llm_reasoning_effort_summary="",
+        llm_timeout_seconds=77.0,
+    )
+    triage = stage_llm_config(cfg, "triage", api_key="k")
+    assert (triage.provider, triage.model, triage.temperature, triage.max_output_tokens) == ("google", "t-model", 0.1, 512)
+    assert (triage.reasoning_effort, triage.timeout_seconds) == ("minimal", 77.0)
+    assert triage.base_url == "https://generativelanguage.googleapis.com/v1beta/openai/"
+    summary = stage_llm_config(cfg, "summary", api_key="k", provider="openrouter", model="override")
+    assert (summary.provider, summary.model, summary.max_output_tokens) == ("openrouter", "override", 4096)
+    assert summary.reasoning_effort is None
+    assert summary.base_url == "https://openrouter.ai/api/v1"
+    with pytest.raises(ValueError):
+        stage_llm_config(cfg, "bogus", api_key="k")  # type: ignore[arg-type]

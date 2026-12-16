@@ -253,3 +253,62 @@ def test_summary_phase_featured_guard_reraises_unrelated_runtime_error(
             llm_config,
             featured_paper="2501.99999",
         )
+
+
+def test_run_batch_passes_stage_speed_settings_to_llm_configs(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    from dataclasses import replace
+
+    from eegfm_digest import batch
+    from eegfm_digest.config import load_config
+
+    monkeypatch.setenv("LLM_REASONING_EFFORT_TRIAGE", "minimal")
+    monkeypatch.setenv("LLM_REASONING_EFFORT_SUMMARY", "high")
+    monkeypatch.setenv("LLM_TIMEOUT_SECONDS", "90")
+    cfg = replace(load_config(), data_dir=tmp_path / "data", output_dir=tmp_path / "outputs")
+    (tmp_path / "data").mkdir()
+    monkeypatch.setattr(batch, "load_config", lambda: cfg)
+    monkeypatch.setattr(batch, "load_api_key", lambda *_a, **_k: "test-key")
+    built: list = []
+
+    class DummyLLM:
+        def close(self) -> None:
+            return None
+
+    def fake_build(config):  # noqa: ANN001
+        built.append(config)
+        return DummyLLM()
+
+    monkeypatch.setattr(batch, "build_llm_call", fake_build)
+    phase_configs: list = []
+    monkeypatch.setattr(
+        batch, "_run_triage_phase_for_month", lambda *args: phase_configs.append(("triage", args[-1]))
+    )
+    monkeypatch.setattr(
+        batch,
+        "_run_summary_phase_for_month_with_featured_guard",
+        lambda *args, **_kwargs: phase_configs.append(("summary", args[-1])),
+    )
+    monkeypatch.setattr(batch, "update_home", lambda *_a, **_k: None, raising=False)
+    config_path = tmp_path / "batch.json"
+    config_path.write_text(
+        json.dumps(
+            {
+                "months": ["2025-01"],
+                "months_from_outputs": False,
+                "no_site": True,
+                "triage_model": "triage-x",
+                "summary_model": "summary-y",
+                "featured_papers_path": str(tmp_path / "none.json"),
+            }
+        )
+    )
+
+    batch.run_batch(config_path)
+
+    triage_cfg, summary_cfg = built
+    assert (triage_cfg.model, triage_cfg.reasoning_effort, triage_cfg.timeout_seconds) == ("triage-x", "minimal", 90.0)
+    assert (summary_cfg.model, summary_cfg.reasoning_effort, summary_cfg.timeout_seconds) == ("summary-y", "high", 90.0)
+    # The config handed to the phases is the one the caller was built from.
+    assert [c for _stage, c in phase_configs] == [triage_cfg, summary_cfg]

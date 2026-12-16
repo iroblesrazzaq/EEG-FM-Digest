@@ -13,9 +13,9 @@ from .arxiv import fetch_month_candidates, fetch_window_candidates
 from .featured import resolve_featured_paper
 from .backend_rows import build_backend_rows
 from .cache_meta import build_stage_metadata, is_summary_cache_current, is_triage_cache_usable
-from .config import Config
+from .config import Config, stage_llm_config
 from .db import DigestDB
-from .llm import LLMCallConfig, LLMRateLimitError, build_llm_call, load_api_key, provider_base_url
+from .llm import LLMCallConfig, LLMRateLimitError, build_llm_call, load_api_key
 from .llm_logging import log_stage_failure, log_summary_attempt
 from .pdf import download_pdf, extract_text  # noqa: F401
 from .render import build_digest, write_json, write_jsonl
@@ -594,16 +594,7 @@ def resummarize_stragglers(
             return StragglerStats()
 
         api_key = load_api_key(cfg.llm_provider)
-        summary_llm_config = LLMCallConfig(
-            provider=cfg.llm_provider,
-            api_key=api_key,
-            model=cfg.llm_model_summary,
-            temperature=cfg.llm_temperature_summary,
-            max_output_tokens=cfg.llm_max_output_tokens_summary,
-            base_url=provider_base_url(cfg.llm_provider),
-            reasoning_effort=cfg.llm_reasoning_effort_summary or None,
-            timeout_seconds=cfg.llm_timeout_seconds,
-        )
+        summary_llm_config = stage_llm_config(cfg, "summary", api_key=api_key)
         summary_llm = build_llm_call(summary_llm_config)
         try:
             summary_ctx = load_summary_stage_context(summary_llm_config)
@@ -848,26 +839,8 @@ def run_month(
         db.upsert_paper(month, c)
 
     api_key = load_api_key(cfg.llm_provider)
-    triage_llm_config = LLMCallConfig(
-        provider=cfg.llm_provider,
-        api_key=api_key,
-        model=cfg.llm_model_triage,
-        temperature=cfg.llm_temperature_triage,
-        max_output_tokens=cfg.llm_max_output_tokens_triage,
-        base_url=provider_base_url(cfg.llm_provider),
-        reasoning_effort=cfg.llm_reasoning_effort_triage or None,
-        timeout_seconds=cfg.llm_timeout_seconds,
-    )
-    summary_llm_config = LLMCallConfig(
-        provider=cfg.llm_provider,
-        api_key=api_key,
-        model=cfg.llm_model_summary,
-        temperature=cfg.llm_temperature_summary,
-        max_output_tokens=cfg.llm_max_output_tokens_summary,
-        base_url=provider_base_url(cfg.llm_provider),
-        reasoning_effort=cfg.llm_reasoning_effort_summary or None,
-        timeout_seconds=cfg.llm_timeout_seconds,
-    )
+    triage_llm_config = stage_llm_config(cfg, "triage", api_key=api_key)
+    summary_llm_config = stage_llm_config(cfg, "summary", api_key=api_key)
     triage_llm = build_llm_call(triage_llm_config)
     summary_llm = build_llm_call(summary_llm_config)
 

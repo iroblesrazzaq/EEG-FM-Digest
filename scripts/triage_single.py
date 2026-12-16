@@ -16,9 +16,9 @@ if __package__ in {None, ""}:
 
 from eegfm_digest.arxiv import fetch_paper_by_id, parse_arxiv_id
 from eegfm_digest.cache_meta import build_stage_metadata
-from eegfm_digest.config import load_config
+from eegfm_digest.config import load_config, stage_llm_config
 from eegfm_digest.db import DigestDB
-from eegfm_digest.llm import LLMCallConfig, build_llm_call, load_api_key, provider_base_url
+from eegfm_digest.llm import build_llm_call, load_api_key
 from eegfm_digest.stage_context import load_triage_stage_context
 from eegfm_digest.triage import triage_paper
 
@@ -94,14 +94,7 @@ def main(argv: list[str] | None = None) -> int:
             return 0
 
         api_key = load_api_key(cfg.llm_provider)
-        llm_config = LLMCallConfig(
-            provider=cfg.llm_provider,
-            api_key=api_key,
-            model=cfg.llm_model_triage,
-            temperature=cfg.llm_temperature_triage,
-            max_output_tokens=cfg.llm_max_output_tokens_triage,
-            base_url=provider_base_url(cfg.llm_provider),
-        )
+        llm_config = stage_llm_config(cfg, "triage", api_key=api_key)
         triage_ctx = load_triage_stage_context(llm_config)
         llm = build_llm_call(llm_config)
         try:
