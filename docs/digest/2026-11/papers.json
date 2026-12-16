@@ -890,6 +890,13 @@
       }
     },
     {
+      "architecture": {
+        "fact_sheet": null,
+        "hf_repo": null,
+        "hfviewer_url": null,
+        "skip_reason": "not_a_model_repo",
+        "status": "skipped"
+      },
       "arxiv_id": "2612.04367v1",
       "arxiv_id_base": "2612.04367",
       "authors": [
@@ -911,8 +918,86 @@
         "fmri"
       ],
       "published_date": "2026-11-05",
-      "summary": null,
-      "summary_failed_reason": "llm_invalid_json",
+      "summary": {
+        "arxiv_id_base": "2612.04367",
+        "categories": [
+          "cs.LG",
+          "eess.IV"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "OpenNeuro",
+            "HCP-YA"
+          ],
+          "eeg_hours": 22373.0,
+          "subjects": 30000.0
+        },
+        "detailed_summary": "The paper proposes an fMRI foundation model pretrained on approximately 30,000 participants from 837 OpenNeuro studies using a native-space approach that preserves individual brain anatomy. Unlike prior work that relies on computationally expensive nonlinear deformation to a shared anatomical template, this method uses a simplified pipeline that reduces preprocessing time to under 16 minutes per subject. Evaluation on the Brainmarks benchmark demonstrates that native-space pretraining is competitive with template-space pretraining and that scaling to 22,373 recording hours improves performance on demographic and state-decoding tasks.",
+        "evaluation": {
+          "benchmarks": [
+            "Brainmarks"
+          ],
+          "headline_results": [
+            "Native-space pretraining is roughly on par with template-space pretraining at matched scale",
+            "Scaling to 22k hours provides modest gains, particularly for age and sex",
+            "Outperforms MNI-pretrained HCP-YA model on age, NSD, and PPMI"
+          ],
+          "tasks": [
+            "Age prediction",
+            "Sex classification",
+            "Image category decoding",
+            "Disease classification"
+          ]
+        },
+        "key_points": [
+          "New fMRI foundation model: Pretrained on a massive heterogeneous corpus of ~30,000 participants and 22,373 recording hours from OpenNeuro.",
+          "Method novelty: Employs a minimalist native-space preprocessing pipeline that avoids nonlinear template warping, significantly reducing computational overhead.",
+          "Evidence: Demonstrates that native-space pretraining performs on par with template-space pretraining and improves results on age, sex, and image category classification."
+        ],
+        "limitations": [
+          "Fixed training budget of 200k updates meant larger corpora were visited fewer times",
+          "Loss was still falling at the end of training, suggesting the models were under-trained",
+          "Modest gains from scaling at a fixed budget",
+          "Native-space pretraining slightly trails template-space on some tasks when evaluated in MNI space"
+        ],
+        "method": {
+          "architecture": "4D Vision Transformer (ViT-L) with a cross-attending decoder",
+          "finetuning": "Frozen encoder used as a feature extractor for probe classification",
+          "objective": "Masked Autoencoder (MAE) with tube masking",
+          "pretraining": "Native-space preprocessing (bias correction, segmentation, rigid registration, z-scoring, resampling)"
+        },
+        "notes": "{\"chars\": 72768, \"error\": null, \"pages\": 20, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8025;max_tokens=8000",
+        "one_liner": "An fMRI foundation model pretrained on a massive, heterogeneous OpenNeuro dataset using a minimalist native-space preprocessing pipeline.",
+        "open_source": {
+          "code_url": "https://github.com/brain-fm/native-space-fmri",
+          "license": "Apache 2.0",
+          "weights_url": "https://huggingface.co/brain-fm"
+        },
+        "paper_type": "new_model",
+        "published_date": "2026-11-05",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [
+            "masked-reconstruction"
+          ],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [
+            "time-patch"
+          ],
+          "topology": [
+            "topology-agnostic"
+          ]
+        },
+        "title": "Scaling fMRI Foundation Models with Native-Space Data from Heterogeneous Public Studies",
+        "unique_contribution": "Introduces a minimalist native-space preprocessing pipeline that enables scaling fMRI foundation models to massive, heterogeneous public datasets without computationally expensive template normalization.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
       "title": "Scaling fMRI Foundation Models with Native-Space Data from Heterogeneous Public Studies",
       "triage": {
         "confidence": 1.0,
@@ -949,8 +1034,85 @@
         "spikes"
       ],
       "published_date": "2026-11-05",
-      "summary": null,
-      "summary_failed_reason": "llm_other:InternalServerError",
+      "summary": {
+        "arxiv_id_base": "2611.08263",
+        "categories": [
+          "cs.LG",
+          "cs.AI"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "Center-out reaching",
+            "Random-target reaching",
+            "Isometric wrist"
+          ],
+          "eeg_hours": 6.5,
+          "subjects": null
+        },
+        "detailed_summary": "The paper proposes BEEMO, a framework that decouples behavioral and neural representation learning by separating a neural encoder from a behavior decoder. Unlike traditional tightly coupled decoders, BEEMO uses a behavior-forecasting objective to learn movement dynamics from unpaired behavioral trajectories, incorporating neural activity via cross-attention layers only when available. Evaluation on intracortical motor recordings from nonhuman primates demonstrates that incorporating unpaired behavioral data improves cross-task transfer and allows the model to match the performance of baselines while using 3x less paired neural data.",
+        "evaluation": {
+          "benchmarks": [
+            "Cross-task transfer",
+            "Data-efficiency analysis"
+          ],
+          "headline_results": [
+            "Matches baseline performance using 3x less paired neural data",
+            "Improved R^2 in cross-task transfer (RT +0.0112, IW +0.0124 over POYO)"
+          ],
+          "tasks": [
+            "Center-out reaching (CO)",
+            "Random-target reaching (RT)",
+            "Isometric wrist (IW)"
+          ]
+        },
+        "key_points": [
+          "New spiking foundation model: BEEMO decouples behavioral and neural learning to leverage unpaired behavioral data for motor decoding.",
+          "Method novelty: Employs a behavior-forecasting objective and cross-attention to condition behavioral dynamics on neural latents.",
+          "Evidence: Matches baseline performance using 3x less paired neural data and significantly improves cross-task transfer across center-out, random-target, and isometric wrist tasks."
+        ],
+        "limitations": [
+          "Performance on within-task evaluation (CO) was near saturation, limiting observable gains.",
+          "Dependence on the quality and availability of behavioral trajectories.",
+          "Evaluation performed on a limited number of nonhuman primate datasets."
+        ],
+        "method": {
+          "architecture": "Neural encoder (POYO or NDT*) and a behavior decoder with alternating self-attention and cross-attention layers.",
+          "finetuning": "Gradual unfreezing strategy starting with session-specific parameters followed by the backbone.",
+          "objective": "Behavior-forecasting (predicting future behavioral trajectories).",
+          "pretraining": "Pretrained on a mixture of paired neural-behavioral recordings and unpaired behavioral data."
+        },
+        "notes": "{\"chars\": 88028, \"error\": null, \"pages\": 25, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8312;max_tokens=8000",
+        "one_liner": "A modular framework for neural motor decoding that leverages unpaired behavioral data to scale performance and improve cross-task generalization.",
+        "open_source": {
+          "code_url": "https://github.com/nerdslab/beemo",
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "new_model",
+        "published_date": "2026-11-05",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [
+            "autoregressive"
+          ],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [
+            "time-patch"
+          ],
+          "topology": [
+            "channel-flexible"
+          ]
+        },
+        "title": "Scaling Neural Motor Decoding via Decoupled Behavioral Pretraining",
+        "unique_contribution": "Decouples behavioral and neural representation learning, allowing the model to scale using abundant unpaired behavioral trajectories via a conditioning-based architecture.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
       "title": "Scaling Neural Motor Decoding via Decoupled Behavioral Pretraining",
       "triage": {
         "confidence": 0.85,
@@ -1209,8 +1371,83 @@
         "spikes"
       ],
       "published_date": "2026-11-07",
-      "summary": null,
-      "summary_failed_reason": "llm_invalid_json",
+      "summary": {
+        "arxiv_id_base": "2611.10617",
+        "categories": [
+          "q-bio.NC",
+          "cs.LG"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "Perich-Miller",
+            "O'Doherty-Sabes",
+            "Allen Neuropixels"
+          ],
+          "eeg_hours": null,
+          "subjects": 37.0
+        },
+        "detailed_summary": "The paper proposes NeuroHorizon, an encoder-decoder architecture that pairs a POYO+-style event encoder with a causal decoder to predict future population firing rates. It introduces a hierarchical prediction memory that maintains recent predictions at full resolution while compressing older ones into summaries, combined with scheduled sampling to reduce the training-inference mismatch (exposure bias) during autonomous rollout. Evaluation on macaque and mouse spiking data demonstrates that NeuroHorizon outperforms direct and autoregressive baselines across horizons up to 1 second.",
+        "evaluation": {
+          "benchmarks": [
+            "Forward-prediction bits-per-spike (fp-bps)",
+            "R-squared (R2)"
+          ],
+          "headline_results": [
+            "Outperformed IBL-MTM, POCO, LFADS, and Neuroformer on macaque motor-cortex data across all horizons (100-1000ms)."
+          ],
+          "tasks": [
+            "Autonomous long-horizon forecasting",
+            "Cross-subject generalization"
+          ]
+        },
+        "key_points": [
+          "New spiking population foundation model: NeuroHorizon uses a hierarchical memory and scheduled sampling to enable stable, long-horizon forecasting of neural activity.",
+          "Achieves the highest autonomous forward-prediction scores on macaque motor-cortex data across horizons from 100 to 1000 ms.",
+          "Demonstrates that forecasting performance scales with model and data size and is enhanced by cross-subject pretraining and fine-tuning."
+        ],
+        "limitations": [
+          "Prediction accuracy naturally degrades as the forecast horizon increases.",
+          "Computational cost of processing high-resolution spiking data is significant.",
+          "Performance is heavily dependent on the availability of large-scale pretraining data."
+        ],
+        "method": {
+          "architecture": "Encoder-decoder with POYO+-style event encoder and a causal decoder featuring hierarchical memory.",
+          "finetuning": "Subject-specific fine-tuning to improve local prediction accuracy.",
+          "objective": "Forward-prediction of population firing rates using autoregressive rollout.",
+          "pretraining": "Cross-subject pretraining on large-scale neural population recordings."
+        },
+        "notes": "{\"chars\": 83000, \"error\": null, \"pages\": 25, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8154;max_tokens=8000",
+        "one_liner": "An encoder-decoder model with hierarchical memory and scheduled sampling for long-horizon forecasting of neural population spiking activity.",
+        "open_source": {
+          "code_url": "https://github.com/Jp-17/NeuroHorizon",
+          "license": "unknown",
+          "weights_url": null
+        },
+        "paper_type": "new_model",
+        "published_date": "2026-11-07",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [
+            "autoregressive"
+          ],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [
+            "latent-tokens"
+          ],
+          "topology": [
+            "topology-agnostic"
+          ]
+        },
+        "title": "NeuroHorizon: Long-Horizon Forecasting of Neural Population Activity with Hierarchical Memory",
+        "unique_contribution": "Introduces a hierarchical prediction memory and scheduled sampling to mitigate exposure bias in long-horizon autoregressive forecasting of neural population activity.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
       "title": "NeuroHorizon: Long-Horizon Forecasting of Neural Population Activity with Hierarchical Memory",
       "triage": {
         "confidence": 0.85,
@@ -1672,8 +1909,81 @@
         "fmri"
       ],
       "published_date": "2026-11-13",
-      "summary": null,
-      "summary_failed_reason": "llm_invalid_json",
+      "summary": {
+        "arxiv_id_base": "2611.18105",
+        "categories": [
+          "q-bio.NC",
+          "cs.AI"
+        ],
+        "data_scale": {
+          "channels": 20484.0,
+          "datasets": [
+            "fsaverage5"
+          ],
+          "eeg_hours": null,
+          "subjects": null
+        },
+        "detailed_summary": "The author evaluates TRIBE v2, a multimodal fMRI prediction model, using classic sensory mapping stimuli and a fitting pipeline adapted from standard fMRI analysis. The study reveals a sharp split in model capabilities: while motion selectivity is strongly and accurately localized to area MT+, the model fails to represent polar-angle retinotopy and tonotopic gradients in A1. This suggests that while TRIBE v2 captures feature identity, it lacks the positional coding necessary for many in-silico neuroscience experiments.",
+        "evaluation": {
+          "benchmarks": [
+            "Benson et al. (2018) atlas",
+            "Glasser et al. (2016) atlas"
+          ],
+          "headline_results": [
+            "No significant polar-angle or contralateral retinotopy",
+            "No significant tonotopic gradients in A1",
+            "Strong motion selectivity localized to MT+ (22% of top 1% vertices)"
+          ],
+          "tasks": [
+            "Retinotopy mapping",
+            "Tonotopy mapping",
+            "Motion selectivity localization"
+          ]
+        },
+        "key_points": [
+          "Benchmark for a multimodal fMRI foundation model: Audits TRIBE v2's representation of sensory topographic organization using standard mapping stimuli.",
+          "Findings show a total absence of retinotopic and tonotopic gradients, likely due to spatial averaging of video features and training data biases.",
+          "Confirms that motion selectivity is precisely localized to area MT+, demonstrating the model's viability for feature-identity based experiments."
+        ],
+        "limitations": [
+          "Absence of retinotopic polar-angle and contralateral hemifield responses.",
+          "Lack of tonotopic gradients in the primary auditory cortex.",
+          "Eccentricity-like signals are driven by global image statistics rather than a true positional code.",
+          "Model predictions for auditory responses lag the stimulus by 2-3 seconds beyond the built-in correction."
+        ],
+        "method": {
+          "architecture": "TRIBE v2 (V-JEPA 2 video encoder, Wav2Vec-BERT 2.0 audio encoder)",
+          "finetuning": "Linear mapping to cortical surface vertices",
+          "objective": "fMRI response prediction",
+          "pretraining": "Self-supervised pretraining of encoders"
+        },
+        "notes": "{\"chars\": 29277, \"error\": null, \"pages\": 12, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8131;max_tokens=8000",
+        "one_liner": "An in-silico audit of TRIBE v2's ability to represent sensory topographic organization in fMRI predictions.",
+        "open_source": {
+          "code_url": "https://github.com/jakubstrawa1/audit-multimodal-brain-response",
+          "license": "unknown",
+          "weights_url": null
+        },
+        "paper_type": "benchmark",
+        "published_date": "2026-11-13",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [],
+          "paper_type": [
+            "benchmark"
+          ],
+          "tokenization": [],
+          "topology": [
+            "topology-agnostic"
+          ]
+        },
+        "title": "An In-Silico Audit of Topographic Organization in a Multimodal Brain-Response Model",
+        "unique_contribution": "Quantifies the failure of TRIBE v2 to represent retinotopic and tonotopic maps while confirming its precise localization of motion selectivity in area MT+.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
       "title": "An In-Silico Audit of Topographic Organization in a Multimodal Brain-Response Model",
       "triage": {
         "confidence": 0.95,
@@ -1930,8 +2240,74 @@
         "fmri"
       ],
       "published_date": "2026-11-16",
-      "summary": null,
-      "summary_failed_reason": "llm_other:InternalServerError",
+      "summary": {
+        "arxiv_id_base": "2611.21215",
+        "categories": [
+          "cs.LG",
+          "q-bio.NC"
+        ],
+        "data_scale": {
+          "channels": 1024.0,
+          "datasets": [
+            "OpenNeuro"
+          ],
+          "eeg_hours": 6044.0,
+          "subjects": 11379.0
+        },
+        "detailed_summary": "The paper introduces Open-fMIND, a massive corpus comprising 45,731 functional runs from 11,379 subjects across 322 OpenNeuro studies. The authors implement a uniform pipeline using fMRIPrep and 52 different atlases to provide both denoised ('preproc') and 'quasiraw' timeseries, enabling self-supervised representation learning without the need for restricted data use agreements. The dataset covers 429 distinct task labels and demonstrates that pretraining on this open corpus achieves downstream performance comparable to models pretrained on the restricted UK Biobank dataset.",
+        "evaluation": {
+          "benchmarks": [
+            "UK Biobank comparison"
+          ],
+          "headline_results": [
+            "Pretraining on Open-fMIND achieves performance comparable to UK Biobank pretraining."
+          ],
+          "tasks": [
+            "Label-free data quality analysis",
+            "Downstream representation learning"
+          ]
+        },
+        "key_points": [
+          "Benchmark for fMRI foundation models: A massive open-access corpus of 2.4 million parcellated timeseries from 11,379 subjects.",
+          "Uniform preprocessing pipeline: Integrates fMRIPrep with 52 atlases across 14 families, providing both denoised and quasiraw versions.",
+          "High diversity and accessibility: Covers 429 distinct task labels and requires no data use agreement, matching UK Biobank performance."
+        ],
+        "limitations": [
+          "Does not include phenotypic targets, diagnostic labels, or behavioral scores due to lack of standardization on OpenNeuro.",
+          "Some runs are only available in quasiraw format because they had fewer than 50 volumes after scrubbing.",
+          "Initial release covers a subset of available OpenNeuro datasets, not the full set."
+        ],
+        "method": {
+          "architecture": null,
+          "finetuning": null,
+          "objective": null,
+          "pretraining": "Uniform pipeline consisting of fMRIPrep for motion correction and alignment, parcellation under 52 atlases, and a default denoising pipeline."
+        },
+        "notes": "{\"chars\": 161860, \"error\": null, \"pages\": 42, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8096;max_tokens=8000",
+        "one_liner": "A large-scale, open-access corpus of uniformly preprocessed fMRI timeseries from 322 OpenNeuro studies for brain foundation model pretraining.",
+        "open_source": {
+          "code_url": "https://huggingface.co/datasets/cbarbano/open-fmind",
+          "license": "Open Access",
+          "weights_url": null
+        },
+        "paper_type": "benchmark",
+        "published_date": "2026-11-16",
+        "tags": {
+          "backbone": [],
+          "objective": [],
+          "paper_type": [
+            "benchmark"
+          ],
+          "tokenization": [],
+          "topology": [
+            "topology-agnostic"
+          ]
+        },
+        "title": "Open-fMIND: A Large-Scale Open-Access fMRI Corpus for Pretraining Brain Foundation Models",
+        "unique_contribution": "The first large-scale, openly accessible, and uniformly preprocessed fMRI corpus providing parcellated timeseries across 52 different atlases for over 11,000 subjects.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
       "title": "Open-fMIND: A Large-Scale Open-Access fMRI Corpus for Pretraining Brain Foundation Models",
       "triage": {
         "confidence": 1.0,
@@ -3938,8 +4314,82 @@
         "spikes"
       ],
       "published_date": "2026-11-28",
-      "summary": null,
-      "summary_failed_reason": "llm_invalid_json",
+      "summary": {
+        "arxiv_id_base": "2611.38540",
+        "categories": [
+          "q-bio.NC",
+          "cs.AI"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "10 public datasets"
+          ],
+          "eeg_hours": null,
+          "subjects": null
+        },
+        "detailed_summary": "The paper proposes a modular approach to spike tokenization, decoupling it from end-to-end model training to treat it as a reusable component for brain foundation models. It establishes four key desiderata—reconstruction fidelity, downstream utility, cross-instance generalization, and compression—evaluated via a suite of metrics across ten public datasets spanning three species. The authors demonstrate that reconstruction fidelity is often dissociated from downstream utility, highlighting the need for multi-dimensional evaluation to avoid misleading performance metrics.",
+        "evaluation": {
+          "benchmarks": [
+            "10 public spiking datasets across 3 species"
+          ],
+          "headline_results": [
+            "Reconstruction quality is dissociated from downstream utility"
+          ],
+          "tasks": [
+            "Reconstruction fidelity",
+            "Downstream utility",
+            "Cross-instance generalization",
+            "Compression"
+          ]
+        },
+        "key_points": [
+          "Benchmark for neural population foundation models: provides a standardized framework and a 10-dataset suite to evaluate the effectiveness of spike tokenizers.",
+          "Reveals a sharp dissociation between reconstruction quality and downstream utility, proving that high-fidelity reconstruction does not guarantee useful latent representations.",
+          "Evaluates a diverse zoo of continuous and discrete tokenizers, comparing single-neuron versus population-level tokenization strategies."
+        ],
+        "limitations": [
+          "Focuses exclusively on spiking activity, leaving other modalities like LFP or fMRI for future work.",
+          "The dissociation between reconstruction and utility suggests that current reconstruction-based objectives may be suboptimal."
+        ],
+        "method": {
+          "architecture": "Evaluates various VAEs, compressed sensing, and discrete tokenizers",
+          "finetuning": "Downstream encoding/decoding tasks",
+          "objective": "Reconstruction and latent representation learning",
+          "pretraining": "Unsupervised tokenization"
+        },
+        "notes": "{\"chars\": 229002, \"error\": null, \"pages\": 74, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8203;max_tokens=8000",
+        "one_liner": "A comprehensive framework and benchmark for evaluating the quality and utility of tokenizers used to represent spiking neural activity for foundation models.",
+        "open_source": {
+          "code_url": "github.com/enigma-brain/ntt",
+          "license": "unknown",
+          "weights_url": null
+        },
+        "paper_type": "benchmark",
+        "published_date": "2026-11-28",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [
+            "masked-reconstruction"
+          ],
+          "paper_type": [
+            "benchmark"
+          ],
+          "tokenization": [
+            "latent-tokens",
+            "discrete-tokens"
+          ],
+          "topology": [
+            "topology-agnostic"
+          ]
+        },
+        "title": "Evaluating Neural Data Tokenizers: A Framework for Assessing Learned Representations of Spiking Activity",
+        "unique_contribution": "Introduces a multi-axis evaluation framework and a 10-dataset benchmark to systematically assess neural spike tokenizers across reconstruction, utility, generalization, and compression.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
       "title": "Evaluating Neural Data Tokenizers: A Framework for Assessing Learned Representations of Spiking Activity",
       "triage": {
         "confidence": 1.0,
@@ -4296,13 +4746,13 @@
   "stats": {
     "accepted": 42,
     "candidates": 173,
-    "summarized": 36
+    "summarized": 42
   },
   "top_picks": [
+    "2612.04367",
     "2611.39805",
+    "2611.38540",
     "2611.37346",
-    "2611.36759",
-    "2611.31320",
-    "2611.31171"
+    "2611.36759"
   ]
 }
