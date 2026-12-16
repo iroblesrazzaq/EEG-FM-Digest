@@ -14,7 +14,7 @@ from .architecture import architecture_from_summary
 from .arxiv import fetch_month_candidates
 from .featured import load_featured_papers_map  # noqa: F401  (re-exported for callers/tests)
 from .backend_rows import build_backend_rows
-from .cache_meta import build_stage_metadata, is_cache_current, is_triage_cache_usable
+from .cache_meta import build_stage_metadata, is_summary_cache_current, is_triage_cache_usable
 from .config import Config, load_config
 from .db import DigestDB
 from .llm import (
@@ -309,7 +309,7 @@ def _run_summary_phase_for_month(
         cached_summary = None if run_cfg.summary_force else db.get_summary_with_meta(aid)
         cache_current = bool(
             cached_summary
-            and is_cache_current(cached_summary.get("meta"), summary_ctx.descriptor["cache_version"])
+            and is_summary_cache_current(cached_summary.get("meta"), summary_ctx.descriptor)
         )
         cached_data = cached_summary["data"] if cached_summary else None
         if cache_current and summary_used_fulltext(cached_data):

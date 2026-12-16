@@ -7,6 +7,13 @@ from typing import Any
 TRIAGE_STAGE_LOGIC_VERSION = "20261215-brainfm"
 SUMMARY_STAGE_LOGIC_VERSION = "20260325-1"
 
+# Earlier summarize.md hashes whose summaries remain valid under the current
+# prompt.  e642cef3…: EEG-only wording, superseded by the modality-aware
+# Brain-FM prompt (same schema, same fields); EEG summaries need no redo.
+COMPATIBLE_SUMMARY_PROMPT_HASHES: frozenset[str] = frozenset(
+    {"e642cef321d3dc649961cfbf294f635a0ddbc3a6b929b9cfb5b86a183a234812"}
+)
+
 
 def _hash_text(text: str) -> str:
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
@@ -87,3 +94,16 @@ def is_triage_cache_usable(cached: dict[str, Any] | None, cache_version: str) ->
     if is_fallback_triage(data):
         return False
     return is_cache_current(cached.get("meta"), cache_version)
+
+
+def is_summary_cache_current(metadata: dict[str, Any] | None, descriptor: dict[str, Any]) -> bool:
+    """Exact cache-version match, or a summary from a prompt revision listed in
+    ``COMPATIBLE_SUMMARY_PROMPT_HASHES`` with every other cache field unchanged."""
+    if is_cache_current(metadata, str(descriptor.get("cache_version", ""))):
+        return True
+    if not isinstance(metadata, dict):
+        return False
+    if str(metadata.get("prompt_hash", "")) not in COMPATIBLE_SUMMARY_PROMPT_HASHES:
+        return False
+    keys = ("stage", "provider", "model", "repair_prompt_hash", "schema_hash", "stage_logic_version")
+    return all(str(metadata.get(k, "")) == str(descriptor.get(k, "")) for k in keys)

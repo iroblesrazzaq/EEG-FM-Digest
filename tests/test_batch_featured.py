@@ -133,7 +133,7 @@ def test_summary_phase_passes_featured_to_build_digest(monkeypatch: pytest.Monke
         "eegfm_digest.batch.build_digest",
         capture_build_digest,
     )
-    monkeypatch.setattr("eegfm_digest.batch.is_cache_current", lambda _meta, _cv: True)
+    monkeypatch.setattr("eegfm_digest.batch.is_summary_cache_current", lambda _meta, _cv: True)
 
     class DummyLm:
         def close(self) -> None:  # noqa: ANN201

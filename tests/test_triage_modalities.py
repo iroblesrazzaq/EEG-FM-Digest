@@ -55,3 +55,22 @@ def test_editorial_overrides_survive_prompt_changes():
     }
     assert not is_fallback_triage(override)
     assert is_triage_cache_usable({"data": override, "meta": {"cache_version": "old"}}, "new")
+
+
+def test_previous_eeg_summaries_stay_cached_after_prompt_generalization():
+    from eegfm_digest.cache_meta import COMPATIBLE_SUMMARY_PROMPT_HASHES, is_summary_cache_current
+
+    descriptor = {
+        "cache_version": "new",
+        "stage": "summary",
+        "provider": "google",
+        "model": "gemma-4-31b-it",
+        "prompt_hash": "brainfm",
+        "repair_prompt_hash": "r",
+        "schema_hash": "s",
+        "stage_logic_version": "20260325-1",
+    }
+    old_meta = dict(descriptor, cache_version="old", prompt_hash=next(iter(COMPATIBLE_SUMMARY_PROMPT_HASHES)))
+    assert is_summary_cache_current(old_meta, descriptor)
+    assert not is_summary_cache_current(dict(old_meta, schema_hash="changed"), descriptor)
+    assert not is_summary_cache_current(dict(old_meta, prompt_hash="unlisted"), descriptor)

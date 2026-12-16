@@ -65,7 +65,7 @@ PROJECT_REPO_URL = "https://github.com/iroblesrazzaq/EEG-FM-Digest"
 PERSONAL_WEBSITE_URL = "https://iroblesrazzaq.github.io/"
 LINKEDIN_URL = "https://www.linkedin.com/in/ismaelroblesrazzaq"
 EMAIL_ADDRESS = "ismaelroblesrazzaq@gmail.com"
-ASSET_VERSION = "20260910-9"
+ASSET_VERSION = "20261215-1"
 SITE_TAB_TITLE_BASE = "Brain-FM Digest"
 MODELS_TAB_LABEL = "Model Gallery"
 

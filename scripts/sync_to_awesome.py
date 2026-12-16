@@ -20,6 +20,9 @@ ARXIV_ID_RE = re.compile(r"(?:arxiv\.org/(?:abs|pdf)/|arXiv:)?(?P<id>\d{4}\.\d{4
 GIT_AUTHOR_NAME = "eeg-fm-daily-digest[bot]"
 GIT_AUTHOR_EMAIL = "eeg-fm-daily-digest[bot]@users.noreply.github.com"
 NEW_MODEL_TYPE = "new_model"
+# awesome-eeg-fm lists EEG models only.  Rows from before the Brain-FM
+# expansion have no modalities and were EEG-only by construction.
+REQUIRED_MODALITY = "eeg"
 FM_SECTION_HEADER = "## EEG Foundation Models"
 YEAR_SPLIT_RE = re.compile(r"(?=^### )", re.MULTILINE)
 MONTH_RE = re.compile(r"^\d{4}-\d{2}$")
@@ -215,7 +218,18 @@ def _is_accepted_new_model(row: dict) -> bool:
     if not isinstance(summary, dict):
         return False
     paper_type = str(summary.get("paper_type") or row.get("paper_type") or "").strip()
-    return paper_type == NEW_MODEL_TYPE
+    return paper_type == NEW_MODEL_TYPE and REQUIRED_MODALITY in _row_modalities(row)
+
+
+def _row_modalities(row: dict) -> list[str]:
+    raw = row.get("modalities")
+    if raw is None and isinstance(row.get("triage"), dict):
+        raw = row["triage"].get("modalities")
+    if raw is None:
+        return [REQUIRED_MODALITY]
+    if not isinstance(raw, list):
+        raw = [raw]
+    return [str(item).strip().lower() for item in raw]
 
 
 def build_entry(row: dict, *, source: str) -> PaperEntry | None:
