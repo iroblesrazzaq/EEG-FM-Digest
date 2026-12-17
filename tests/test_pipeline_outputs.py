@@ -926,3 +926,33 @@ def test_stage_llm_config_carries_every_stage_knob():
     assert summary.base_url == "https://openrouter.ai/api/v1"
     with pytest.raises(ValueError):
         stage_llm_config(cfg, "bogus", api_key="k")  # type: ignore[arg-type]
+
+
+def test_run_month_reads_arxiv_snapshot_instead_of_fetching(monkeypatch, tmp_path):
+    from datetime import datetime, timezone
+
+    from eegfm_digest.arxiv_cache import save_cached_month
+
+    cache_dir = tmp_path / "arxiv_cache"
+    snap = [_candidate("2501.00001", "2025-01-02T00:00:00Z", "Snapshot Paper")]
+    save_cached_month(cache_dir, "2025-01", 50, snap, now=datetime(2026, 1, 1, tzinfo=timezone.utc))
+    _patch_triage_env(monkeypatch, [])
+    monkeypatch.setattr(
+        "eegfm_digest.pipeline.fetch_month_candidates",
+        lambda *_a, **_k: (_ for _ in ()).throw(AssertionError("must not call arXiv")),
+    )
+    monkeypatch.setattr("eegfm_digest.pipeline.triage_paper", lambda paper, *_a, **_k: _reject(paper))
+
+    stats = run_month(_triage_only_cfg(tmp_path, arxiv_cache_dir=cache_dir), "2025-01", no_pdf=True, no_site=True)
+    assert stats.candidates == 1
+
+
+def test_run_month_fetches_live_when_snapshot_missing(monkeypatch, tmp_path):
+    live = [_candidate("2501.00009", "2025-01-02T00:00:00Z", "Live Paper")]
+    _patch_triage_env(monkeypatch, live)
+    monkeypatch.setattr("eegfm_digest.pipeline.triage_paper", lambda paper, *_a, **_k: _reject(paper))
+
+    stats = run_month(
+        _triage_only_cfg(tmp_path, arxiv_cache_dir=tmp_path / "empty_cache"), "2025-01", no_pdf=True, no_site=True
+    )
+    assert stats.candidates == 1

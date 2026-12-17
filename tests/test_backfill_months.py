@@ -256,3 +256,27 @@ def test_backfill_respects_arxiv_pacing_and_outlasts_throttling():
 
     total_wait = sum(min(backoff * 2**i, ARXIV_MAX_RETRY_SLEEP_SECONDS) for i in range(retries))
     assert total_wait >= 10 * 60
+
+
+def test_backfill_reads_committed_arxiv_snapshots():
+    job = next(iter(_backfill_workflow()["jobs"].values()))
+    env = next(s for s in job["steps"] if s.get("id") == "pipeline")["env"]
+    assert env["ARXIV_CACHE_DIR"] == "data/arxiv_cache"
+
+
+def test_backfill_push_steps_run_only_after_a_commit():
+    job = next(iter(_backfill_workflow()["jobs"].values()))
+    commit = next(s for s in job["steps"] if s.get("id") == "commit")
+    assert 'committed=false" >> "$GITHUB_OUTPUT"' in commit["run"]
+    assert 'committed=true" >> "$GITHUB_OUTPUT"' in commit["run"]
+    after = job["steps"][job["steps"].index(commit) + 1 :]
+    assert after, "expected token refresh + push steps after commit"
+    for step in after:
+        cond = str(step.get("if", ""))
+        assert "!cancelled()" in cond and "steps.commit.outputs.committed == 'true'" in cond, step
+
+
+def test_backfill_rejects_mistyped_month(backfill):
+    module, _ = backfill
+    with pytest.raises(ValueError, match="invalid month"):
+        module.main(["--start", "2021-01", "--end", "2026-00"])

@@ -185,6 +185,14 @@ def test_fetch_query_does_not_retry_client_errors(monkeypatch):
     assert client.calls == 1
 
 
+def test_retry_after_shorter_than_backoff_does_not_shorten_wait(monkeypatch):
+    sleeps: list[float] = []
+    monkeypatch.setattr("eegfm_digest.arxiv.time.sleep", lambda seconds: sleeps.append(seconds))
+    client = _ThrottledClient([_status_error(503, {"Retry-After": "0"}), _status_error(429, {"Retry-After": "1"})])
+    fetch_query("all:eeg", max_results=1, rate_limit_seconds=0, retries=3, retry_backoff_seconds=15, client=client)
+    assert sleeps[:2] == [15.0, 30.0]
+
+
 def test_fetch_paper_by_id_retries_429(monkeypatch):
     sleeps: list[float] = []
     monkeypatch.setattr("eegfm_digest.arxiv.time.sleep", lambda seconds: sleeps.append(seconds))
@@ -192,3 +200,24 @@ def test_fetch_paper_by_id_retries_429(monkeypatch):
     paper = fetch_paper_by_id("2501.00001", retries=2, client=client)
     assert paper is not None and paper["arxiv_id_base"] == "2501.00001"
     assert sleeps == [5.0]
+
+
+@pytest.mark.parametrize("bad", ["2026-00", "2026-13", "2026-1", "26-01", "2026/01", "", "abcd-ef"])
+def test_month_range_desc_rejects_invalid_months(bad):
+    from eegfm_digest.arxiv import month_range_desc
+
+    # Before validation "2026-00" never hit the stop condition and looped
+    # until memory ran out.
+    with pytest.raises(ValueError, match="invalid month"):
+        month_range_desc("2021-01", bad)
+    with pytest.raises(ValueError, match="invalid month"):
+        month_range_desc(bad, "2026-11")
+
+
+def test_month_range_desc_wraps_years_and_rejects_reversed_range():
+    from eegfm_digest.arxiv import month_range_desc
+
+    assert month_range_desc("2025-11", "2026-02") == ["2026-02", "2026-01", "2025-12", "2025-11"]
+    assert month_range_desc("2026-05", "2026-05") == ["2026-05"]
+    with pytest.raises(ValueError, match="after end"):
+        month_range_desc("2026-02", "2025-11")

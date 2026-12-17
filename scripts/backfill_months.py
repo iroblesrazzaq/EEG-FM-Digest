@@ -20,7 +20,7 @@ from pathlib import Path
 if __package__ in {None, ""}:
     sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from eegfm_digest.arxiv import ArxivFetchError  # noqa: E402
+from eegfm_digest.arxiv import ArxivFetchError, month_range_desc  # noqa: E402
 from eegfm_digest.config import Config, load_config, stage_llm_config  # noqa: E402
 from eegfm_digest.db import DigestDB  # noqa: E402
 from eegfm_digest.llm import LLMRateLimitError  # noqa: E402
@@ -29,20 +29,6 @@ from eegfm_digest.row_views import is_fallback_triage  # noqa: E402
 from eegfm_digest.stage_context import load_triage_stage_context  # noqa: E402
 
 PROGRESS_FILE = "backfill_progress.json"
-
-
-def month_range_desc(start: str, end: str) -> list[str]:
-    """Inclusive YYYY-MM range from ``end`` down to ``start``."""
-    sy, sm = (int(x) for x in start.split("-"))
-    ey, em = (int(x) for x in end.split("-"))
-    if (sy, sm) > (ey, em):
-        raise ValueError(f"start {start} is after end {end}")
-    months: list[str] = []
-    y, m = ey, em
-    while (y, m) >= (sy, sm):
-        months.append(f"{y:04d}-{m:02d}")
-        y, m = (y - 1, 12) if m == 1 else (y, m - 1)
-    return months
 
 
 def triage_cache_version(cfg: Config) -> str:

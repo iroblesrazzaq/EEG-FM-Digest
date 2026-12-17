@@ -51,8 +51,8 @@ def _get_with_retries(
 ) -> httpx.Response:
     """GET the arXiv API, retrying 429/5xx and transport errors.
 
-    Honors a numeric ``Retry-After``; otherwise backs off exponentially from
-    ``retry_backoff_seconds``. Each wait is capped at
+    Waits for the longer of a numeric ``Retry-After`` and exponential backoff
+    from ``retry_backoff_seconds``. Each wait is capped at
     ``ARXIV_MAX_RETRY_SLEEP_SECONDS`` and logged, so throttling is visible
     in job logs instead of surfacing only as a final failure.
     """
@@ -70,8 +70,11 @@ def _get_with_retries(
                 raise ArxivFetchError(
                     f"{failure_prefix} after {attempt} attempts (status={status}, {context})"
                 ) from exc
+            # Never retry sooner than the backoff schedule: arXiv has sent
+            # Retry-After: 0 on a 503 and then 429'd the immediate retry.
+            backoff = retry_backoff_seconds * (2 ** (attempt - 1))
             hinted = _retry_after_seconds(exc.response)
-            wait = hinted if hinted is not None else retry_backoff_seconds * (2 ** (attempt - 1))
+            wait = max(hinted, backoff) if hinted is not None else backoff
             reason = f"status={status}"
         except (httpx.ReadTimeout, httpx.TransportError) as exc:
             attempt += 1
@@ -85,6 +88,35 @@ def _get_with_retries(
             flush=True,
         )
         time.sleep(wait)
+
+
+_MONTH_RE = re.compile(r"^(\d{4})-(0[1-9]|1[0-2])$")
+
+
+def parse_month(month: str) -> tuple[int, int]:
+    """Validate a ``YYYY-MM`` string (month 01-12) and return (year, month)."""
+    match = _MONTH_RE.match(str(month).strip())
+    if not match:
+        raise ValueError(f"invalid month {month!r}; expected YYYY-MM with month 01-12")
+    return int(match.group(1)), int(match.group(2))
+
+
+def month_range_desc(start: str, end: str) -> list[str]:
+    """Inclusive ``YYYY-MM`` range from ``end`` down to ``start``.
+
+    Both bounds are validated first: an unchecked ``2026-00`` never reaches
+    the stop condition and the loop runs until memory is exhausted.
+    """
+    sy, sm = parse_month(start)
+    ey, em = parse_month(end)
+    if (sy, sm) > (ey, em):
+        raise ValueError(f"start {start} is after end {end}")
+    months: list[str] = []
+    y, m = ey, em
+    while (y, m) >= (sy, sm):
+        months.append(f"{y:04d}-{m:02d}")
+        y, m = (y - 1, 12) if m == 1 else (y, m - 1)
+    return months
 
 
 def month_bounds(month: str) -> tuple[datetime, datetime]:
