@@ -51,8 +51,8 @@ def _get_with_retries(
 ) -> httpx.Response:
     """GET the arXiv API, retrying 429/5xx and transport errors.
 
-    Honors a numeric ``Retry-After``; otherwise backs off exponentially from
-    ``retry_backoff_seconds``. Each wait is capped at
+    Waits for the longer of a numeric ``Retry-After`` and exponential backoff
+    from ``retry_backoff_seconds``. Each wait is capped at
     ``ARXIV_MAX_RETRY_SLEEP_SECONDS`` and logged, so throttling is visible
     in job logs instead of surfacing only as a final failure.
     """
@@ -70,8 +70,11 @@ def _get_with_retries(
                 raise ArxivFetchError(
                     f"{failure_prefix} after {attempt} attempts (status={status}, {context})"
                 ) from exc
+            # Never retry sooner than the backoff schedule: arXiv has sent
+            # Retry-After: 0 on a 503 and then 429'd the immediate retry.
+            backoff = retry_backoff_seconds * (2 ** (attempt - 1))
             hinted = _retry_after_seconds(exc.response)
-            wait = hinted if hinted is not None else retry_backoff_seconds * (2 ** (attempt - 1))
+            wait = max(hinted, backoff) if hinted is not None else backoff
             reason = f"status={status}"
         except (httpx.ReadTimeout, httpx.TransportError) as exc:
             attempt += 1

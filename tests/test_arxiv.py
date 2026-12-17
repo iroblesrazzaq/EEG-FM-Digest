@@ -185,6 +185,14 @@ def test_fetch_query_does_not_retry_client_errors(monkeypatch):
     assert client.calls == 1
 
 
+def test_retry_after_shorter_than_backoff_does_not_shorten_wait(monkeypatch):
+    sleeps: list[float] = []
+    monkeypatch.setattr("eegfm_digest.arxiv.time.sleep", lambda seconds: sleeps.append(seconds))
+    client = _ThrottledClient([_status_error(503, {"Retry-After": "0"}), _status_error(429, {"Retry-After": "1"})])
+    fetch_query("all:eeg", max_results=1, rate_limit_seconds=0, retries=3, retry_backoff_seconds=15, client=client)
+    assert sleeps[:2] == [15.0, 30.0]
+
+
 def test_fetch_paper_by_id_retries_429(monkeypatch):
     sleeps: list[float] = []
     monkeypatch.setattr("eegfm_digest.arxiv.time.sleep", lambda seconds: sleeps.append(seconds))
