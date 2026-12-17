@@ -128,3 +128,67 @@ def test_fetch_paper_by_id_returns_entry():
 def test_fetch_paper_by_id_returns_none_when_missing():
     client = _SinglePaperClient(FEED_NO_ENTRIES)
     assert fetch_paper_by_id("9999.99999", client=client) is None
+
+
+def _status_error(status: int, headers: dict | None = None) -> httpx.HTTPStatusError:
+    request = httpx.Request("GET", "https://export.arxiv.org/api/query")
+    response = httpx.Response(status, headers=headers or {}, request=request)
+    return httpx.HTTPStatusError(f"{status}", request=request, response=response)
+
+
+class _ThrottledClient:
+    """Fails with the given HTTP errors, then serves one entry."""
+
+    def __init__(self, errors: list[httpx.HTTPStatusError]):
+        self.errors = list(errors)
+        self.calls = 0
+
+    def get(self, _url, params=None):  # noqa: ANN001
+        self.calls += 1
+        if self.errors:
+            err = self.errors.pop(0)
+
+            class _Failing:
+                def raise_for_status(self) -> None:
+                    raise err
+
+            return _Failing()
+        return _FakeResponse(FEED_ONE_ENTRY)
+
+
+def test_fetch_query_honors_retry_after_and_caps_it(monkeypatch, capsys):
+    sleeps: list[float] = []
+    monkeypatch.setattr("eegfm_digest.arxiv.time.sleep", lambda seconds: sleeps.append(seconds))
+    client = _ThrottledClient(
+        [_status_error(429, {"Retry-After": "42"}), _status_error(429, {"Retry-After": "9999"})]
+    )
+    rows = fetch_query("all:eeg", max_results=1, rate_limit_seconds=0, retries=3, retry_backoff_seconds=1, client=client)
+    assert len(rows) == 1
+    assert sleeps[:2] == [42.0, 300.0]  # then the 0s page-pacing sleep
+    out = capsys.readouterr().out
+    assert out.count("[arxiv] retry status=429") == 2
+
+
+def test_fetch_query_backs_off_exponentially_without_retry_after(monkeypatch):
+    sleeps: list[float] = []
+    monkeypatch.setattr("eegfm_digest.arxiv.time.sleep", lambda seconds: sleeps.append(seconds))
+    client = _ThrottledClient([_status_error(429), _status_error(503), _status_error(429)])
+    fetch_query("all:eeg", max_results=1, rate_limit_seconds=0, retries=3, retry_backoff_seconds=15, client=client)
+    assert sleeps[:3] == [15.0, 30.0, 60.0]
+
+
+def test_fetch_query_does_not_retry_client_errors(monkeypatch):
+    monkeypatch.setattr("eegfm_digest.arxiv.time.sleep", lambda *_a: None)
+    client = _ThrottledClient([_status_error(400)])
+    with pytest.raises(RuntimeError, match=r"failed after 1 attempts \(status=400, start=0"):
+        fetch_query("all:eeg", max_results=1, rate_limit_seconds=0, retries=3, retry_backoff_seconds=1, client=client)
+    assert client.calls == 1
+
+
+def test_fetch_paper_by_id_retries_429(monkeypatch):
+    sleeps: list[float] = []
+    monkeypatch.setattr("eegfm_digest.arxiv.time.sleep", lambda seconds: sleeps.append(seconds))
+    client = _ThrottledClient([_status_error(429, {"Retry-After": "5"})])
+    paper = fetch_paper_by_id("2501.00001", retries=2, client=client)
+    assert paper is not None and paper["arxiv_id_base"] == "2501.00001"
+    assert sleeps == [5.0]

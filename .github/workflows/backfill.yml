@@ -143,8 +143,13 @@ jobs:
           LLM_RATE_LIMIT_RETRIES: "8"
           LLM_RATE_LIMIT_BACKOFF_SECONDS: "5"
           LLM_RATE_LIMIT_MAX_SLEEP_SECONDS: "90"
-          ARXIV_RETRIES: "4"
-          ARXIV_RETRY_BACKOFF_SECONDS: "3"
+          # arXiv API terms: at most one request every 3s. Shared runner IPs
+          # get 429s lasting minutes, which 4 retries x 3s backoff (45s total)
+          # did not outlast (run 49903865661 stopped at 2026-10 after 2 min).
+          # Backoff 15,30,60,120,240,300s (~13 min) per request, or Retry-After.
+          ARXIV_RATE_LIMIT_SECONDS: "3"
+          ARXIV_RETRIES: "6"
+          ARXIV_RETRY_BACKOFF_SECONDS: "15"
           # Scheduled runs have no inputs; fall back to the dispatch defaults.
           INPUT_START: ${{ inputs.start_month || '2021-01' }}
           INPUT_END: ${{ inputs.end_month || '2026-11' }}

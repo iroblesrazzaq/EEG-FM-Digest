@@ -12,6 +12,10 @@ from .keywords import QUERIES
 
 ARXIV_API_URL = "https://export.arxiv.org/api/query"
 ATOM_NS = {"atom": "http://www.w3.org/2005/Atom"}
+# Upper bound for one retry wait (Retry-After or exponential backoff).
+# arXiv 429s on shared CI runner IPs can last minutes, longer than a short
+# exponential ladder covers.
+ARXIV_MAX_RETRY_SLEEP_SECONDS = 300.0
 
 
 class ArxivFetchError(RuntimeError):
@@ -21,6 +25,66 @@ class ArxivFetchError(RuntimeError):
     not to advance ``last_successful_run.json`` while leaving partial DB
     state in place for the next run's overlap window to re-process.
     """
+
+
+def _retry_after_seconds(response: httpx.Response | None) -> float | None:
+    if response is None:
+        return None
+    raw = response.headers.get("Retry-After") if getattr(response, "headers", None) is not None else None
+    if not raw:
+        return None
+    try:
+        value = float(str(raw).strip())
+    except ValueError:
+        return None  # HTTP-date form: fall back to exponential backoff
+    return value if value >= 0 else None
+
+
+def _get_with_retries(
+    client: httpx.Client,
+    params: dict[str, Any],
+    *,
+    retries: int,
+    retry_backoff_seconds: float,
+    failure_prefix: str,
+    context: str,
+) -> httpx.Response:
+    """GET the arXiv API, retrying 429/5xx and transport errors.
+
+    Honors a numeric ``Retry-After``; otherwise backs off exponentially from
+    ``retry_backoff_seconds``. Each wait is capped at
+    ``ARXIV_MAX_RETRY_SLEEP_SECONDS`` and logged, so throttling is visible
+    in job logs instead of surfacing only as a final failure.
+    """
+    attempt = 0
+    while True:
+        try:
+            resp = client.get(ARXIV_API_URL, params=params)
+            resp.raise_for_status()
+            return resp
+        except httpx.HTTPStatusError as exc:
+            status = exc.response.status_code if exc.response is not None else None
+            retryable = status == 429 or (status is not None and status >= 500)
+            attempt += 1
+            if (not retryable) or attempt > retries:
+                raise ArxivFetchError(
+                    f"{failure_prefix} after {attempt} attempts (status={status}, {context})"
+                ) from exc
+            hinted = _retry_after_seconds(exc.response)
+            wait = hinted if hinted is not None else retry_backoff_seconds * (2 ** (attempt - 1))
+            reason = f"status={status}"
+        except (httpx.ReadTimeout, httpx.TransportError) as exc:
+            attempt += 1
+            if attempt > retries:
+                raise ArxivFetchError(f"{failure_prefix} after {attempt} attempts ({context})") from exc
+            wait = retry_backoff_seconds * (2 ** (attempt - 1))
+            reason = type(exc).__name__
+        wait = min(max(wait, 0.0), ARXIV_MAX_RETRY_SLEEP_SECONDS)
+        print(
+            f"[arxiv] retry {reason} attempt={attempt}/{retries + 1} sleep={wait:.0f}s ({context})",
+            flush=True,
+        )
+        time.sleep(wait)
 
 
 def month_bounds(month: str) -> tuple[datetime, datetime]:
@@ -64,30 +128,14 @@ def fetch_paper_by_id(
     query_id, _version = parse_arxiv_id(arxiv_id.strip())
     params = {"id_list": query_id}
     try:
-        attempt = 0
-        while True:
-            try:
-                resp = client.get(ARXIV_API_URL, params=params)
-                resp.raise_for_status()
-                break
-            except httpx.HTTPStatusError as exc:
-                status = exc.response.status_code if exc.response is not None else None
-                retryable = status == 429 or (status is not None and status >= 500)
-                attempt += 1
-                if (not retryable) or attempt > retries:
-                    raise ArxivFetchError(
-                        f"arXiv paper lookup failed after {attempt} attempts "
-                        f"(status={status}, arxiv_id={query_id})"
-                    ) from exc
-                time.sleep(retry_backoff_seconds * (2 ** (attempt - 1)))
-            except (httpx.ReadTimeout, httpx.TransportError) as exc:
-                attempt += 1
-                if attempt > retries:
-                    raise ArxivFetchError(
-                        f"arXiv paper lookup failed after {attempt} attempts "
-                        f"(arxiv_id={query_id})"
-                    ) from exc
-                time.sleep(retry_backoff_seconds * (2 ** (attempt - 1)))
+        resp = _get_with_retries(
+            client,
+            params,
+            retries=retries,
+            retry_backoff_seconds=retry_backoff_seconds,
+            failure_prefix="arXiv paper lookup failed",
+            context=f"arxiv_id={query_id}",
+        )
 
         root = ET.fromstring(resp.text)
         entry = root.find("atom:entry", ATOM_NS)
@@ -172,30 +220,14 @@ def fetch_query(
                 "sortBy": "submittedDate",
                 "sortOrder": "descending",
             }
-            attempt = 0
-            while True:
-                try:
-                    resp = client.get(ARXIV_API_URL, params=params)
-                    resp.raise_for_status()
-                    break
-                except httpx.HTTPStatusError as exc:
-                    status = exc.response.status_code if exc.response is not None else None
-                    retryable = status == 429 or (status is not None and status >= 500)
-                    attempt += 1
-                    if (not retryable) or attempt > retries:
-                        raise ArxivFetchError(
-                            f"arXiv request failed after {attempt} attempts "
-                            f"(status={status}, start={start}, max_results={chunk})"
-                        ) from exc
-                    time.sleep(retry_backoff_seconds * (2 ** (attempt - 1)))
-                except (httpx.ReadTimeout, httpx.TransportError) as exc:
-                    attempt += 1
-                    if attempt > retries:
-                        raise ArxivFetchError(
-                            f"arXiv request failed after {attempt} attempts "
-                            f"(start={start}, max_results={chunk})"
-                        ) from exc
-                    time.sleep(retry_backoff_seconds * (2 ** (attempt - 1)))
+            resp = _get_with_retries(
+                client,
+                params,
+                retries=retries,
+                retry_backoff_seconds=retry_backoff_seconds,
+                failure_prefix="arXiv request failed",
+                context=f"start={start}, max_results={chunk}",
+            )
             root = ET.fromstring(resp.text)
             entries = root.findall("atom:entry", ATOM_NS)
             parsed = [parse_entry(e) for e in entries]
