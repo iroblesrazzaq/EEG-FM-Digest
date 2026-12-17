@@ -1353,6 +1353,43 @@
       }
     },
     {
+      "arxiv_id": "2611.09576v1",
+      "arxiv_id_base": "2611.09576",
+      "authors": [
+        "Olivier Pallanca",
+        "Alexis Bollengier",
+        "Abel Díaz Berenguer",
+        "Hichem Sahli",
+        "André Anjos"
+      ],
+      "categories": [
+        "eess.SP"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2611.09576v1",
+        "pdf": "https://arxiv.org/pdf/2611.09576v1"
+      },
+      "modalities": [
+        "eeg"
+      ],
+      "published_date": "2026-11-06",
+      "summary": null,
+      "summary_failed_reason": "llm_invalid_json",
+      "title": "Expert Spindles in the Wild: Enriched Supervision for a Dense Detector",
+      "triage": {
+        "confidence": 0.9,
+        "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
+        "reasons": [
+          "The paper evaluates a dense detector trained on a frozen SleepFM encoder, which is a brain foundation model",
+          "The study focuses on the adaptation/fine-tuning of a brain FM for a specific task (spindle detection)",
+          "The primary data source is continuous EEG recordings"
+        ]
+      }
+    },
+    {
       "arxiv_id": "2611.10617v1",
       "arxiv_id_base": "2611.10617",
       "authors": [
@@ -4744,7 +4781,7 @@
     }
   ],
   "stats": {
-    "accepted": 42,
+    "accepted": 43,
     "candidates": 173,
     "summarized": 42
   },

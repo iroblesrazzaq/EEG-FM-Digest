@@ -37,7 +37,7 @@
       "href": "digest/2026-11/index.html",
       "json_path": "digest/2026-11/papers.json",
       "modality_counts": {
-        "eeg": 33,
+        "eeg": 34,
         "fmri": 4,
         "fnirs": 0,
         "ieeg": 2,
@@ -46,9 +46,9 @@
       },
       "month": "2026-11",
       "month_label": "November 2026",
-      "month_rev": "152fae9a33dfc3cd",
+      "month_rev": "d5c7fd1f8c327949",
       "stats": {
-        "accepted": 42,
+        "accepted": 43,
         "candidates": 173,
         "summarized": 42
       }
@@ -56,7 +56,7 @@
     {
       "empty_state": "has_papers",
       "featured": {
-        "abs_url": "http://arxiv.org/abs/2610.10571v1",
+        "abs_url": "http://arxiv.org/abs/2610.10571v2",
         "arxiv_id_base": "2610.10571",
         "modalities": [
           "eeg"
@@ -67,29 +67,30 @@
       "href": "digest/2026-10/index.html",
       "json_path": "digest/2026-10/papers.json",
       "modality_counts": {
-        "eeg": 18,
-        "fmri": 0,
-        "fnirs": 0,
+        "eeg": 21,
+        "fmri": 3,
+        "fnirs": 2,
         "ieeg": 0,
         "meg": 0,
-        "spikes": 0
+        "spikes": 3
       },
       "month": "2026-10",
       "month_label": "October 2026",
-      "month_rev": "103ada39043fc98b",
+      "month_rev": "65c4355497d08343",
       "stats": {
-        "accepted": 18,
-        "candidates": 45,
-        "summarized": 18
+        "accepted": 29,
+        "candidates": 159,
+        "summarized": 24
       }
     },
     {
       "empty_state": "has_papers",
       "featured": {
-        "abs_url": "http://arxiv.org/abs/2609.06960v1",
+        "abs_url": "http://arxiv.org/abs/2609.06960v2",
         "arxiv_id_base": "2609.06960",
         "modalities": [
-          "eeg"
+          "ieeg",
+          "spikes"
         ],
         "one_liner": "iBrain is a unified foundation model that jointly learns from heterogeneous invasive neural recordings, including iEEG and intracortical spiking activity.",
         "title": "iBrain: A Unified Foundation Model Reading the Brain from Surface to Spikes"
@@ -97,20 +98,20 @@
       "href": "digest/2026-09/index.html",
       "json_path": "digest/2026-09/papers.json",
       "modality_counts": {
-        "eeg": 21,
-        "fmri": 0,
+        "eeg": 26,
+        "fmri": 6,
         "fnirs": 0,
-        "ieeg": 0,
-        "meg": 0,
-        "spikes": 0
+        "ieeg": 4,
+        "meg": 2,
+        "spikes": 4
       },
       "month": "2026-09",
       "month_label": "September 2026",
-      "month_rev": "10c3a6c7fc3cb56d",
+      "month_rev": "d1306543434bff50",
       "stats": {
-        "accepted": 21,
-        "candidates": 49,
-        "summarized": 21
+        "accepted": 38,
+        "candidates": 157,
+        "summarized": 28
       }
     },
     {
