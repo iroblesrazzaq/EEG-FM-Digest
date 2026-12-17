@@ -67,20 +67,20 @@
       "href": "digest/2026-10/index.html",
       "json_path": "digest/2026-10/papers.json",
       "modality_counts": {
-        "eeg": 21,
+        "eeg": 23,
         "fmri": 3,
-        "fnirs": 2,
+        "fnirs": 3,
         "ieeg": 0,
         "meg": 0,
-        "spikes": 3
+        "spikes": 4
       },
       "month": "2026-10",
       "month_label": "October 2026",
-      "month_rev": "65c4355497d08343",
+      "month_rev": "7555b99c095c3393",
       "stats": {
-        "accepted": 29,
-        "candidates": 159,
-        "summarized": 24
+        "accepted": 33,
+        "candidates": 162,
+        "summarized": 28
       }
     },
     {
@@ -98,20 +98,20 @@
       "href": "digest/2026-09/index.html",
       "json_path": "digest/2026-09/papers.json",
       "modality_counts": {
-        "eeg": 26,
-        "fmri": 6,
+        "eeg": 28,
+        "fmri": 7,
         "fnirs": 0,
-        "ieeg": 4,
-        "meg": 2,
-        "spikes": 4
+        "ieeg": 5,
+        "meg": 3,
+        "spikes": 5
       },
       "month": "2026-09",
       "month_label": "September 2026",
-      "month_rev": "d1306543434bff50",
+      "month_rev": "b412279cd019c8d8",
       "stats": {
-        "accepted": 38,
+        "accepted": 44,
         "candidates": 157,
-        "summarized": 28
+        "summarized": 34
       }
     },
     {
@@ -128,20 +128,20 @@
       "href": "digest/2026-08/index.html",
       "json_path": "digest/2026-08/papers.json",
       "modality_counts": {
-        "eeg": 11,
-        "fmri": 0,
+        "eeg": 14,
+        "fmri": 3,
         "fnirs": 0,
         "ieeg": 0,
-        "meg": 0,
-        "spikes": 0
+        "meg": 1,
+        "spikes": 1
       },
       "month": "2026-08",
       "month_label": "August 2026",
-      "month_rev": "79346855be266782",
+      "month_rev": "5d719bb794ed564e",
       "stats": {
-        "accepted": 11,
-        "candidates": 29,
-        "summarized": 11
+        "accepted": 19,
+        "candidates": 105,
+        "summarized": 10
       }
     },
     {
@@ -158,20 +158,20 @@
       "href": "digest/2026-07/index.html",
       "json_path": "digest/2026-07/papers.json",
       "modality_counts": {
-        "eeg": 15,
-        "fmri": 0,
+        "eeg": 13,
+        "fmri": 1,
         "fnirs": 0,
         "ieeg": 0,
         "meg": 0,
-        "spikes": 0
+        "spikes": 1
       },
       "month": "2026-07",
       "month_label": "July 2026",
-      "month_rev": "a1d831bc399a3a22",
+      "month_rev": "30204befeb4e3f51",
       "stats": {
         "accepted": 15,
-        "candidates": 33,
-        "summarized": 15
+        "candidates": 128,
+        "summarized": 14
       }
     },
     {

@@ -228,6 +228,49 @@
       }
     },
     {
+      "arxiv_id": "2609.04461v2",
+      "arxiv_id_base": "2609.04461",
+      "authors": [
+        "Philipp Thölke",
+        "Hamza Abdelhedi",
+        "Yorguin Mantilla-Ramos",
+        "Fouad Lbakali",
+        "Oumayma Gharbi",
+        "Catherine Duclos",
+        "Annalisa Pascarella",
+        "Vanessa Hadid",
+        "Oiwi Parker Jones",
+        "Karim Jerbi"
+      ],
+      "categories": [
+        "q-bio.NC",
+        "cs.AI"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2609.04461v2",
+        "pdf": "https://arxiv.org/pdf/2609.04461v2"
+      },
+      "modalities": [
+        "meg"
+      ],
+      "published_date": "2026-09-03",
+      "summary": null,
+      "summary_failed_reason": "llm_other:InternalServerError",
+      "title": "A Roadmap for MEG Foundation Models",
+      "triage": {
+        "confidence": 1.0,
+        "decision": "accept",
+        "modalities": [
+          "meg"
+        ],
+        "reasons": [
+          "Explicitly titled as a roadmap for MEG foundation models",
+          "Discusses design choices for pretraining, tokenization, and self-supervised objectives for MEG",
+          "Proposes a roadmap for native MEG pretraining and adaptation of other foundation models to MEG"
+        ]
+      }
+    },
+    {
       "arxiv_id": "2609.06849v2",
       "arxiv_id_base": "2609.06849",
       "authors": [
@@ -353,6 +396,49 @@
       }
     },
     {
+      "arxiv_id": "2609.22262v1",
+      "arxiv_id_base": "2609.22262",
+      "authors": [
+        "Yu Han",
+        "Cigdem Beyan",
+        "Xiang Zhang",
+        "Xiaofeng Liu",
+        "Nan Liu",
+        "Jimeng Sun",
+        "Shenda Hong",
+        "Cheng Ding",
+        "Vittorio Murino"
+      ],
+      "categories": [
+        "eess.SP",
+        "cs.AI",
+        "cs.LG"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2609.22262v1",
+        "pdf": "https://arxiv.org/pdf/2609.22262v1"
+      },
+      "modalities": [
+        "eeg"
+      ],
+      "published_date": "2026-09-07",
+      "summary": null,
+      "summary_failed_reason": "llm_invalid_json",
+      "title": "Large language models in medical time series analysis",
+      "triage": {
+        "confidence": 0.9,
+        "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
+        "reasons": [
+          "The paper is a review/survey of large language models (LLMs) applied to medical time series, including EEG.",
+          "It explicitly covers the design, integration, and evaluation of these models (MedTSLLMs) for diverse clinical scenarios.",
+          "EEG is listed as one of the central medical time series modalities discussed in the context of LLM application."
+        ]
+      }
+    },
+    {
       "arxiv_id": "2609.06960v2",
       "arxiv_id_base": "2609.06960",
       "authors": [
@@ -465,6 +551,129 @@
           "Introduces iBrain, a unified foundation model jointly pretrained on iEEG and spiking activity",
           "Pretrained on over 7,000 hours of heterogeneous neural recordings using masked signal reconstruction",
           "Explicitly demonstrates transferability and data efficiency across diverse recording settings and downstream tasks"
+        ]
+      }
+    },
+    {
+      "arxiv_id": "2609.10518v1",
+      "arxiv_id_base": "2609.10518",
+      "authors": [
+        "Junfeng Xia",
+        "Wenhao Ye",
+        "Junxiang Zhang",
+        "Jiayu Zuo",
+        "Mo Wang",
+        "Quanying Liu"
+      ],
+      "categories": [
+        "cs.CV",
+        "q-bio.NC"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2609.10518v1",
+        "pdf": "https://arxiv.org/pdf/2609.10518v1"
+      },
+      "modalities": [
+        "fmri"
+      ],
+      "published_date": "2026-09-09",
+      "summary": {
+        "arxiv_id_base": "2609.10518",
+        "categories": [
+          "cs.CV",
+          "q-bio.NC"
+        ],
+        "data_scale": {
+          "channels": 100.0,
+          "datasets": [
+            "HCP rest",
+            "HCP movie",
+            "HCP task",
+            "CHCP rest",
+            "ABCD rest",
+            "NKI rest",
+            "ABIDE",
+            "ADHD",
+            "ADNI",
+            "CineBrain"
+          ],
+          "eeg_hours": null,
+          "subjects": null
+        },
+        "detailed_summary": "The paper proposes BrainTaskonomy to organize the pretraining and adaptation of fMRI foundation models based on measured learning relations. It introduces a priority-guided cumulative domain curriculum and a high-to-low-noise timestep schedule for pretraining, and a directed taskonomy with budgeted integer programming for selecting optimal transfer routes during adaptation. Evidence shows significant reductions in reconstruction errors (v-NMSE, PSD-NMSE, FC-MSE) and improved performance across six in- and out-of-domain downstream tasks.",
+        "evaluation": {
+          "benchmarks": [
+            "ABIDE",
+            "NKI",
+            "SALD",
+            "ABCD",
+            "HCP",
+            "PPMI"
+          ],
+          "headline_results": [
+            "v-NMSE reduced by 6.5%",
+            "PSD-NMSE reduced by 16.3%",
+            "FC-MSE reduced by 10.5%"
+          ],
+          "tasks": [
+            "Age regression",
+            "Sex classification",
+            "Binary classification"
+          ]
+        },
+        "key_points": [
+          "Method for fMRI foundation models: Organizes pretraining and adaptation using measured learning relations instead of flat mixtures.",
+          "Pretraining curriculum: Combines domain-difficulty priority and high-to-low-noise timestep scheduling to reduce reconstruction errors by up to 16.3%.",
+          "Downstream taskonomy: Uses budgeted integer programming to identify optimal source tasks and transfer routes across 15 fMRI tasks."
+        ],
+        "limitations": [
+          "Relies on a specific backbone (Brain-DiT) for the proxy and features.",
+          "Taskonomy construction requires controlled transfer experiments across all task pairs.",
+          "Computational overhead of estimating the taskonomy for a very large number of tasks."
+        ],
+        "method": {
+          "architecture": "Brain-DiT (Diffusion Transformer)",
+          "finetuning": "Taskonomy-guided transfer using Budgeted Integer Programming (BIP) for source and route selection",
+          "objective": "Diffusion denoising (velocity target v_t)",
+          "pretraining": "Priority-guided cumulative domain curriculum and high-to-low-noise timestep scheduling"
+        },
+        "notes": "{\"chars\": 39533, \"error\": null, \"pages\": 9, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8167;max_tokens=8000",
+        "one_liner": "A framework for fMRI foundation models that optimizes pretraining via a domain-difficulty curriculum and downstream adaptation via a directed taskonomy.",
+        "open_source": {
+          "code_url": null,
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "method",
+        "published_date": "2026-09-09",
+        "tags": {
+          "backbone": [
+            "diffusion"
+          ],
+          "objective": [],
+          "paper_type": [
+            "post-training"
+          ],
+          "tokenization": [],
+          "topology": []
+        },
+        "title": "BrainTaskonomy: Learning How to Pretrain and What to Transfer in fMRI Foundation Models",
+        "unique_contribution": "Introduces a dual-stage organization strategy for fMRI foundation models using a domain-difficulty curriculum for pretraining and a directed taskonomy for budgeted downstream transfer.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "BrainTaskonomy: Learning How to Pretrain and What to Transfer in fMRI Foundation Models",
+      "triage": {
+        "confidence": 1.0,
+        "decision": "accept",
+        "modalities": [
+          "fmri"
+        ],
+        "reasons": [
+          "Explicitly focuses on fMRI foundation models and their pretraining/adaptation",
+          "Proposes a curriculum for pretraining across ten heterogeneous fMRI domains",
+          "Develops a 'taskonomy' for transfer and adaptation across fifteen downstream tasks",
+          "Evaluates performance on both in- and out-of-domain tasks using a pretrained backbone"
         ]
       }
     },
@@ -602,8 +811,76 @@
       },
       "modalities": [],
       "published_date": "2026-09-11",
-      "summary": null,
-      "summary_failed_reason": "llm_other:InternalServerError",
+      "summary": {
+        "arxiv_id_base": "2609.12710",
+        "categories": [
+          "q-bio.QM",
+          "eess.SY"
+        ],
+        "data_scale": {
+          "channels": 3.0,
+          "datasets": [
+            "stochastic bistable system simulation"
+          ],
+          "eeg_hours": null,
+          "subjects": 20.0
+        },
+        "detailed_summary": "The paper proposes a new evaluation framework called 'perturbational validity' to address the limitation of current brain foundation model benchmarks that rely on passive observation. Using a simulation of stochastic bistable systems, the authors compare models pretrained on passive versus input-driven trajectories. They demonstrate that pretraining on perturbed data significantly improves the few-shot recovery of controlled flow and landscape geometry compared to passive pretraining or models fitted from scratch.",
+        "evaluation": {
+          "benchmarks": [
+            "Oracle-drift simulation"
+          ],
+          "headline_results": [
+            "Perturbational pretraining yielded lower RMSE in controlled-flow and landscape recovery",
+            "Input excitation reduced controlled-flow error 1.94-fold relative to coverage"
+          ],
+          "tasks": [
+            "Recovery of controlled flow",
+            "Recovery of landscape geometry",
+            "Response distribution prediction",
+            "Dose-transition curve recovery"
+          ]
+        },
+        "key_points": [
+          "Benchmark for neural population foundation models: introduces 'perturbational validity' to test if models can predict brain dynamics under active intervention.",
+          "Demonstrates via simulation that pretraining on input-driven trajectories enables superior few-shot transfer of dynamical properties compared to passive pretraining.",
+          "Shows that the performance gain is driven by input excitation rather than simply increasing the coverage of visited states."
+        ],
+        "limitations": [
+          "Uses oracle-drift simulations rather than real, noisy brain recordings",
+          "Does not test recovery of dynamics from partially observed systems",
+          "The simulation focuses on stochastic bistable systems, which may not capture all brain dynamics",
+          "The benefit of perturbational pretraining diminishes as the amount of calibration data increases"
+        ],
+        "method": {
+          "architecture": "Multilayer Perceptron (MLP)",
+          "finetuning": "Frozen shared weights with adaptation of a 3D embedding for held-out systems",
+          "objective": "Drift prediction (predicting the flow of the system)",
+          "pretraining": "Passive trajectories vs. input-driven trajectories"
+        },
+        "notes": "{\"chars\": 79181, \"error\": null, \"pages\": 32, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8303;max_tokens=8000",
+        "one_liner": "Proposes 'perturbational validity' as a benchmark to evaluate whether brain foundation models can predict system dynamics under active intervention.",
+        "open_source": {
+          "code_url": null,
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "benchmark",
+        "published_date": "2026-09-11",
+        "tags": {
+          "backbone": [],
+          "objective": [],
+          "paper_type": [
+            "benchmark"
+          ],
+          "tokenization": [],
+          "topology": []
+        },
+        "title": "Perturbational Validity for Foundation Models of Brain Dynamics: A Controlled Proof-of-Principle Simulation",
+        "unique_contribution": "Introduces a framework to evaluate the ability of pretrained models to preserve the conditional distribution of future trajectories given controlled inputs after limited system-specific adaptation.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
       "title": "Perturbational Validity for Foundation Models of Brain Dynamics: A Controlled Proof-of-Principle Simulation",
       "triage": {
         "confidence": 0.9,
@@ -613,6 +890,109 @@
           "The paper explicitly targets 'Foundation models for human brain recordings' and proposes a new evaluation framework ('perturbational validity') for them.",
           "It focuses on the transferability and few-shot adaptation of pretrained weights to new systems, a core characteristic of foundation models.",
           "The study uses simulations to prove the principle of how pretraining on input-driven trajectories improves the recovery of system dynamics during transfer."
+        ]
+      }
+    },
+    {
+      "arxiv_id": "2609.15687v1",
+      "arxiv_id_base": "2609.15687",
+      "authors": [
+        "Hansong Ma",
+        "Junxiao Wang"
+      ],
+      "categories": [
+        "cs.AI"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2609.15687v1",
+        "pdf": "https://arxiv.org/pdf/2609.15687v1"
+      },
+      "modalities": [
+        "eeg"
+      ],
+      "published_date": "2026-09-14",
+      "summary": {
+        "arxiv_id_base": "2609.15687",
+        "categories": [
+          "cs.AI"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "Mumtaz2016",
+            "TUAB"
+          ],
+          "eeg_hours": null,
+          "subjects": null
+        },
+        "detailed_summary": "The paper proposes EEG-Xplain, a unified framework designed to decode the 'black-box' nature of heterogeneous EEG foundation models like BIOT, LaBraM, and EEGMamba. It integrates gradient-, perturbation-, and activation-based attribution methods to analyze model behavior across spatial, temporal, and frequency domains, while introducing a population-level fidelity evaluation using Area Over the Perturbation Curve (AOPC). The framework further employs LLMs to translate structured attribution data into natural-language clinical reports, with validation on the Mumtaz2016 and TUAB datasets showing consistency with neurophysiological markers.",
+        "evaluation": {
+          "benchmarks": [
+            "Mumtaz2016",
+            "TUAB"
+          ],
+          "headline_results": [
+            "Demonstrated consistency between model attributions and established neurophysiological markers.",
+            "Validated attribution fidelity using AOPC across multiple foundation model architectures."
+          ],
+          "tasks": [
+            "Depression triage",
+            "Clinical abnormality detection"
+          ]
+        },
+        "key_points": [
+          "Method for EEG-FM interpretability: Proposes a unified framework to analyze spatial, temporal, and frequency-domain attributions across diverse architectures like Transformers and Mamba.",
+          "Fidelity-driven validation: Implements a population-level evaluation using AOPC to ensure attribution results are causally consistent with model decisions.",
+          "Neuro-symbolic reasoning: Bridges the gap between low-level heatmaps and clinical logic by using LLMs to generate natural-language diagnostic reports."
+        ],
+        "limitations": [
+          "Preliminary nature of the neuro-symbolic reasoning pathway using LLMs for clinical report generation.",
+          "Potential for models to rely on artifacts or spurious patterns, which the framework identifies but cannot inherently fix.",
+          "Computational overhead associated with perturbation-based attribution methods like SHAP and LIME."
+        ],
+        "method": {
+          "architecture": "Unified attribution interface supporting gradient-based (IG, Gradient-SHAP), perturbation-based (Occlusion, SHAP, LIME), and activation-based (Grad-CAM) methods.",
+          "finetuning": null,
+          "objective": "Fidelity evaluation via Area Over the Perturbation Curve (AOPC) and LLM-based semantic translation.",
+          "pretraining": null
+        },
+        "notes": "{\"chars\": 68330, \"error\": null, \"pages\": 14, \"tool\": \"pymupdf\"};input_mode=fulltext;prompt_tokens=7996",
+        "one_liner": "A unified attribution framework for interpreting EEG foundation models across spatial, temporal, and frequency dimensions, integrating LLMs for clinical report generation.",
+        "open_source": {
+          "code_url": "https://github.com/gzhu-hcai/EEG-Xplain",
+          "license": "unknown",
+          "weights_url": null
+        },
+        "paper_type": "method",
+        "published_date": "2026-09-14",
+        "tags": {
+          "backbone": [
+            "transformer",
+            "mamba-ssm"
+          ],
+          "objective": [],
+          "paper_type": [
+            "benchmark"
+          ],
+          "tokenization": [],
+          "topology": []
+        },
+        "title": "EEG-Xplain: Decoding Neural Black-Boxes of EEG Foundation Models",
+        "unique_contribution": "Introduces a unified cross-architecture attribution framework that distills high-dimensional EEG-FM representations into multi-dimensional physical evidence and translates them into semantic clinical reports via LLMs.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "EEG-Xplain: Decoding Neural Black-Boxes of EEG Foundation Models",
+      "triage": {
+        "confidence": 1.0,
+        "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
+        "reasons": [
+          "Focuses on interpreting and analyzing existing EEG foundation models (BIOT, LaBraM, EEGMamba)",
+          "Proposes a unified attribution framework for interpreting brain-FM behavior across spatial, temporal, and frequency dimensions",
+          "Evaluates the reliability and physiological plausibility of representations learned by EEG FMs"
         ]
       }
     },
@@ -1338,6 +1718,43 @@
       }
     },
     {
+      "arxiv_id": "2609.23907v1",
+      "arxiv_id_base": "2609.23907",
+      "authors": [
+        "Md Sayed Tanveer",
+        "Mohammed A. Mostajo-Radji",
+        "Ge Wang"
+      ],
+      "categories": [
+        "cs.LG",
+        "eess.SP",
+        "q-bio.NC"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2609.23907v1",
+        "pdf": "https://arxiv.org/pdf/2609.23907v1"
+      },
+      "modalities": [
+        "spikes"
+      ],
+      "published_date": "2026-09-20",
+      "summary": null,
+      "summary_failed_reason": "llm_other:InternalServerError",
+      "title": "A discrete generative model of neuronal spiking activity on microelectrode arrays",
+      "triage": {
+        "confidence": 0.9,
+        "decision": "accept",
+        "modalities": [
+          "spikes"
+        ],
+        "reasons": [
+          "Uses a residual vector-quantized autoencoder and masked transformer to learn a shared vocabulary of spatiotemporal motifs from spiking activity",
+          "Evaluated on 31 diverse assays including human brain organoids and hippocampal tissue",
+          "Explicitly claims to establish a compact, reusable representation without assay-specific parameters as a scalable foundation for generative modeling"
+        ]
+      }
+    },
+    {
       "arxiv_id": "2609.23924v1",
       "arxiv_id_base": "2609.23924",
       "authors": [
@@ -1578,7 +1995,7 @@
       ],
       "published_date": "2026-09-23",
       "summary": null,
-      "summary_failed_reason": "llm_invalid_json",
+      "summary_failed_reason": "llm_other:InternalServerError",
       "title": "Brain-to-Language Decoding: Paradigms, Signals, Methods, Evaluation, Practical Use and Beyond",
       "triage": {
         "confidence": 0.9,
@@ -1613,7 +2030,7 @@
       ],
       "published_date": "2026-09-24",
       "summary": null,
-      "summary_failed_reason": "llm_invalid_json",
+      "summary_failed_reason": "llm_other:InternalServerError",
       "title": "Coordinate-conditioned detector-atom network for montage-agnostic EEG channel completion: zero-shot transfer and a regime map",
       "triage": {
         "confidence": 0.9,
@@ -1739,6 +2156,53 @@
           "Explicitly targets EEG foundation models using masked prediction on unlabeled recordings",
           "Pretrained on a large-scale corpus of 2.2 million EEG segments from TUEG",
           "Evaluated across 30 downstream datasets for broad transferability (EEG-FM-Bench)"
+        ]
+      }
+    },
+    {
+      "arxiv_id": "2609.31180v1",
+      "arxiv_id_base": "2609.31180",
+      "authors": [
+        "Suhyun Kim",
+        "Jinmo Han",
+        "Danny Dongyeop Han",
+        "Ahhyun Lucy Lee",
+        "Jewoon Lee",
+        "Yonghyeon Gwon",
+        "Zach Paris",
+        "Chun Kee Chung",
+        "Saewoong Bahk",
+        "Nam Soo Kim",
+        "Seong Jae Hwang",
+        "Jiook Cha"
+      ],
+      "categories": [
+        "cs.SD",
+        "cs.AI",
+        "cs.LG",
+        "eess.AS"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2609.31180v1",
+        "pdf": "https://arxiv.org/pdf/2609.31180v1"
+      },
+      "modalities": [
+        "ieeg"
+      ],
+      "published_date": "2026-09-25",
+      "summary": null,
+      "summary_failed_reason": "llm_invalid_json",
+      "title": "BAT-CLIP: Trimodal Alignment of Brain, Audio and Text",
+      "triage": {
+        "confidence": 0.9,
+        "decision": "accept",
+        "modalities": [
+          "ieeg"
+        ],
+        "reasons": [
+          "Uses iEEG as a primary brain recording modality",
+          "Implements a CLIP-style alignment framework to create robust neural representations",
+          "Explicitly leverages and evaluates the importance of self-supervised foundation models for the alignment process"
         ]
       }
     },
@@ -2544,7 +3008,7 @@
       ],
       "published_date": "2026-09-28",
       "summary": null,
-      "summary_failed_reason": "llm_other:InternalServerError",
+      "summary_failed_reason": "llm_invalid_json",
       "title": "Natural Image Autoencoder-Based fMRI Representations for Trait and State Prediction",
       "triage": {
         "confidence": 0.9,
@@ -2918,8 +3382,78 @@
         "eeg"
       ],
       "published_date": "2026-09-28",
-      "summary": null,
-      "summary_failed_reason": "llm_invalid_json",
+      "summary": {
+        "arxiv_id_base": "2609.35456",
+        "categories": [
+          "cs.AI"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "14 EEG datasets"
+          ],
+          "eeg_hours": null,
+          "subjects": null
+        },
+        "detailed_summary": "AutoBCI proposes an agentic system consisting of a Designer Agent for Pool-Guided Architecture Discovery (PGAD) and a Forecaster Agent for Performance Estimation from Early Knowledge (PEEK). Unlike traditional manual design or task-specific NAS, it seeks a single architecture that generalizes across emotion recognition, motor imagery, and sleep staging. The framework was evaluated across 14 EEG datasets using various LLMs, demonstrating that discovered architectures can outperform several conventional and foundation model baselines.",
+        "evaluation": {
+          "benchmarks": [
+            "14 EEG datasets"
+          ],
+          "headline_results": [
+            "64.16% average test bAcc (Opus 5.5)",
+            "38.1% reduction in MAE for performance forecasting"
+          ],
+          "tasks": [
+            "Emotion recognition",
+            "Motor imagery",
+            "Sleep staging"
+          ]
+        },
+        "key_points": [
+          "AutoBCI uses a Designer Agent to generate code and a Forecaster Agent to predict final performance from early learning curves.",
+          "The framework discovers a single architecture optimized for motor imagery, emotion recognition, and sleep staging simultaneously.",
+          "The best discovered architecture achieved 64.16% average test balanced accuracy across 14 datasets, surpassing several foundation model baselines."
+        ],
+        "limitations": [
+          "High computational cost of training each candidate across multiple tasks.",
+          "Dependence on the quality and reasoning capabilities of the underlying LLM.",
+          "The search is limited to three specific task families (emotion, MI, sleep).",
+          "Performance gains over the strongest baseline (REVE) are marginal."
+        ],
+        "method": {
+          "architecture": "Agentic framework (Designer Agent + Forecaster Agent)",
+          "finetuning": "Candidates are trained from scratch on specific tasks",
+          "objective": "Maximize average balanced accuracy (bAcc) across multiple EEG tasks",
+          "pretraining": null
+        },
+        "notes": "{\"chars\": 102995, \"error\": null, \"pages\": 34, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8245;max_tokens=8000",
+        "one_liner": "An agentic framework using a Designer Agent and a Forecaster Agent to automatically discover and select high-performing EEG decoding architectures across multiple tasks.",
+        "open_source": {
+          "code_url": "https://github.com/Jiang-Muyun/AutoBCI",
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "method",
+        "published_date": "2026-09-28",
+        "tags": {
+          "backbone": [
+            "mamba-ssm"
+          ],
+          "objective": [],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [],
+          "topology": [
+            "channel-flexible"
+          ]
+        },
+        "title": "AutoBCI: Forecast-Guided Agentic Neural Architecture Discovery for EEG-Based Brain-Computer Interfaces",
+        "unique_contribution": "Introduces an agentic framework that combines LLM-driven architecture generation with early-training performance forecasting to discover cross-task EEG decoding models.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
       "title": "AutoBCI: Forecast-Guided Agentic Neural Architecture Discovery for EEG-Based Brain-Computer Interfaces",
       "triage": {
         "confidence": 0.9,
@@ -3190,7 +3724,7 @@
       ],
       "published_date": "2026-09-29",
       "summary": null,
-      "summary_failed_reason": "llm_invalid_json",
+      "summary_failed_reason": "llm_other:InternalServerError",
       "title": "Best Practices in EEG Analysis: Preprocessing, Modeling, and Machine Learning",
       "triage": {
         "confidence": 0.9,
@@ -3229,8 +3763,82 @@
         "eeg"
       ],
       "published_date": "2026-09-29",
-      "summary": null,
-      "summary_failed_reason": "llm_other:InternalServerError",
+      "summary": {
+        "arxiv_id_base": "2609.36773",
+        "categories": [
+          "cs.NE"
+        ],
+        "data_scale": {
+          "channels": 19.0,
+          "datasets": [
+            "AD65",
+            "PD31",
+            "Figshare MDD",
+            "TUAB"
+          ],
+          "eeg_hours": null,
+          "subjects": null
+        },
+        "detailed_summary": "The paper proposes NeuroDyn-EEG, a framework that integrates generative priors from an extended Jansen-Rit neural mass model to learn a mapping from 19-channel EEG to 11 regional parameter families across 90 AAL brain regions. Unlike typical deep models, it uses simulation-based parameter inversion on synthetic data to ensure physiological interpretability. The model's utility is demonstrated through robust parameter recovery in simulations and superior classification performance on clinical benchmarks for Alzheimer's, Parkinson's, and Major Depressive Disorder.",
+        "evaluation": {
+          "benchmarks": [
+            "AD65",
+            "PD31",
+            "Figshare MDD",
+            "TUAB"
+          ],
+          "headline_results": [
+            "Achieved state-of-the-art BACC, AUROC, and AUCPR on PD31 and MDD datasets.",
+            "Highest BACC on AD65 dataset compared to baseline models."
+          ],
+          "tasks": [
+            "Parameter recovery",
+            "Inverse-forward closed-loop reconstruction",
+            "Clinical disease classification"
+          ]
+        },
+        "key_points": [
+          "New EEG foundation model: NeuroDyn-EEG uses generative neural dynamic priors to map scalp EEG to 90 region-specific biophysical parameters.",
+          "Employs a multi-branch spatial-spectral architecture trained on synthetic parameter-EEG pairs to achieve physiological interpretability.",
+          "Outperforms baselines on clinical benchmarks (PD31, MDD, AD65) and identifies disease-specific alterations in synaptic connectivity and firing thresholds."
+        ],
+        "limitations": [
+          "Parameter recovery fidelity varies across different parameter families and noise levels.",
+          "Reliance on synthetic data from a simplified neural mass model may not capture all biological complexities.",
+          "The inverse problem remains highly ill-posed, potentially limiting the precision of point estimates.",
+          "Evaluation on real EEG is limited to spectral and phase consistency rather than ground-truth parameter validation."
+        ],
+        "method": {
+          "architecture": "Multi-branch spatial-spectral inverse network featuring temporal, source-space (via leadfield pseudoinverse), and spectral branches with node self-attention and scalp-source cross-attention.",
+          "finetuning": "Linear probing or fine-tuning on clinical EEG datasets for disease classification.",
+          "objective": "Supervised regression using Mean Absolute Error (MAE) loss to estimate point parameters (conditional median).",
+          "pretraining": "Trained on synthetic parameter-EEG pairs generated by a 90-node coupled Jansen-Rit neural mass model and leadfield-based source projection."
+        },
+        "notes": "{\"chars\": 111363, \"error\": null, \"pages\": 32, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8135;max_tokens=8000",
+        "one_liner": "An interpretable EEG pre-trained model that maps scalp signals to anatomically indexed neural mass model parameters using simulation-based inversion.",
+        "open_source": {
+          "code_url": "https://github.com/Gnosis-Neurodynamics/NeuroDyn-EEG",
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "new_model",
+        "published_date": "2026-09-29",
+        "tags": {
+          "backbone": [],
+          "objective": [],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [],
+          "topology": [
+            "fixed-montage"
+          ]
+        },
+        "title": "NeuroDyn-EEG: An Interpretable Pre-trained Model for EEG Based on Neural Dynamics",
+        "unique_contribution": "Introduces a pretraining framework that maps scalp EEG directly to anatomically indexed biophysical parameters via simulation-based inversion of neural mass models.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
       "title": "NeuroDyn-EEG: An Interpretable Pre-trained Model for EEG Based on Neural Dynamics",
       "triage": {
         "confidence": 0.9,
@@ -3266,7 +3874,7 @@
       ],
       "published_date": "2026-09-29",
       "summary": null,
-      "summary_failed_reason": "llm_other:InternalServerError",
+      "summary_failed_reason": "llm_invalid_json",
       "title": "BrainPFN: Amortized Brain-Behaviour Prediction via Prior-Data Fitted Networks",
       "triage": {
         "confidence": 1.0,
@@ -3283,6 +3891,13 @@
       }
     },
     {
+      "architecture": {
+        "fact_sheet": null,
+        "hf_repo": "example/f-bert",
+        "hfviewer_url": "https://hfviewer.com/example/f-bert",
+        "skip_reason": "gated",
+        "status": "skipped"
+      },
       "arxiv_id": "2609.37642v1",
       "arxiv_id_base": "2609.37642",
       "authors": [
@@ -3304,8 +3919,94 @@
         "fmri"
       ],
       "published_date": "2026-09-29",
-      "summary": null,
-      "summary_failed_reason": "llm_invalid_json",
+      "summary": {
+        "arxiv_id_base": "2609.37642",
+        "categories": [
+          "cs.AI",
+          "cs.LG",
+          "q-bio.NC"
+        ],
+        "data_scale": {
+          "channels": 450.0,
+          "datasets": [
+            "HCP-YA",
+            "AOMIC-ID1000",
+            "ABIDE-I",
+            "ADHD-200",
+            "CoRR"
+          ],
+          "eeg_hours": 4000.0,
+          "subjects": 9578.0
+        },
+        "detailed_summary": "The paper introduces a spectral filter that flattens the eigenvalue spectrum of functional connectivity (FC) matrices to better capture inter-individual variance for phenotype prediction. This transformation is used as a teacher target to pretrain F-BERT, a small Transformer encoder, by aligning the pairwise similarities of short-window embeddings with those of the full-scan recalibrated connectomes. Evaluation across 5 datasets and 6 targets shows the model matches or exceeds existing fMRI BFMs while using significantly fewer parameters and outperforming FC on short scans.",
+        "evaluation": {
+          "benchmarks": [
+            "HCP-YA",
+            "AOMIC-ID1000",
+            "ABIDE-I",
+            "ADHD-200",
+            "CoRR"
+          ],
+          "headline_results": [
+            "Matches or exceeds 6 published BFMs on cognitive and fingerprinting tasks.",
+            "Outperforms FC on short scans and small cohorts."
+          ],
+          "tasks": [
+            "cognitive composite",
+            "sex",
+            "age",
+            "autism",
+            "ADHD",
+            "fingerprinting"
+          ]
+        },
+        "key_points": [
+          "New fMRI foundation model: F-BERT is a small Transformer encoder pretrained to match the pairwise similarities of spectrum-flattened connectomes.",
+          "Method novelty: Uses a spectral filter to recalibrate FC eigenvalues, mitigating the dominance of a few modes and recovering more individual variance.",
+          "Evidence: Matches or exceeds 6 published BFMs on cognitive and fingerprinting tasks while using an order of magnitude fewer parameters."
+        ],
+        "limitations": [
+          "Performance on ADHD-200 was close to chance.",
+          "The spectral filter exponent was optimized on a single dataset (HCP-YA).",
+          "The model operates on parcellated data rather than raw voxels."
+        ],
+        "method": {
+          "architecture": "Bidirectional Transformer (BERT) with linear projection of timepoints to tokens.",
+          "finetuning": "Frozen linear probes for phenotype prediction.",
+          "objective": "Centered Kernel Alignment (CKA) between student embeddings (short windows) and teacher vectors (spectrum-flattened FC of full recording).",
+          "pretraining": "Trained on 162 open datasets for 300k steps using AdamW."
+        },
+        "notes": "{\"chars\": 95327, \"error\": null, \"pages\": 27, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8115;max_tokens=8000",
+        "one_liner": "A small fMRI encoder pretrained to align snippet embeddings with spectrum-flattened functional connectivity matrices.",
+        "open_source": {
+          "code_url": "https://github.com/example/f-bert",
+          "license": "unknown",
+          "weights_url": "https://huggingface.co/example/f-bert"
+        },
+        "paper_type": "new_model",
+        "published_date": "2026-09-29",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [
+            "contrastive"
+          ],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [
+            "time-patch"
+          ],
+          "topology": [
+            "topology-agnostic"
+          ]
+        },
+        "title": "Flattening the Connectome Spectrum: A Spectral Filter for FC Induces a Pretraining Target for fMRI Encoders",
+        "unique_contribution": "Introduces a spectral flattening transform for functional connectivity that serves as a high-performance pretraining target for fMRI encoders via kernel alignment.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
       "title": "Flattening the Connectome Spectrum: A Spectral Filter for FC Induces a Pretraining Target for fMRI Encoders",
       "triage": {
         "confidence": 1.0,
@@ -3346,7 +4047,7 @@
       ],
       "published_date": "2026-09-29",
       "summary": null,
-      "summary_failed_reason": "llm_invalid_json",
+      "summary_failed_reason": "llm_other:InternalServerError",
       "title": "BioLT: Streaming Biosignal Modeling",
       "triage": {
         "confidence": 0.9,
@@ -3612,15 +4313,15 @@
     }
   ],
   "stats": {
-    "accepted": 38,
+    "accepted": 44,
     "candidates": 157,
-    "summarized": 28
+    "summarized": 34
   },
   "top_picks": [
     "2611.09928",
     "2610.00746",
     "2609.38587",
-    "2609.36288",
-    "2609.36087"
+    "2609.37642",
+    "2609.36288"
   ]
 }

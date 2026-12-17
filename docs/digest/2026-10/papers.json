@@ -3,6 +3,166 @@
   "month": "2026-10",
   "papers": [
     {
+      "arxiv_id": "2610.01124v1",
+      "arxiv_id_base": "2610.01124",
+      "authors": [
+        "Jiazhen Hong",
+        "Xiaotian Zhou",
+        "Zihao Ding",
+        "Kailong Wang",
+        "Yu Wu"
+      ],
+      "categories": [
+        "cs.AI",
+        "eess.SP"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2610.01124v1",
+        "pdf": "https://arxiv.org/pdf/2610.01124v1"
+      },
+      "modalities": [
+        "eeg"
+      ],
+      "published_date": "2026-10-01",
+      "summary": {
+        "arxiv_id_base": "2610.01124",
+        "categories": [
+          "cs.AI",
+          "eess.SP"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "Liu2024",
+            "BNCI2014-008",
+            "BNCI2015-003",
+            "Nakanishi2015",
+            "Huebner2017"
+          ],
+          "eeg_hours": null,
+          "subjects": 90.0
+        },
+        "detailed_summary": "The paper proposes CortexBridge, an adapter that maps arbitrary EEG electrode layouts into a shared cortical latent space using electrode and atlas coordinates. Unlike prior coordinate-driven methods that remain in scalp space, CortexBridge uses an anatomically grounded routing mechanism to interface with frozen foundation models. Evaluation on five MOABB datasets across three paradigms shows consistent performance gains for EEGPT, LaBraM, and CBraMod.",
+        "evaluation": {
+          "benchmarks": [
+            "MOABB"
+          ],
+          "headline_results": [
+            "Improved 13/15 evaluations across three foundation models.",
+            "Average gains: EEGPT (0.80%), LaBraM (0.70%), CBraMod (3.26%).",
+            "Maximum gain of 13.02% on SSVEP classification."
+          ],
+          "tasks": [
+            "Motor Imagery",
+            "P300",
+            "SSVEP"
+          ]
+        },
+        "key_points": [
+          "Method for EEG-FM adaptation: Proposes CortexBridge, a lightweight adapter that aligns arbitrary scalp montages to a shared cortical atlas space.",
+          "Anatomically grounded routing: Uses electrode coordinates and the Schaefer atlas to learn sparse ROI routing and multi-scale cortical interactions.",
+          "Broad empirical gains: Improves 13 of 15 evaluations across three frozen foundation models and three EEG paradigms, with a peak gain of 13.02% in SSVEP classification."
+        ],
+        "limitations": [
+          "Evaluation limited to five public datasets and three EEG paradigms.",
+          "Needs extension to more recording systems and larger participant populations.",
+          "Lacks theoretical analysis of the learned cortical mapping."
+        ],
+        "method": {
+          "architecture": "Lightweight adapter using coordinate-aware cross-attention for sparse electrode-to-ROI routing (Schaefer atlas), multi-scale Gaussian diffusion for cortical interactions, and a residual interface.",
+          "finetuning": "Trained as a lightweight interface to map raw EEG inputs to the latent space of frozen models (EEGPT, LaBraM, CBraMod).",
+          "objective": "Task-specific loss combined with a column-balance penalty to ensure balanced ROI utilization.",
+          "pretraining": "None; the adapter is trained on downstream tasks while the backbone foundation models remain frozen."
+        },
+        "notes": "{\"chars\": 22931, \"error\": null, \"pages\": 8, \"tool\": \"pymupdf\"};input_mode=fulltext;prompt_tokens=7077",
+        "one_liner": "A lightweight adapter that aligns heterogeneous EEG montages to a shared cortical atlas space for better transfer to frozen foundation models.",
+        "open_source": {
+          "code_url": null,
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "method",
+        "published_date": "2026-10-01",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [],
+          "paper_type": [
+            "post-training"
+          ],
+          "tokenization": [
+            "latent-tokens"
+          ],
+          "topology": [
+            "channel-flexible",
+            "topology-agnostic"
+          ]
+        },
+        "title": "CortexBridge: Cortical Alignment of EEG Montages for Foundation Models",
+        "unique_contribution": "Introduces cortical alignment as a learnable, anatomically grounded routing mechanism to map heterogeneous EEG montages into a shared cortical latent space for foundation model adaptation.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "CortexBridge: Cortical Alignment of EEG Montages for Foundation Models",
+      "triage": {
+        "confidence": 1.0,
+        "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
+        "reasons": [
+          "Proposes a lightweight adapter specifically for EEG foundation models to handle varying electrode montages",
+          "Evaluates the adapter using three existing frozen foundation models (EEGPT, LaBraM, CBraMod)",
+          "Focuses on improving the transferability and alignment of pretrained EEG representations across different datasets"
+        ]
+      }
+    },
+    {
+      "arxiv_id": "2610.02864v2",
+      "arxiv_id_base": "2610.02864",
+      "authors": [
+        "Hanrui Lyu",
+        "Baiyuan Chen",
+        "Tianshu Tan",
+        "Matthew R. Whiteway",
+        "Maxwell D. Melin",
+        "Ji Xia",
+        "Linyang He",
+        "Bradly C. Stadie",
+        "Anne Churchland",
+        "Liam Paninski",
+        "Yizi Zhang"
+      ],
+      "categories": [
+        "cs.LG",
+        "q-bio.NC"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2610.02864v2",
+        "pdf": "https://arxiv.org/pdf/2610.02864v2"
+      },
+      "modalities": [
+        "spikes"
+      ],
+      "published_date": "2026-10-02",
+      "summary": null,
+      "summary_failed_reason": "llm_invalid_json",
+      "title": "NeuroLens: Learning Latent Embeddings of Neural Semantics from Chronic Recordings",
+      "triage": {
+        "confidence": 0.95,
+        "decision": "accept",
+        "modalities": [
+          "spikes"
+        ],
+        "reasons": [
+          "Uses a self-supervised Joint-Embedding Predictive Architecture (LeJEPA) for pretraining on neural recordings",
+          "Trained on both mouse and human intracortical recordings to learn a common latent space",
+          "Demonstrates stability and transfer across days and tasks, including performance on the FALCON benchmark"
+        ]
+      }
+    },
+    {
       "arxiv_id": "2610.03001v1",
       "arxiv_id_base": "2610.03001",
       "authors": [
@@ -21,7 +181,7 @@
       ],
       "published_date": "2026-10-02",
       "summary": null,
-      "summary_failed_reason": "llm_other:InternalServerError",
+      "summary_failed_reason": "llm_invalid_json",
       "title": "Neural Data Needs Semantic Tokenization: Behavioral Events as Boundaries of Session-Transferable Tokens",
       "triage": {
         "confidence": 1.0,
@@ -629,8 +789,89 @@
         "fmri"
       ],
       "published_date": "2026-10-07",
-      "summary": null,
-      "summary_failed_reason": "llm_other:InternalServerError",
+      "summary": {
+        "arxiv_id_base": "2610.09352",
+        "categories": [
+          "cs.HC",
+          "q-bio.NC",
+          "q-bio.QM"
+        ],
+        "data_scale": {
+          "channels": 379.0,
+          "datasets": [
+            "NSD",
+            "THINGS",
+            "Deeprecon",
+            "BOLD5000",
+            "BMD",
+            "GOD",
+            "HAD",
+            "NOD"
+          ],
+          "eeg_hours": null,
+          "subjects": 77.0
+        },
+        "detailed_summary": "The paper proposes BRAID-fMRI, a model that uses a shared ROI-wise Transformer to map regional brain activity from eight diverse fMRI datasets into a frozen CLIP embedding space. Unlike prior work focused on single datasets or participant-specific adaptation, BRAID-fMRI employs a multi-positive contrastive objective to learn a common representational geometry across individuals and experiments. Evidence from stimulus retrieval tasks shows that the model outperforms Ridge regression and pooled-CLIP baselines, while demonstrating scalability as the training pool expands.",
+        "evaluation": {
+          "benchmarks": [
+            "MOSAIC resource"
+          ],
+          "headline_results": [
+            "35.0% Top-10 accuracy on matched participants vs 27.1% for MindEye-style and 21.1% for Ridge."
+          ],
+          "tasks": [
+            "Visual stimulus retrieval",
+            "Zero-shot target-dataset holdout retrieval"
+          ]
+        },
+        "key_points": [
+          "New fMRI foundation model: BRAID-fMRI aligns brain activity from eight diverse datasets into a shared CLIP-supervised visual-semantic space.",
+          "Employs an ROI-wise Transformer with optional participant conditioning and a multi-positive contrastive objective to handle repeated stimuli across datasets.",
+          "Achieves 35.0% Top-10 retrieval accuracy on matched participants, outperforming MindEye-style and Ridge regression baselines."
+        ],
+        "limitations": [
+          "Performance varies significantly across different datasets.",
+          "Retrieval accuracy is lower when the candidate pool is global compared to dataset-restricted.",
+          "Dependence on a frozen CLIP space may limit the model to semantic features captured by CLIP.",
+          "Participant-level heterogeneity remains a challenge for zero-shot transfer."
+        ],
+        "method": {
+          "architecture": "ROI-wise Transformer with ROI-specific MLP tokenizers, learned ROI and participant embeddings, a 4-layer shared Transformer, and attention pooling.",
+          "finetuning": "Not applicable; the model is trained as a shared decoder.",
+          "objective": "Multi-positive InfoNCE contrastive objective aligning brain activity to CLIP ViT-B/32 embeddings.",
+          "pretraining": "Trained on the MOSAIC resource containing 430,007 single-trial responses across 8 datasets."
+        },
+        "notes": "{\"chars\": 131207, \"error\": null, \"pages\": 29, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8237;max_tokens=8000",
+        "one_liner": "A shared CLIP-supervised decoding framework for cross-dataset and cross-participant visual fMRI decoding.",
+        "open_source": {
+          "code_url": null,
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "new_model",
+        "published_date": "2026-10-07",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [
+            "contrastive"
+          ],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [
+            "latent-tokens"
+          ],
+          "topology": [
+            "topology-agnostic"
+          ]
+        },
+        "title": "Many Brains, One Geometry: A Shared Visual-Semantic Space for Cross-Dataset fMRI Decoding",
+        "unique_contribution": "Introduces a shared ROI-wise Transformer framework that aligns heterogeneous fMRI data from multiple datasets into a common CLIP-aligned visual-semantic space.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
       "title": "Many Brains, One Geometry: A Shared Visual-Semantic Space for Cross-Dataset fMRI Decoding",
       "triage": {
         "confidence": 0.9,
@@ -1875,8 +2116,84 @@
         "eeg"
       ],
       "published_date": "2026-10-14",
-      "summary": null,
-      "summary_failed_reason": "llm_other:InternalServerError",
+      "summary": {
+        "arxiv_id_base": "2610.19557",
+        "categories": [
+          "cs.LG",
+          "cs.AI"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "WESAD",
+            "Sleep-EDF",
+            "MIT-BIH",
+            "Reyes-Ortiz"
+          ],
+          "eeg_hours": null,
+          "subjects": null
+        },
+        "detailed_summary": "The paper proposes TEX-MEX, a contrastive learning framework that combines structural similarity (morphology) and temporal similarity (proximity) by contrasting the temporal shifts of similar windows against those of dissimilar ones. Unlike prior methods that use fixed distance metrics, TEX-MEX derives similarity directly from the encoder's evolving representation space. The approach is validated across PPG, EEG, ECG, HAR, and CGM, achieving state-of-the-art performance on most benchmarks and enabling a highly efficient 560K-parameter PPG foundation model.",
+        "evaluation": {
+          "benchmarks": [
+            "WESAD",
+            "Sleep-EDF",
+            "MIT-BIH",
+            "Reyes-Ortiz"
+          ],
+          "headline_results": [
+            "SOTA performance on PPG, EEG, and ECG benchmarks",
+            "PPG foundation model is 50x smaller than competitors while maintaining SOTA results"
+          ],
+          "tasks": [
+            "Physiological signal classification",
+            "Activity recognition"
+          ]
+        },
+        "key_points": [
+          "New SSL method for time series: TEX-MEX unifies structural and temporal similarity to learn robust representations across multiple modalities including EEG and PPG.",
+          "Learns similarity dynamically: Uses the encoder's own representation space to grade similarity, surpassing fixed signal-distance measures like DTW.",
+          "Efficient PPG foundation model: Demonstrates a 560K-parameter model that achieves SOTA performance while being 50x smaller than existing unimodal PPG models."
+        ],
+        "limitations": [
+          "Performance on Human Activity Recognition (HAR) was lower than some baselines, though the task is considered saturated.",
+          "The PPG foundation model is very small (560K params), which may limit capacity for more complex tasks.",
+          "Evaluation relies primarily on linear probing rather than full fine-tuning.",
+          "The temporal offset is sampled from a Gaussian, which may not capture all relevant temporal dependencies."
+        ],
+        "method": {
+          "architecture": "1D ResNet or dilated-convolution encoder",
+          "finetuning": "Linear probing for downstream classification tasks",
+          "objective": "Similarity-Guided Temporal Contrastive Learning (TEX-MEX)",
+          "pretraining": "Self-supervised pretraining on unlabeled physiological signals using temporal shifts of similar windows"
+        },
+        "notes": "{\"chars\": 50997, \"error\": null, \"pages\": 14, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8148;max_tokens=8000",
+        "one_liner": "A general self-supervised contrastive learning objective for time series that unifies structural and temporal similarity.",
+        "open_source": {
+          "code_url": null,
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "method",
+        "published_date": "2026-10-14",
+        "tags": {
+          "backbone": [],
+          "objective": [
+            "contrastive"
+          ],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [],
+          "topology": [
+            "topology-agnostic"
+          ]
+        },
+        "title": "TEX-MEX: Similarity-Guided Temporal Contrastive Learning for Time Series",
+        "unique_contribution": "Unifies structural and temporal similarity into a single contrastive objective by pulling anchors toward the temporal shifts of morphologically similar windows.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
       "title": "TEX-MEX: Similarity-Guided Temporal Contrastive Learning for Time Series",
       "triage": {
         "confidence": 0.9,
@@ -2121,6 +2438,124 @@
           "Focuses on adapting very large pretrained backbones (up to 104B parameters) for brain encoding using PEFT/LoRA",
           "Explicitly targets the Algonauts 2025 Challenge, which involves large-scale brain encoding benchmarks",
           "Develops a framework for scaling and ensembling adapted foundation models for neural data"
+        ]
+      }
+    },
+    {
+      "arxiv_id": "2610.29320v1",
+      "arxiv_id_base": "2610.29320",
+      "authors": [
+        "Kleanthis Avramidis",
+        "Ivan Tashev",
+        "Dimitra Emmanouilidou"
+      ],
+      "categories": [
+        "cs.LG",
+        "cs.NE"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2610.29320v1",
+        "pdf": "https://arxiv.org/pdf/2610.29320v1"
+      },
+      "modalities": [
+        "eeg"
+      ],
+      "published_date": "2026-10-21",
+      "summary": {
+        "arxiv_id_base": "2610.29320",
+        "categories": [
+          "cs.LG",
+          "cs.NE"
+        ],
+        "data_scale": {
+          "channels": 128.0,
+          "datasets": [
+            "Healthy Brain Network EEG (HBN-EEG)"
+          ],
+          "eeg_hours": 820.0,
+          "subjects": 1131.0
+        },
+        "detailed_summary": "BrainCodes proposes a compact foundation model combining a frozen RVQ tokenizer with a factorized Transformer U-Net backbone. Unlike typical reconstruction-based models, it employs masked discrete code prediction and an auxiliary task of detecting synthetic narrowband bursts to preserve physiologically relevant features. Evaluation across 14 benchmarks, including consumer-grade wearables, shows it matches or exceeds larger SOTA models while using significantly fewer parameters.",
+        "evaluation": {
+          "benchmarks": [
+            "TUAB",
+            "TUEV",
+            "ISRUC",
+            "Siena",
+            "PhysioNet-MI",
+            "BCI IV-2a",
+            "EEGMAT",
+            "EESM23"
+          ],
+          "headline_results": [
+            "Achieved highest mean nBAC among compared foundation models",
+            "Maintained high performance on sparse consumer-grade montages"
+          ],
+          "tasks": [
+            "Sleep staging",
+            "Motor imagery",
+            "Cognitive load",
+            "Epilepsy detection"
+          ]
+        },
+        "key_points": [
+          "New EEG foundation model: BrainCodes uses a quantization-based tokenizer and a factorized Transformer U-Net to learn transferable features with only 1.9M parameters.",
+          "Novel pretraining: Combines masked discrete code prediction with an auxiliary objective that injects synthetic narrowband bursts to ensure sensitivity to neural oscillations.",
+          "Strong transferability: Outperforms baselines on low-resource wearable devices and retains 91% of full-montage performance with only 4 electrodes."
+        ],
+        "limitations": [
+          "Pretraining corpus consists primarily of children and adolescents, potentially limiting generalization to older adults.",
+          "The model relies on a frozen external tokenizer, making the total system footprint dependent on that component.",
+          "Evaluation on consumer-grade hardware is limited to a small number of datasets."
+        ],
+        "method": {
+          "architecture": "Frozen RVQ tokenizer (BioCodec) + Factorized Transformer U-Net with 3D rotary positional encoding for channels.",
+          "finetuning": "Linear probing and full fine-tuning of the backbone for downstream tasks.",
+          "objective": "Masked discrete code prediction (primary) and region oscillation injection (auxiliary).",
+          "pretraining": "Self-supervised pretraining on the HBN-EEG dataset."
+        },
+        "notes": "{\"chars\": 95636, \"error\": null, \"pages\": 27, \"tool\": \"pymupdf\"};input_mode=fulltext;prompt_tokens=7971",
+        "one_liner": "A lightweight EEG foundation model utilizing discrete neural codes and an oscillation-injection objective to maintain spatial and spectral sensitivity.",
+        "open_source": {
+          "code_url": "https://github.com/unknown",
+          "license": "unknown",
+          "weights_url": null
+        },
+        "paper_type": "new_model",
+        "published_date": "2026-10-21",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [
+            "discrete-code-prediction"
+          ],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [
+            "discrete-tokens"
+          ],
+          "topology": [
+            "channel-flexible"
+          ]
+        },
+        "title": "BrainCodes: A Lightweight EEG Foundation Model over Discrete Neural Codes",
+        "unique_contribution": "Introduces a discrete-code prediction objective supplemented by an oscillation-injection auxiliary task to preserve spectral and spatial EEG structures in a lightweight architecture.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "BrainCodes: A Lightweight EEG Foundation Model over Discrete Neural Codes",
+      "triage": {
+        "confidence": 1.0,
+        "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
+        "reasons": [
+          "Explicitly introduces 'BrainCodes', a lightweight EEG foundation model",
+          "Pretrained via self-supervised learning on a large-scale dataset (800+ hours, 1,000+ participants)",
+          "Demonstrates transferability across diverse tasks (sleep staging, attention, cognitive load) and electrode configurations"
         ]
       }
     },
@@ -2471,6 +2906,43 @@
           "Explicitly describes NOMAD-EEG as a generative EEG foundation model",
           "Pre-trained on 147h of unlabelled EEG and evaluated using frozen linear probes across ten different datasets",
           "Designed for broad transfer across varying channel counts, electrode identities, and input lengths"
+        ]
+      }
+    },
+    {
+      "arxiv_id": "2610.36159v1",
+      "arxiv_id_base": "2610.36159",
+      "authors": [
+        "Tony Chae",
+        "Kleanthis Avramidis",
+        "Dimitra Emmanouilidou",
+        "Ivan J. Tashev"
+      ],
+      "categories": [
+        "eess.SP",
+        "q-bio.NC"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2610.36159v1",
+        "pdf": "https://arxiv.org/pdf/2610.36159v1"
+      },
+      "modalities": [
+        "fnirs"
+      ],
+      "published_date": "2026-10-26",
+      "summary": null,
+      "summary_failed_reason": "llm_invalid_json",
+      "title": "MtReNIRS: A Self-Supervised Foundation Model for Transferable Neurovascular Representations",
+      "triage": {
+        "confidence": 1.0,
+        "decision": "accept",
+        "modalities": [
+          "fnirs"
+        ],
+        "reasons": [
+          "Explicitly describes 'MtReNIRS' as a 'self-supervised foundation model' for fNIRS",
+          "Pretrained on 12 public datasets with 268 subjects and 567 recording hours to learn generalizable representations",
+          "Demonstrates transferability across three external datasets and excels in few-shot calibration"
         ]
       }
     },
@@ -2907,15 +3379,15 @@
     }
   ],
   "stats": {
-    "accepted": 29,
-    "candidates": 159,
-    "summarized": 24
+    "accepted": 33,
+    "candidates": 162,
+    "summarized": 28
   },
   "top_picks": [
     "2610.40277",
     "2610.35246",
     "2610.32067",
     "2610.29367",
-    "2610.26802"
+    "2610.29320"
   ]
 }
