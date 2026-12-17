@@ -119,3 +119,11 @@ def test_prefetch_stops_on_arxiv_error_and_keeps_finished_months(prefetch, tmp_p
     assert load_cached_month(tmp_path, "2026-11", 1000) is not None
     assert load_cached_month(tmp_path, "2026-09", 1000) is None
     assert "re-run to resume" in capsys.readouterr().err
+
+
+def test_prefetch_rejects_mistyped_month_before_fetching(prefetch, monkeypatch):
+    monkeypatch.setattr(
+        prefetch, "fetch_month_candidates", lambda *_a, **_k: (_ for _ in ()).throw(AssertionError("no fetch"))
+    )
+    with pytest.raises(ValueError, match="invalid month"):
+        prefetch.main(["--start", "2021-01", "--end", "2026-00"])

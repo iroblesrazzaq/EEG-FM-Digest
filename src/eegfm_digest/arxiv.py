@@ -90,6 +90,35 @@ def _get_with_retries(
         time.sleep(wait)
 
 
+_MONTH_RE = re.compile(r"^(\d{4})-(0[1-9]|1[0-2])$")
+
+
+def parse_month(month: str) -> tuple[int, int]:
+    """Validate a ``YYYY-MM`` string (month 01-12) and return (year, month)."""
+    match = _MONTH_RE.match(str(month).strip())
+    if not match:
+        raise ValueError(f"invalid month {month!r}; expected YYYY-MM with month 01-12")
+    return int(match.group(1)), int(match.group(2))
+
+
+def month_range_desc(start: str, end: str) -> list[str]:
+    """Inclusive ``YYYY-MM`` range from ``end`` down to ``start``.
+
+    Both bounds are validated first: an unchecked ``2026-00`` never reaches
+    the stop condition and the loop runs until memory is exhausted.
+    """
+    sy, sm = parse_month(start)
+    ey, em = parse_month(end)
+    if (sy, sm) > (ey, em):
+        raise ValueError(f"start {start} is after end {end}")
+    months: list[str] = []
+    y, m = ey, em
+    while (y, m) >= (sy, sm):
+        months.append(f"{y:04d}-{m:02d}")
+        y, m = (y - 1, 12) if m == 1 else (y, m - 1)
+    return months
+
+
 def month_bounds(month: str) -> tuple[datetime, datetime]:
     year, mon = month.split("-")
     start = datetime(int(year), int(mon), 1, tzinfo=timezone.utc)

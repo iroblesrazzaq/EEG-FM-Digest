@@ -274,3 +274,9 @@ def test_backfill_push_steps_run_only_after_a_commit():
     for step in after:
         cond = str(step.get("if", ""))
         assert "!cancelled()" in cond and "steps.commit.outputs.committed == 'true'" in cond, step
+
+
+def test_backfill_rejects_mistyped_month(backfill):
+    module, _ = backfill
+    with pytest.raises(ValueError, match="invalid month"):
+        module.main(["--start", "2021-01", "--end", "2026-00"])

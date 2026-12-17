@@ -23,7 +23,7 @@ from pathlib import Path
 if __package__ in {None, ""}:
     sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from eegfm_digest.arxiv import ArxivFetchError, fetch_month_candidates  # noqa: E402
+from eegfm_digest.arxiv import ArxivFetchError, fetch_month_candidates, month_range_desc  # noqa: E402
 from eegfm_digest.arxiv_cache import (  # noqa: E402
     load_cached_month,
     month_is_complete,
@@ -32,19 +32,6 @@ from eegfm_digest.arxiv_cache import (  # noqa: E402
 from eegfm_digest.config import load_config  # noqa: E402
 
 DEFAULT_CACHE_DIR = Path("data/arxiv_cache")
-
-
-def month_range_desc(start: str, end: str) -> list[str]:
-    sy, sm = (int(x) for x in start.split("-"))
-    ey, em = (int(x) for x in end.split("-"))
-    if (sy, sm) > (ey, em):
-        raise ValueError(f"start {start} is after end {end}")
-    months: list[str] = []
-    y, m = ey, em
-    while (y, m) >= (sy, sm):
-        months.append(f"{y:04d}-{m:02d}")
-        y, m = (y - 1, 12) if m == 1 else (y, m - 1)
-    return months
 
 
 def main(argv: list[str] | None = None) -> int:
