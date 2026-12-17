@@ -243,3 +243,16 @@ def test_backfill_paces_parallel_triage_with_shared_token_budget():
     # Fixed sleeps are redundant once the shared limiter paces every call.
     assert float(env["LLM_TRIAGE_SLEEP_SECONDS"]) == 0
     assert float(env["LLM_CALL_SLEEP_SECONDS"]) == 0
+
+
+def test_backfill_respects_arxiv_pacing_and_outlasts_throttling():
+    job = next(iter(_backfill_workflow()["jobs"].values()))
+    env = next(s for s in job["steps"] if s.get("id") == "pipeline")["env"]
+    # arXiv API terms: no more than one request every three seconds.
+    assert float(env["ARXIV_RATE_LIMIT_SECONDS"]) >= 3
+    retries = int(env["ARXIV_RETRIES"])
+    backoff = float(env["ARXIV_RETRY_BACKOFF_SECONDS"])
+    from eegfm_digest.arxiv import ARXIV_MAX_RETRY_SLEEP_SECONDS
+
+    total_wait = sum(min(backoff * 2**i, ARXIV_MAX_RETRY_SLEEP_SECONDS) for i in range(retries))
+    assert total_wait >= 10 * 60
