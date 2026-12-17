@@ -78,7 +78,7 @@ Implement SPEC.md using:
 
 ## Scope
 - Brain-FM digest: EEG, MEG, iEEG, spikes/calcium, fMRI, fNIRS (`modalities` on each triage row).
-- Changing `prompts/triage.md` or `schemas/triage.json` invalidates every cached triage row; re-run history with the Backfill workflow. It resumes on a twice-daily cron until `data/backfill_progress.json` covers the default range; delete that schedule afterwards.
+- Changing `prompts/triage.md` or `schemas/triage.json` invalidates every cached triage row; re-run history with the Backfill workflow. It resumes on a twice-daily cron until `data/backfill_progress.json` covers the default range; delete that schedule afterwards. Before it, snapshot arXiv candidates locally with `python scripts/prefetch_arxiv.py --start 2021-01 --end 2026-11` and commit `data/arxiv_cache/` (re-run after changing `keywords.py`).
 - Changing `prompts/summarize.md` invalidates summaries unless the old hash is added to `COMPATIBLE_SUMMARY_PROMPT_HASHES` (only when old summaries stay valid).
 - Triage accuracy check: `python -m eegfm_digest.eval_triage score --gold tests/fixtures/triage_eval_gold_v2_brainfm.jsonl`.
 

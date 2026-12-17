@@ -10,6 +10,7 @@ from pathlib import Path
 
 from .architecture import architecture_from_summary
 from .arxiv import fetch_month_candidates, fetch_window_candidates
+from .arxiv_cache import load_cached_month
 from .featured import resolve_featured_paper
 from .backend_rows import build_backend_rows
 from .cache_meta import build_stage_metadata, is_summary_cache_current, is_triage_cache_usable
@@ -812,6 +813,27 @@ def _triage_candidates(
     return rows, len(failed_ids), failed_ids
 
 
+def _month_candidates(cfg: Config, month: str) -> list[dict]:
+    if cfg.arxiv_cache_dir is not None:
+        cached = load_cached_month(cfg.arxiv_cache_dir, month, cfg.max_candidates)
+        if cached is not None:
+            print(f"[pipeline] {month}: {len(cached)} candidates from arXiv snapshot", flush=True)
+            return cached
+        print(
+            f"[pipeline] {month}: no current arXiv snapshot in {cfg.arxiv_cache_dir}; fetching live",
+            flush=True,
+        )
+    return fetch_month_candidates(
+        cfg.max_candidates,
+        month,
+        cfg.arxiv_rate_limit_seconds,
+        connect_timeout_seconds=cfg.arxiv_connect_timeout_seconds,
+        read_timeout_seconds=cfg.arxiv_read_timeout_seconds,
+        retries=cfg.arxiv_retries,
+        retry_backoff_seconds=cfg.arxiv_retry_backoff_seconds,
+    )
+
+
 def run_month(
     cfg: Config,
     month: str,
@@ -824,16 +846,8 @@ def run_month(
     month_out.mkdir(parents=True, exist_ok=True)
     db = DigestDB(cfg.data_dir / "digest.sqlite")
 
-    # Stage 1: fetch
-    candidates = fetch_month_candidates(
-        cfg.max_candidates,
-        month,
-        cfg.arxiv_rate_limit_seconds,
-        connect_timeout_seconds=cfg.arxiv_connect_timeout_seconds,
-        read_timeout_seconds=cfg.arxiv_read_timeout_seconds,
-        retries=cfg.arxiv_retries,
-        retry_backoff_seconds=cfg.arxiv_retry_backoff_seconds,
-    )
+    # Stage 1: fetch (or read a committed snapshot; see arxiv_cache.py)
+    candidates = _month_candidates(cfg, month)
     write_json(month_out / "arxiv_raw.json", candidates)
     for c in candidates:
         db.upsert_paper(month, c)

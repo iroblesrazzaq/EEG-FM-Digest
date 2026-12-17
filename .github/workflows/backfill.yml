@@ -148,6 +148,11 @@ jobs:
           # did not outlast (run 49903865661 stopped at 2026-10 after 2 min).
           # Backoff 15,30,60,120,240,300s (~13 min) per request, or Retry-After.
           ARXIV_RATE_LIMIT_SECONDS: "3"
+          # arXiv blocks runner IPs for 30+ min at a time (run 49974137715:
+          # every request 429 from the first). Read committed snapshots from
+          # scripts/prefetch_arxiv.py instead; months without a current
+          # snapshot still fall back to a live fetch.
+          ARXIV_CACHE_DIR: data/arxiv_cache
           ARXIV_RETRIES: "6"
           ARXIV_RETRY_BACKOFF_SECONDS: "15"
           # Scheduled runs have no inputs; fall back to the dispatch defaults.
@@ -157,6 +162,7 @@ jobs:
         run: python scripts/backfill_months.py --start "$INPUT_START" --end "$INPUT_END" --budget-minutes "${INPUT_BUDGET:-270}"
 
       - name: Commit outputs
+        id: commit
         # Commit partial progress even when the budget, a 429, or an arXiv
         # outage stopped the loop; the next dispatch resumes from cache.
         if: ${{ !cancelled() }}
@@ -183,8 +189,10 @@ jobs:
           if [ -f data/backfill_progress.json ]; then git add data/backfill_progress.json; fi
           if git diff --staged --quiet; then
             echo "no output changes"
+            echo "committed=false" >> "$GITHUB_OUTPUT"
           else
             git commit -m "auto: backfill ${INPUT_END}..${INPUT_START} $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            echo "committed=true" >> "$GITHUB_OUTPUT"
           fi
         env:
           INPUT_START: ${{ inputs.start_month || '2021-01' }}
@@ -195,19 +203,19 @@ jobs:
       # we push (git pull: "could not read Username"). Mint a new one here.
       - uses: actions/create-github-app-token@v3
         id: push_token_client
-        if: ${{ !cancelled() && steps.app_config.outputs.mode == 'client-id' }}
+        if: ${{ !cancelled() && steps.commit.outputs.committed == 'true' && steps.app_config.outputs.mode == 'client-id' }}
         with:
           client-id: ${{ steps.app_config.outputs.client_id }}
           private-key: ${{ secrets.DIGEST_APP_PRIVATE_KEY }}
       - uses: actions/create-github-app-token@v3
         id: push_token_legacy
-        if: ${{ !cancelled() && steps.app_config.outputs.mode == 'app-id' }}
+        if: ${{ !cancelled() && steps.commit.outputs.committed == 'true' && steps.app_config.outputs.mode == 'app-id' }}
         with:
           app-id: ${{ steps.app_config.outputs.app_id }}
           private-key: ${{ secrets.DIGEST_APP_PRIVATE_KEY }}
       - name: Select fresh GitHub App token for push
         id: push_token
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.commit.outputs.committed == 'true' }}
         env:
           TOKEN_CLIENT: ${{ steps.push_token_client.outputs.token }}
           TOKEN_LEGACY: ${{ steps.push_token_legacy.outputs.token }}
@@ -222,7 +230,9 @@ jobs:
           echo "token=$token" >> "$GITHUB_OUTPUT"
 
       - name: Push
-        if: ${{ !cancelled() }}
+        # Skipped when nothing was committed, so a failed run reports its own
+        # error instead of also failing token refresh and push.
+        if: ${{ !cancelled() && steps.commit.outputs.committed == 'true' }}
         env:
           GIT_TOKEN: ${{ steps.push_token.outputs.token }}
         run: bash scripts/push_with_fresh_token.sh "${GITHUB_REF_NAME}"

@@ -26,6 +26,9 @@ class Config:
     data_dir: Path = Path("data")
     docs_dir: Path = Path("docs")
     featured_papers_path: Path = Path("configs/featured_papers.json")
+    # Read per-month arXiv snapshots from here instead of calling arXiv
+    # (scripts/prefetch_arxiv.py writes them). None = always fetch live.
+    arxiv_cache_dir: Path | None = None
     max_candidates: int = 1000
     max_accepted: int = 80
     include_borderline: bool = False
@@ -74,6 +77,7 @@ def load_config() -> Config:
         data_dir=Path(os.environ.get("DATA_DIR", "data")),
         docs_dir=Path(os.environ.get("DOCS_DIR", "docs")),
         featured_papers_path=Path(os.environ.get("FEATURED_PAPERS_PATH", "configs/featured_papers.json")),
+        arxiv_cache_dir=Path(os.environ["ARXIV_CACHE_DIR"]) if os.environ.get("ARXIV_CACHE_DIR", "").strip() else None,
         max_candidates=int(os.environ.get("MAX_CANDIDATES", "1000")),
         max_accepted=int(os.environ.get("MAX_ACCEPTED", "80")),
         include_borderline=os.environ.get("INCLUDE_BORDERLINE", "false").lower() in {"1", "true", "yes"},
