@@ -123,6 +123,122 @@
       }
     },
     {
+      "arxiv_id": "2606.06345v2",
+      "arxiv_id_base": "2606.06345",
+      "authors": [
+        "Yohann Benchetrit",
+        "Marlène Careil",
+        "Simon Dahan",
+        "Hubert Banville",
+        "Stéphane d'Ascoli",
+        "Jean-Rémi King"
+      ],
+      "categories": [
+        "cs.AI",
+        "cs.LG",
+        "q-bio.NC"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2606.06345v2",
+        "pdf": "https://arxiv.org/pdf/2606.06345v2"
+      },
+      "modalities": [
+        "fmri"
+      ],
+      "published_date": "2026-06-04",
+      "summary": {
+        "arxiv_id_base": "2606.06345",
+        "categories": [
+          "cs.AI",
+          "cs.LG",
+          "q-bio.NC"
+        ],
+        "data_scale": {
+          "channels": 20484.0,
+          "datasets": [
+            "TRIBE v2 Pretraining",
+            "Natural Scenes Dataset",
+            "BOLD5000"
+          ],
+          "eeg_hours": 1000.0,
+          "subjects": 720.0
+        },
+        "detailed_summary": "The paper proposes a data augmentation pipeline that uses TRIBE v2, a large-scale fMRI encoding model, to generate synthetic fMRI responses to novel images. This approach addresses the data scarcity bottleneck in brain decoding by providing stimulus-conditioned synthetic training pairs without requiring additional real recordings. Evaluation on the Natural Scenes Dataset and BOLD5000 demonstrates that this method can improve Top-10 image-retrieval accuracy by up to 68% and supports above-chance zero-shot decoding.",
+        "evaluation": {
+          "benchmarks": [
+            "Natural Scenes Dataset (NSD)",
+            "BOLD5000"
+          ],
+          "headline_results": [
+            "Up to 68% improvement in Top-10 image retrieval accuracy",
+            "Above-chance zero-shot decoding using synthetic-only training"
+          ],
+          "tasks": [
+            "Image retrieval",
+            "Image reconstruction"
+          ]
+        },
+        "key_points": [
+          "Method for fMRI data augmentation: leverages the TRIBE v2 foundation model to synthesize fMRI responses for novel images to boost decoder training.",
+          "Significant performance gains: achieves up to 68% improvement in Top-10 image retrieval accuracy on NSD and BOLD5000 datasets.",
+          "Zero-shot capability: demonstrates that decoders trained exclusively on synthetic fMRI can perform above chance."
+        ],
+        "limitations": [
+          "Performance saturates or declines with excessive synthetic data.",
+          "Requires calibration of the real-to-synthetic ratio for different datasets/decoders.",
+          "TRIBE v2 was not trained on static images, representing an out-of-distribution use.",
+          "Synthetic data is deterministic, lacking the natural variability of real brain recordings."
+        ],
+        "method": {
+          "architecture": "TRIBE v2 (V-JEPA 2 visual backbone + Transformer encoder) for synthesis; Ridge regression and residual MLP for decoding.",
+          "finetuning": "No finetuning of TRIBE v2; decoders are trained on mixtures of real and synthetic fMRI.",
+          "objective": "TRIBE v2 predicts fMRI responses; decoders use ridge regression or CLIP contrastive retrieval loss.",
+          "pretraining": "TRIBE v2 pretrained on >1000 hours of fMRI (video, audio, language)."
+        },
+        "notes": "{\"chars\": 137548, \"error\": null, \"pages\": 31, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8063;max_tokens=8000",
+        "one_liner": "Leverages the TRIBE v2 foundation model to synthesize fMRI data for augmenting brain-to-image decoding in low-data regimes.",
+        "open_source": {
+          "code_url": null,
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "method",
+        "published_date": "2026-06-04",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [
+            "contrastive"
+          ],
+          "paper_type": [
+            "post-training"
+          ],
+          "tokenization": [],
+          "topology": [
+            "topology-agnostic"
+          ]
+        },
+        "title": "Boosting Brain-to-Image Decoding with TRIBE v2 Data Augmentation",
+        "unique_contribution": "Proposes a subject- and dataset-agnostic data augmentation pipeline that leverages a pretrained fMRI encoding model to synthesize training pairs for image decoding.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "Boosting Brain-to-Image Decoding with TRIBE v2 Data Augmentation",
+      "triage": {
+        "confidence": 0.9,
+        "decision": "accept",
+        "modalities": [
+          "fmri"
+        ],
+        "reasons": [
+          "Uses TRIBE v2, a large encoding model pretrained on >1000 hours of fMRI responses",
+          "Explicitly frames large-scale fMRI models as providing a 'foundation' to improve data efficiency",
+          "Evaluates the model's ability to support zero-shot brain-to-image decoding and data augmentation across multiple datasets"
+        ]
+      }
+    },
+    {
       "arxiv_id": "2606.06647v1",
       "arxiv_id_base": "2606.06647",
       "authors": [
@@ -456,6 +572,135 @@
       }
     },
     {
+      "architecture": {
+        "fact_sheet": null,
+        "hf_repo": null,
+        "hfviewer_url": null,
+        "skip_reason": "not_huggingface",
+        "status": "skipped"
+      },
+      "arxiv_id": "2606.09605v2",
+      "arxiv_id_base": "2606.09605",
+      "authors": [
+        "Jonathan F. Carter",
+        "Lionel Tarassenko"
+      ],
+      "categories": [
+        "cs.AI"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2606.09605v2",
+        "pdf": "https://arxiv.org/pdf/2606.09605v2"
+      },
+      "modalities": [
+        "eeg"
+      ],
+      "published_date": "2026-06-08",
+      "summary": {
+        "arxiv_id_base": "2606.09605",
+        "categories": [
+          "cs.AI"
+        ],
+        "data_scale": {
+          "channels": 8.0,
+          "datasets": [
+            "SHHS",
+            "CCSHS",
+            "CFS",
+            "CHAT",
+            "MESA",
+            "MrOS",
+            "NCHSDB",
+            "WSC"
+          ],
+          "eeg_hours": null,
+          "subjects": null
+        },
+        "detailed_summary": "The paper proposes Hypnos, a foundation model trained on over 20,000 overnight polysomnography recordings across eight sensing modalities. Unlike prior work relying on masked reconstruction or contrastive objectives, Hypnos employs an auto-regressive RQ-Transformer to predict the next discrete token. Evaluation across sleep staging and cardiac benchmarks shows it significantly outperforms existing foundation models and matches supervised baselines using only 1% of the labeled data.",
+        "evaluation": {
+          "benchmarks": [
+            "MrOS",
+            "SHHS",
+            "CinC 2017",
+            "Apnea-ECG",
+            "CPSC 2021"
+          ],
+          "headline_results": [
+            "Matches U-Sleep performance using 1% of labeled data.",
+            "Outperforms OSF, SleepFM, and sleep2vec on sleep staging.",
+            "Surpasses dedicated ECG foundation models on cardiac benchmarks."
+          ],
+          "tasks": [
+            "Sleep stage classification",
+            "Cortical arousal detection",
+            "Apnoea detection",
+            "Desaturation detection",
+            "Atrial fibrillation detection"
+          ]
+        },
+        "key_points": [
+          "New EEG foundation model: Hypnos uses an auto-regressive RQ-Transformer to learn representations from multi-modal sleep data via next-token prediction.",
+          "Demonstrates high sample efficiency, matching supervised sleep staging performance on held-out sets while using 100x less labeled data.",
+          "Shows strong cross-domain generalization, surpassing a dedicated ECG foundation model on atrial fibrillation detection tasks."
+        ],
+        "limitations": [
+          "Does not yet generalize to arbitrary high-density EEG electrode configurations.",
+          "Context length is limited and does not yet scale to hours or days of data.",
+          "Limited evaluation on broad clinical outcomes compared to some prior work."
+        ],
+        "method": {
+          "architecture": "RQ-Transformer (Temporal and Depth Transformers) with RVQ-based tokenization using SeaNet.",
+          "finetuning": "Linear probing and fine-tuning on downstream sleep and cardiac tasks.",
+          "objective": "Next-token prediction (conditional log-likelihood over next residual tokens).",
+          "pretraining": "Self-supervised training on 20,000+ PSG recordings using CRP-based group masking for modality robustness."
+        },
+        "notes": "{\"chars\": 86084, \"error\": null, \"pages\": 25, \"tool\": \"pymupdf\"};input_mode=fulltext;prompt_tokens=23654",
+        "one_liner": "Hypnos is a multi-modal sleep foundation model that utilizes next-token prediction on RVQ-tokenized physiological signals to learn generalisable representations.",
+        "open_source": {
+          "code_url": "https://github.com/joncarter1/hypnos",
+          "license": "unknown",
+          "weights_url": "https://github.com/joncarter1/hypnos"
+        },
+        "paper_type": "new_model",
+        "published_date": "2026-06-08",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [
+            "autoregressive"
+          ],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [
+            "discrete-tokens"
+          ],
+          "topology": [
+            "channel-flexible"
+          ]
+        },
+        "title": "Next-Token Prediction Learns Generalisable Representations of Sleep Physiology",
+        "unique_contribution": "Introduces next-token prediction as a scalable self-supervised objective for multi-modal physiological signals, unifying generative modeling and representation learning.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "Hypnos: Learning Generalisable Representations of Sleep Physiology via Next-Token Prediction",
+      "triage": {
+        "confidence": 1.0,
+        "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
+        "reasons": [
+          "Develops Hypnos, a multi-modal sleep foundation model trained on over 20,000 recordings",
+          "Uses next-token prediction via an auto-regressive RQ-Transformer for generalisable representation learning",
+          "Includes EEG as one of the core sensing modalities for pretraining",
+          "Demonstrates broad transferability across downstream tasks and modalities"
+        ]
+      }
+    },
+    {
       "arxiv_id": "2606.10530v1",
       "arxiv_id_base": "2606.10530",
       "authors": [
@@ -483,7 +728,7 @@
       ],
       "published_date": "2026-06-09",
       "summary": null,
-      "summary_failed_reason": "llm_invalid_json",
+      "summary_failed_reason": "llm_other:InternalServerError",
       "title": "Machine Learning Methods for Studying Latent Neural Activity Dynamics",
       "triage": {
         "confidence": 1.0,
@@ -735,6 +980,41 @@
       }
     },
     {
+      "arxiv_id": "2606.14614v1",
+      "arxiv_id_base": "2606.14614",
+      "authors": [
+        "Wei Hu",
+        "Binbin Xu"
+      ],
+      "categories": [
+        "q-bio.NC",
+        "eess.SP"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2606.14614v1",
+        "pdf": "https://arxiv.org/pdf/2606.14614v1"
+      },
+      "modalities": [
+        "eeg"
+      ],
+      "published_date": "2026-06-12",
+      "summary": null,
+      "summary_failed_reason": "llm_other:InternalServerError",
+      "title": "Decoding Semantic Categories from Picture-Naming EEG",
+      "triage": {
+        "confidence": 0.9,
+        "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
+        "reasons": [
+          "The paper uses a pre-trained single-channel EEG encoder to represent EEG activity",
+          "The study evaluates the transfer of this pre-trained encoder to a specific decoding task (semantic category discrimination)",
+          "EEG is a primary data source used for neural decoding"
+        ]
+      }
+    },
+    {
       "arxiv_id": "2606.14866v1",
       "arxiv_id_base": "2606.14866",
       "authors": [
@@ -764,6 +1044,123 @@
           "Focuses on test-time adaptation of a pretrained decoder for intracortical recordings",
           "Uses Low-Rank Adaptation (LoRA), a core PEFT technique for foundation model adaptation",
           "Targets the problem of neural signal shifts across sessions/days for reusable decoding"
+        ]
+      }
+    },
+    {
+      "arxiv_id": "2606.15278v1",
+      "arxiv_id_base": "2606.15278",
+      "authors": [
+        "Jinhan Liu",
+        "Mahsa Shoaran"
+      ],
+      "categories": [
+        "cs.LG",
+        "cs.AI"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2606.15278v1",
+        "pdf": "https://arxiv.org/pdf/2606.15278v1"
+      },
+      "modalities": [
+        "eeg",
+        "ieeg"
+      ],
+      "published_date": "2026-06-13",
+      "summary": {
+        "arxiv_id_base": "2606.15278",
+        "categories": [
+          "cs.LG",
+          "cs.AI"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "SEED",
+            "SEED-IV",
+            "DEAP",
+            "MSIT",
+            "ECR"
+          ],
+          "eeg_hours": null,
+          "subjects": null
+        },
+        "detailed_summary": "RECTOR is an end-to-end self-supervised framework designed for affective and cognitive representation learning from EEG and sEEG. It replaces fixed anatomical priors with Adaptive Functional Partitioning (AFP) to learn dynamic functional regions and employs a triple-objective self-supervision strategy consisting of Masked Predictive Modeling, Topological Structure Modeling, and Cross-View Consistency. The model achieves state-of-the-art performance on emotion recognition and task-engagement benchmarks while demonstrating strong robustness to missing channels and cross-montage variations.",
+        "evaluation": {
+          "benchmarks": [
+            "SEED",
+            "SEED-IV",
+            "DEAP",
+            "MSIT",
+            "ECR"
+          ],
+          "headline_results": [
+            "Achieved state-of-the-art performance on EEG emotion recognition and sEEG task-engagement benchmarks.",
+            "Demonstrated robustness to missing channels and cross-montage generalization."
+          ],
+          "tasks": [
+            "Emotion Recognition",
+            "Task-Engagement Classification"
+          ]
+        },
+        "key_points": [
+          "New EEG and sEEG foundation model: RECTOR uses a hierarchical block-sparse self-attention mechanism to learn joint region-channel-temporal representations.",
+          "Adaptive Functional Partitioning allows the model to evolve static anatomical definitions into task-specific functional regions, improving robustness to missing channels.",
+          "Self-supervision is driven by a unified objective combining masked predictive modeling, topological structure modeling, and cross-view consistency."
+        ],
+        "limitations": [
+          "AFP-learned regions are data-driven grouping variables, not definitive neuroscientific parcellations.",
+          "Interpretability results lack external clinical or neuroscientific validation.",
+          "AFP uses hard one-hot channel-to-region assignments, preventing overlapping functional memberships."
+        ],
+        "method": {
+          "architecture": "RECTOR-SA: Hierarchical block-sparse self-attention with Adaptive Functional Partitioning (AFP).",
+          "finetuning": "Downstream classification for emotion recognition and task-engagement.",
+          "objective": "Masked Topology and Representation Learning (MTRL) combining Masked Predictive Modeling, Topological Structure Modeling, and Cross-View Consistency.",
+          "pretraining": "Self-supervised pretraining on EEG and sEEG data."
+        },
+        "notes": "{\"chars\": 102680, \"error\": null, \"pages\": 27, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8083;max_tokens=8000",
+        "one_liner": "A self-supervised framework for EEG and sEEG that learns adaptive functional brain regions through masked region-channel-temporal modeling.",
+        "open_source": {
+          "code_url": null,
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "new_model",
+        "published_date": "2026-06-13",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [
+            "masked-reconstruction"
+          ],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [],
+          "topology": [
+            "channel-flexible"
+          ]
+        },
+        "title": "RECTOR: Masked Region-Channel-Temporal Modeling for Affective and Cognitive Representation Learning",
+        "unique_contribution": "Introduces Adaptive Functional Partitioning to evolve static anatomical priors into task-specific functional regions within a hierarchical block-sparse self-attention mechanism.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "RECTOR: Masked Region-Channel-Temporal Modeling for Affective and Cognitive Representation Learning",
+      "triage": {
+        "confidence": 0.9,
+        "decision": "accept",
+        "modalities": [
+          "eeg",
+          "ieeg"
+        ],
+        "reasons": [
+          "Proposes a self-supervised framework (RECTOR) for joint region-channel-temporal representation learning",
+          "Explicitly mentions potential for large-scale pre-training on heterogeneous EEG/sEEG data",
+          "Demonstrates cross-montage generalization and robustness to missing channels, indicating reusable representations",
+          "Uses EEG and sEEG as primary data sources"
         ]
       }
     },
@@ -1283,6 +1680,124 @@
       }
     },
     {
+      "arxiv_id": "2606.22657v1",
+      "arxiv_id_base": "2606.22657",
+      "authors": [
+        "Thi Kieu Khanh Ho",
+        "Thomas Lai",
+        "Petr Klimes",
+        "Jan Cimbalnik",
+        "Martin Pail",
+        "Milan Brazdil",
+        "Birgit Frauscher",
+        "Narges Armanfard"
+      ],
+      "categories": [
+        "cs.LG",
+        "cs.AI"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2606.22657v1",
+        "pdf": "https://arxiv.org/pdf/2606.22657v1"
+      },
+      "modalities": [
+        "ieeg"
+      ],
+      "published_date": "2026-06-21",
+      "summary": {
+        "arxiv_id_base": "2606.22657",
+        "categories": [
+          "cs.LG",
+          "cs.AI"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "MNI",
+            "Brno"
+          ],
+          "eeg_hours": 1868.26,
+          "subjects": 47.0
+        },
+        "detailed_summary": "The paper proposes EpiiSLM, which consists of a signal foundation model (SFM) and a language foundation model (LFM). The SFM uses unsupervised masked reconstruction on a large sEEG corpus followed by supervised fine-tuning anchored on a non-epileptic class to reduce label ambiguity. The LFM then integrates these signal-derived probabilities with MRI and SOZ priors to provide interpretable EZ predictions, achieving 0.978 contact-level PPV3 and 100% region-level accuracy on seizure-free patients.",
+        "evaluation": {
+          "benchmarks": [
+            "MNI dataset",
+            "Brno external dataset"
+          ],
+          "headline_results": [
+            "0.978 contact-level PPV3 on MNI dataset",
+            "100% region-level accuracy for Engel Class Ia patients",
+            "0.857 PPV3 on external Brno dataset"
+          ],
+          "tasks": [
+            "Epileptogenic Zone (EZ) identification"
+          ]
+        },
+        "key_points": [
+          "New EEG foundation model: EpiiSLM uses a dual-system approach combining a signal transformer (BIOT) and a medical LLM (MedGemma) for epileptogenic zone localization.",
+          "Novel training strategy: Employs unsupervised pre-training on 112,096 minutes of sEEG and anchors supervised learning on a well-defined non-epileptic class to mitigate ground-truth ambiguity.",
+          "Strong clinical evidence: Achieved 0.978 contact-level PPV3 and 100% region-level accuracy in seizure-free patients, outperforming the SOZ-as-EZ baseline by 15.1%."
+        ],
+        "limitations": [
+          "Small cohort size due to the invasive nature of sEEG.",
+          "Privacy and standardization constraints in cross-site data sharing.",
+          "Lack of formal quantitative evaluation of the LFM's medical reasoning.",
+          "Dependence on expert-identified MRI lesions and SOZ labels."
+        ],
+        "method": {
+          "architecture": "SFM based on BIOT transformer; LFM based on frozen MedGemma.",
+          "finetuning": "Supervised fine-tuning anchored on a non-epileptic class; LFM integration via prompt engineering.",
+          "objective": "SFM Phase I: unsupervised masked reconstruction with contrastive loss; Phase II: supervised fine-tuning using an ensemble of a One-Class Head (Deep SVDD) and a Binary Head anchored on non-epileptic signals.",
+          "pretraining": "Unsupervised masked reconstruction on a large sEEG corpus."
+        },
+        "notes": "{\"chars\": 93924, \"error\": null, \"pages\": 23, \"tool\": \"pymupdf\"};input_mode=fulltext;prompt_tokens=25162",
+        "one_liner": "A dual-foundation model system combining a signal transformer and a medical LLM to identify the epileptogenic zone from sEEG and clinical data.",
+        "open_source": {
+          "code_url": null,
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "new_model",
+        "published_date": "2026-06-21",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [
+            "masked-reconstruction",
+            "contrastive"
+          ],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [
+            "time-patch"
+          ],
+          "topology": [
+            "channel-flexible"
+          ]
+        },
+        "title": "Foundation Models for Epileptogenic Zone Identification in Drug-Resistant Epilepsy",
+        "unique_contribution": "Introduces a dual-foundation model framework that anchors EZ identification on a grounded non-epileptic class and leverages a medical LLM for multimodal clinical integration.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "Foundation Models for Epileptogenic Zone Identification in Drug-Resistant Epilepsy",
+      "triage": {
+        "confidence": 1.0,
+        "decision": "accept",
+        "modalities": [
+          "ieeg"
+        ],
+        "reasons": [
+          "Develops EpiiSLM, explicitly described as a dual foundation model system",
+          "Trains a signal foundation model on a large-scale dataset of 104,990 minutes of sEEG recordings",
+          "Evaluates the model's generalizability using leave-one-patient-out and an external dataset"
+        ]
+      }
+    },
+    {
       "arxiv_id": "2606.22925v1",
       "arxiv_id_base": "2606.22925",
       "authors": [
@@ -1642,8 +2157,84 @@
         "eeg"
       ],
       "published_date": "2026-06-30",
-      "summary": null,
-      "summary_failed_reason": "llm_invalid_json",
+      "summary": {
+        "arxiv_id_base": "2607.00249",
+        "categories": [
+          "cs.LG",
+          "eess.SP"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "TUH",
+            "TUAB",
+            "EESM17"
+          ],
+          "eeg_hours": null,
+          "subjects": null
+        },
+        "detailed_summary": "The paper proposes Device Passport, a channel embedding method that enables spatiotemporal foundation models to generalize to unseen sensor layouts. It utilizes a mixture model (MLP or Cross-Attention) to derive channel embeddings from a bank of learned experts, using both functional activity and XYZ metadata as inputs. Evaluation on TUH/TUAB subsets and transfer to ear-EEG sleep staging (EESM17) shows that this approach outperforms baselines like ACPE in layout-transfer regimes.",
+        "evaluation": {
+          "benchmarks": [
+            "TUH/TUAB electrode subsets",
+            "EESM17"
+          ],
+          "headline_results": [
+            "Competitive overall and improves over the strongest learned baseline (ACPE) in layout-transfer regimes."
+          ],
+          "tasks": [
+            "Controlled subset-transfer",
+            "Ear-EEG sleep staging"
+          ]
+        },
+        "key_points": [
+          "New EEG method: Device Passport improves the ability of pretrained spatiotemporal models to generalize to new sensor layouts.",
+          "Method novelty: Uses a mixture-of-experts adapter that combines channel functional activity and XYZ metadata to generate embeddings.",
+          "Evidence: Outperforms learned baselines like ACPE when transferring from full-layout TUH pretraining to ear-EEG sleep staging."
+        ],
+        "limitations": [
+          "Relies on the availability of XYZ metadata for new channels.",
+          "Performance gains are most evident in high-layout-shift regimes rather than all scenarios.",
+          "Evaluation is primarily focused on EEG data."
+        ],
+        "method": {
+          "architecture": "Spatiotemporal transformer (CBraMod) with Device Passport channel embeddings (MLP or Cross-Attention mixture of experts).",
+          "finetuning": "Mixture module is fine-tuned during downstream transfer while expert embeddings remain frozen.",
+          "objective": "Masked reconstruction of spatiotemporal patches.",
+          "pretraining": "Pretrained on TUH/TUAB datasets."
+        },
+        "notes": "{\"chars\": 27842, \"error\": null, \"pages\": 7, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8007;max_tokens=8000",
+        "one_liner": "A channel embedding technique using mixture-of-experts to help biosignal foundation models generalize across different sensor layouts.",
+        "open_source": {
+          "code_url": null,
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "method",
+        "published_date": "2026-06-30",
+        "tags": {
+          "backbone": [
+            "transformer",
+            "moe"
+          ],
+          "objective": [
+            "masked-reconstruction"
+          ],
+          "paper_type": [
+            "post-training"
+          ],
+          "tokenization": [
+            "time-patch"
+          ],
+          "topology": [
+            "channel-flexible"
+          ]
+        },
+        "title": "Device Passport: Enabling Spatio-Temporal Pretrained Models to Generalize Across Input Layouts",
+        "unique_contribution": "Introduces a mixture-of-experts channel embedding that integrates functional activity and spatial metadata to facilitate the transfer of pretrained biosignal models to new device layouts.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
       "title": "Device Passport: Enabling Spatio-Temporal Pretrained Models to Generalize Across Input Layouts",
       "triage": {
         "confidence": 0.9,
@@ -1660,15 +2251,15 @@
     }
   ],
   "stats": {
-    "accepted": 17,
+    "accepted": 22,
     "candidates": 119,
-    "summarized": 13
+    "summarized": 18
   },
   "top_picks": [
     "2606.30319",
     "2606.30104",
     "2606.22925",
-    "2606.21973",
-    "2606.20812"
+    "2606.22657",
+    "2606.21973"
   ]
 }

@@ -368,6 +368,83 @@
       }
     },
     {
+      "arxiv_id": "2605.04326v1",
+      "arxiv_id_base": "2605.04326",
+      "authors": [
+        "Stéphane d'Ascoli",
+        "Jérémy Rapin",
+        "Yohann Benchetrit",
+        "Teon Brooks",
+        "Katelyn Begany",
+        "Joséphine Raugel",
+        "Hubert Banville",
+        "Jean-Rémi King"
+      ],
+      "categories": [
+        "q-bio.NC",
+        "cs.LG"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2605.04326v1",
+        "pdf": "https://arxiv.org/pdf/2605.04326v1"
+      },
+      "modalities": [
+        "fmri"
+      ],
+      "published_date": "2026-05-05",
+      "summary": null,
+      "summary_failed_reason": "llm_invalid_json",
+      "title": "A foundation model of vision, audition, and language for in-silico neuroscience",
+      "triage": {
+        "confidence": 1.0,
+        "decision": "accept",
+        "modalities": [
+          "fmri"
+        ],
+        "reasons": [
+          "Introduces TRIBE v2, a foundation model capable of predicting human brain activity across novel stimuli, tasks, and subjects",
+          "Utilizes a large-scale unified dataset of over 1,000 hours of fMRI across 720 subjects",
+          "Frames the model as a unifying framework for in-silico neuroscience and functional organization exploration"
+        ]
+      }
+    },
+    {
+      "arxiv_id": "2605.16351v2",
+      "arxiv_id_base": "2605.16351",
+      "authors": [
+        "Sangyoon Bae",
+        "Shinjae Yoo",
+        "Jiook Cha"
+      ],
+      "categories": [
+        "cs.LG",
+        "cs.AI"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2605.16351v2",
+        "pdf": "https://arxiv.org/pdf/2605.16351v2"
+      },
+      "modalities": [
+        "fmri"
+      ],
+      "published_date": "2026-05-08",
+      "summary": null,
+      "summary_failed_reason": "llm_other:InternalServerError",
+      "title": "PALM: Physically-Anchored Latent-timescale Mamba for Stable Representations under Distribution Shift",
+      "triage": {
+        "confidence": 1.0,
+        "decision": "accept",
+        "modalities": [
+          "fmri"
+        ],
+        "reasons": [
+          "Explicitly proposes a design for 'scientific foundation models' to improve representation reuse across datasets and distribution shifts",
+          "Evaluates the model on fMRI data under brain-state shift and low-resource transfer",
+          "Focuses on the stability of representations for transfer across acquisition conditions"
+        ]
+      }
+    },
+    {
       "arxiv_id": "2605.08495v1",
       "arxiv_id_base": "2605.08495",
       "authors": [
@@ -1077,6 +1154,48 @@
           "The paper explicitly investigates 'EEG Foundational Transformers' and 'EEG-FMs'.",
           "It focuses on the interpretability and verification of these foundation models using LRP.",
           "The study evaluates the models on motor imagery and affect prediction tasks to probe what the FMs have learned."
+        ]
+      }
+    },
+    {
+      "arxiv_id": "2605.12992v1",
+      "arxiv_id_base": "2605.12992",
+      "authors": [
+        "John R. Minnick",
+        "Jinghui Geng",
+        "Kamran Hussain",
+        "Jesus Gonzalez-Ferrer",
+        "Ash Robbins",
+        "Mohammed A. Mostajo-Radji",
+        "David Haussler",
+        "Jason K. Eshraghian",
+        "Mircea Teodorescu"
+      ],
+      "categories": [
+        "q-bio.NC",
+        "cs.LG"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2605.12992v1",
+        "pdf": "https://arxiv.org/pdf/2605.12992v1"
+      },
+      "modalities": [
+        "spikes"
+      ],
+      "published_date": "2026-05-13",
+      "summary": null,
+      "summary_failed_reason": "llm_invalid_json",
+      "title": "SpikeProphecy: A Large-Scale Benchmark for Autoregressive Neural Population Forecasting",
+      "triage": {
+        "confidence": 0.9,
+        "decision": "accept",
+        "modalities": [
+          "spikes"
+        ],
+        "reasons": [
+          "introduces a large-scale benchmark for autoregressive neural population forecasting",
+          "evaluates seven architecture baselines including SSMs and Transformers on 105 Neuropixels sessions",
+          "focuses on general predictability and structural families across a massive dataset of ~89,800 neurons"
         ]
       }
     },
@@ -3407,8 +3526,75 @@
         "fmri"
       ],
       "published_date": "2026-05-27",
-      "summary": null,
-      "summary_failed_reason": "llm_invalid_json",
+      "summary": {
+        "arxiv_id_base": "2605.28990",
+        "categories": [
+          "cs.LG"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "HCP",
+            "Biopoint"
+          ],
+          "eeg_hours": null,
+          "subjects": 1123.0
+        },
+        "detailed_summary": "The paper proposes BrainSimSiam, a data-efficient self-supervised framework that learns robust fMRI representations using positive-only data pairs. Unlike traditional contrastive methods, it leverages task-based fMRI stimuli as natural augmentations to disentangle evoked responses from spontaneous dynamics. The authors demonstrate its effectiveness through classification and regression tasks on HCP and Biopoint datasets, showing it outperforms supervised baselines.",
+        "evaluation": {
+          "benchmarks": [
+            "HCP",
+            "Biopoint"
+          ],
+          "headline_results": [
+            "Outperformed supervised and self-supervised baselines on phenotype prediction tasks"
+          ],
+          "tasks": [
+            "Biological phenotype classification",
+            "Behavioral phenotype regression"
+          ]
+        },
+        "key_points": [
+          "New fMRI foundation model: BrainSimSiam is a lightweight self-supervised framework designed for data-limited neuroimaging applications.",
+          "Employs a SimSiam-based architecture to learn from positive-only pairs, avoiding the need for large negative sets or complex negative sampling.",
+          "Unifies voxel-wise and graph-based functional views through a joint ROI masking scheme to improve generalizability."
+        ],
+        "limitations": [
+          "Reliance on task-based fMRI may limit applicability to resting-state only datasets.",
+          "The specific ROI atlas used is not detailed, which may affect reproducibility.",
+          "Computational cost of GNNs on very high-resolution voxel data is not discussed."
+        ],
+        "method": {
+          "architecture": "Siamese network based on SimSiam using GNNs for graph-based views",
+          "finetuning": "MLP probing and end-to-end finetuning",
+          "objective": "Self-supervised positive-only similarity learning",
+          "pretraining": "Two-step training scheme using task-based fMRI with ROI masking"
+        },
+        "notes": "{\"chars\": 46728, \"error\": null, \"pages\": 12, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8113;max_tokens=8000",
+        "one_liner": "A lightweight self-supervised fMRI representation learning framework using a Siamese architecture to learn task-invariant features.",
+        "open_source": {
+          "code_url": null,
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "new_model",
+        "published_date": "2026-05-27",
+        "tags": {
+          "backbone": [],
+          "objective": [
+            "contrastive"
+          ],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [],
+          "topology": []
+        },
+        "title": "Learning Robust and Task-Invariant Functional Representation from fMRI through Siamese Self-Supervised Learning",
+        "unique_contribution": "Introduces a Siamese self-supervised framework for task-based fMRI that learns task-invariant representations using positive-only pairs and ROI-based masking.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
       "title": "Learning Robust and Task-Invariant Functional Representation from fMRI through Siamese Self-Supervised Learning",
       "triage": {
         "confidence": 0.9,
@@ -3449,7 +3635,7 @@
       ],
       "published_date": "2026-05-28",
       "summary": null,
-      "summary_failed_reason": "llm_invalid_json",
+      "summary_failed_reason": "llm_other:InternalServerError",
       "title": "Mind-Omni: A Unified Multi-Task Framework for Brain-Vision-Language Modeling via Discrete Diffusion",
       "triage": {
         "confidence": 0.9,
@@ -3924,9 +4110,9 @@
     }
   ],
   "stats": {
-    "accepted": 35,
+    "accepted": 38,
     "candidates": 166,
-    "summarized": 33
+    "summarized": 34
   },
   "top_picks": [
     "2606.04010",

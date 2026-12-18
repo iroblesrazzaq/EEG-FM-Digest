@@ -13,6 +13,7 @@
     },
     {
       "paper_ids": [
+        "2607.03094",
         "2607.03925",
         "2607.16292",
         "2607.22397",
@@ -40,9 +41,9 @@
     }
   ],
   "stats": {
-    "accepted": 22,
+    "accepted": 24,
     "candidates": 128,
-    "summarized": 21
+    "summarized": 22
   },
   "top_picks": [
     "2608.00114",

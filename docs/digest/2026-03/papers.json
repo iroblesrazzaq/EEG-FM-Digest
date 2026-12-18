@@ -3,7 +3,78 @@
   "month": "2026-03",
   "papers": [
     {
-      "arxiv_id": "2603.04478v1",
+      "arxiv_id": "2603.01135v1",
+      "arxiv_id_base": "2603.01135",
+      "authors": [
+        "Xingcan Hu",
+        "Wei Wang",
+        "Li Xiao"
+      ],
+      "categories": [
+        "cs.AI"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2603.01135v1",
+        "pdf": "https://arxiv.org/pdf/2603.01135v1"
+      },
+      "modalities": [
+        "fmri"
+      ],
+      "published_date": "2026-03-01",
+      "summary": null,
+      "summary_failed_reason": "llm_invalid_json",
+      "title": "FCN-LLM: Empower LLM for Brain Functional Connectivity Network Understanding via Graph-level Multi-task Instruction Tuning",
+      "triage": {
+        "confidence": 0.9,
+        "decision": "accept",
+        "modalities": [
+          "fmri"
+        ],
+        "reasons": [
+          "Uses resting-state fMRI derived functional connectivity networks as a primary data source",
+          "Proposes a framework to align brain networks with LLMs via multi-task instruction tuning",
+          "Demonstrates zero-shot generalization on unseen datasets, indicating a reusable foundation model approach"
+        ]
+      }
+    },
+    {
+      "arxiv_id": "2603.13321v1",
+      "arxiv_id_base": "2603.13321",
+      "authors": [
+        "Tommaso Boccato",
+        "Michal Olak",
+        "Matteo Ferrante"
+      ],
+      "categories": [
+        "eess.AS",
+        "cs.SD"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2603.13321v1",
+        "pdf": "https://arxiv.org/pdf/2603.13321v1"
+      },
+      "modalities": [
+        "spikes"
+      ],
+      "published_date": "2026-03-04",
+      "summary": null,
+      "summary_failed_reason": "llm_other:InternalServerError",
+      "title": "BrainWhisperer: Leveraging Large-Scale ASR Models for Neural Speech Decoding",
+      "triage": {
+        "confidence": 0.9,
+        "decision": "accept",
+        "modalities": [
+          "spikes"
+        ],
+        "reasons": [
+          "Uses high-resolution MEA recordings as a primary data source",
+          "Integrates a large pretrained ASR model (Whisper) and modifies it to process neural features",
+          "Demonstrates cross-dataset training and generalization without fine-tuning, indicating a reusable representation"
+        ]
+      }
+    },
+    {
+      "arxiv_id": "2603.04478v2",
       "arxiv_id_base": "2603.04478",
       "authors": [
         "Chenqi Li",
@@ -16,9 +87,12 @@
         "cs.LG"
       ],
       "links": {
-        "abs": "http://arxiv.org/abs/2603.04478v1",
-        "pdf": "https://arxiv.org/pdf/2603.04478v1"
+        "abs": "http://arxiv.org/abs/2603.04478v2",
+        "pdf": "https://arxiv.org/pdf/2603.04478v2"
       },
+      "modalities": [
+        "eeg"
+      ],
       "published_date": "2026-03-04",
       "summary": {
         "arxiv_id_base": "2603.04478",
@@ -98,19 +172,23 @@
       "triage": {
         "confidence": 1.0,
         "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
         "reasons": [
-          "Explicitly proposes a new pretraining framework (MTDP) specifically for EEG foundation models.",
-          "Focuses on creating reusable EEG representations by distilling knowledge from other modality foundation models.",
-          "Demonstrates broad transferability and utility across 9 downstream tasks and 12 datasets."
+          "Explicitly proposes a framework for pretraining EEG foundation models",
+          "Uses multi-teacher distillation from vision and time-series FMs to bootstrap EEG representations",
+          "Evaluates the resulting foundation model across 9 downstream tasks and 12 datasets"
         ]
       }
     },
     {
-      "arxiv_id": "2603.16281v1",
+      "arxiv_id": "2603.16281v2",
       "arxiv_id_base": "2603.16281",
       "authors": [
         "Saarang Panchavati",
         "Uddhav Panchavati",
+        "Hiroki Nariai",
         "Corey Arnold",
         "William Speier"
       ],
@@ -119,9 +197,12 @@
         "q-bio.NC"
       ],
       "links": {
-        "abs": "http://arxiv.org/abs/2603.16281v1",
-        "pdf": "https://arxiv.org/pdf/2603.16281v1"
+        "abs": "http://arxiv.org/abs/2603.16281v2",
+        "pdf": "https://arxiv.org/pdf/2603.16281v2"
       },
+      "modalities": [
+        "eeg"
+      ],
       "published_date": "2026-03-17",
       "summary": {
         "arxiv_id_base": "2603.16281",
@@ -205,11 +286,13 @@
       "triage": {
         "confidence": 1.0,
         "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
         "reasons": [
-          "Explicitly identifies Laya as the first EEG foundation model based on LeJEPA",
-          "Focuses on learning transferable representations from large unlabeled corpora",
-          "Aims to improve upon existing EEG foundation models by replacing reconstruction objectives with latent prediction",
-          "Evaluates the model's effectiveness across a range of EEG benchmarks"
+          "Introduces Laya, explicitly described as an EEG foundation model based on LeJEPA",
+          "Uses self-supervised learning on large unlabeled corpora to learn transferable representations",
+          "Evaluates the model using frozen linear probing across multiple downstream tasks to demonstrate generalizability"
         ]
       }
     },
@@ -231,6 +314,9 @@
         "abs": "http://arxiv.org/abs/2603.16739v2",
         "pdf": "https://arxiv.org/pdf/2603.16739v2"
       },
+      "modalities": [
+        "eeg"
+      ],
       "published_date": "2026-03-17",
       "summary": {
         "arxiv_id_base": "2603.16739",
@@ -317,14 +403,24 @@
       "triage": {
         "confidence": 1.0,
         "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
         "reasons": [
-          "Explicitly identifies as a foundation model for generalized EEG decoding.",
-          "Utilizes self-supervised pretraining with a novel masking scheme to learn reusable neural patterns.",
-          "Demonstrates broad transferability across diverse tasks and cross-species (human and murine) EEG datasets."
+          "Explicitly introduces a 'foundation model' for EEG decoding using self-supervised pretraining",
+          "Uses a mixture-of-experts (SpecMoE) framework for large-scale pretraining",
+          "Demonstrates broad transferability across diverse tasks, subjects, and species (human and murine)"
         ]
       }
     },
     {
+      "architecture": {
+        "fact_sheet": null,
+        "hf_repo": null,
+        "hfviewer_url": null,
+        "skip_reason": "not_huggingface",
+        "status": "skipped"
+      },
       "arxiv_id": "2603.26716v1",
       "arxiv_id_base": "2603.26716",
       "authors": [
@@ -343,6 +439,9 @@
         "abs": "http://arxiv.org/abs/2603.26716v1",
         "pdf": "https://arxiv.org/pdf/2603.26716v1"
       },
+      "modalities": [
+        "eeg"
+      ],
       "published_date": "2026-03-18",
       "summary": {
         "arxiv_id_base": "2603.26716",
@@ -429,15 +528,66 @@
       "triage": {
         "confidence": 1.0,
         "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
         "reasons": [
-          "Explicitly presents FEMBA, which is described as a bidirectional Mamba EEG foundation model.",
-          "Pre-trained on a large-scale dataset of over 21,000 hours of EEG for broad representation.",
-          "Focuses on the quantization and deployment ecosystem for EEG foundation models on ultra-low power hardware."
+          "Presents FEMBA, a bidirectional Mamba EEG foundation model pre-trained on over 21,000 hours of EEG data",
+          "Focuses on the deployment, quantization, and adaptation of a large-scale brain FM for edge hardware",
+          "Evaluates the pre-trained representations on downstream clinical tasks (TUAB)"
         ]
       }
     },
     {
-      "arxiv_id": "2603.19100v1",
+      "arxiv_id": "2603.18688v1",
+      "arxiv_id_base": "2603.18688",
+      "authors": [
+        "Chen Zhang",
+        "Liwei Liu",
+        "Jun Tao",
+        "Xiaoyu Yang",
+        "Xuenan Xu",
+        "Kai Chen",
+        "Bowen Zhou",
+        "Wen Wu",
+        "Chao Zhang"
+      ],
+      "categories": [
+        "cs.LG",
+        "cs.CL"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2603.18688v1",
+        "pdf": "https://arxiv.org/pdf/2603.18688v1"
+      },
+      "modalities": [
+        "eeg",
+        "meg",
+        "ieeg",
+        "spikes"
+      ],
+      "published_date": "2026-03-19",
+      "summary": null,
+      "summary_failed_reason": "llm_invalid_json",
+      "title": "STEP: Scientific Time-Series Encoder Pretraining via Cross-Domain Distillation",
+      "triage": {
+        "confidence": 0.9,
+        "decision": "accept",
+        "modalities": [
+          "eeg",
+          "meg",
+          "ieeg",
+          "spikes"
+        ],
+        "reasons": [
+          "The paper explicitly evaluates and leverages foundation models pretrained on brain signals as a core component of its framework.",
+          "It proposes a pretraining framework (STEP) designed to create a unified, general-purpose, and transferable encoder for scientific time series.",
+          "The work focuses on the transferability and complementarity of FMs across domains, including brain signals, to build a reusable representation."
+        ]
+      }
+    },
+    {
+      "arxiv_id": "2603.19100v2",
       "arxiv_id_base": "2603.19100",
       "authors": [
         "Danaé Broustail",
@@ -450,9 +600,12 @@
         "cs.AI"
       ],
       "links": {
-        "abs": "http://arxiv.org/abs/2603.19100v1",
-        "pdf": "https://arxiv.org/pdf/2603.19100v1"
+        "abs": "http://arxiv.org/abs/2603.19100v2",
+        "pdf": "https://arxiv.org/pdf/2603.19100v2"
       },
+      "modalities": [
+        "eeg"
+      ],
       "published_date": "2026-03-19",
       "summary": {
         "arxiv_id_base": "2603.19100",
@@ -538,11 +691,13 @@
       "triage": {
         "confidence": 1.0,
         "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
         "reasons": [
-          "Explicitly frames the work as addressing challenges in building EEG foundation models.",
-          "Pre-trained on a large-scale unlabeled dataset of over 21,000 hours of EEG.",
-          "Evaluated on five diverse downstream tasks to demonstrate the generalizability of the learned representations.",
-          "Utilizes a self-supervised framework designed for broad transfer across different electrode configurations."
+          "Explicitly proposes a foundation model for EEG to address electrode topology and scalability",
+          "Pre-trained on a large-scale unlabeled corpus of over 21,000 hours of EEG data",
+          "Evaluated on five diverse downstream tasks to demonstrate generalizability of the learned representations"
         ]
       }
     },
@@ -562,6 +717,9 @@
         "abs": "http://arxiv.org/abs/2603.28122v1",
         "pdf": "https://arxiv.org/pdf/2603.28122v1"
       },
+      "modalities": [
+        "eeg"
+      ],
       "published_date": "2026-03-30",
       "summary": {
         "arxiv_id_base": "2603.28122",
@@ -643,24 +801,159 @@
       "triage": {
         "confidence": 0.9,
         "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
         "reasons": [
-          "Utilizes a 'large-scale pretrained EEG encoder (DIVER-1)' as a core component.",
-          "Focuses on adaptation and fine-tuning of a pretrained EEG representation via quantum transfer learning.",
-          "EEG is the central modality for the biological signal processing task."
+          "The paper utilizes a large-scale pretrained EEG encoder (DIVER-1) as a core component.",
+          "It frames the work as quantum transfer learning, using a pretrained brain model for a downstream task.",
+          "The focus is on parameter-efficient fine-tuning of a brain-data representation via a quantum classifier."
+        ]
+      }
+    },
+    {
+      "arxiv_id": "2603.29176v1",
+      "arxiv_id_base": "2603.29176",
+      "authors": [
+        "Siyuan Du",
+        "Siyi Li",
+        "Shuwei Bai",
+        "Ang Li",
+        "Haolin Li",
+        "Mingqing Xiao",
+        "Yang Pan",
+        "Dongsheng Li",
+        "Weidi Xie",
+        "Yanfeng Wang",
+        "Ya Zhang",
+        "Chencheng Zhang",
+        "Jiangchao Yao"
+      ],
+      "categories": [
+        "q-bio.NC",
+        "cs.AI",
+        "cs.CE",
+        "cs.CV"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2603.29176v1",
+        "pdf": "https://arxiv.org/pdf/2603.29176v1"
+      },
+      "modalities": [
+        "fmri"
+      ],
+      "published_date": "2026-03-31",
+      "summary": {
+        "arxiv_id_base": "2603.29176",
+        "categories": [
+          "q-bio.NC",
+          "cs.AI",
+          "cs.CE",
+          "cs.CV"
+        ],
+        "data_scale": {
+          "channels": 166.0,
+          "datasets": [
+            "HCP",
+            "PPMI",
+            "ABIDE",
+            "ADNI"
+          ],
+          "eeg_hours": null,
+          "subjects": 2838.0
+        },
+        "detailed_summary": "The paper proposes a generative virtual brain foundation model (FVB) pretrained on a large-scale multi-disease rs-fMRI dataset to learn universal whole-brain hemodynamics. By finetuning the FVB on specific Parkinson's disease (PD) cohorts, the authors create individualized virtual brains (iVBs) that enable the extraction of Counterfactual Brain Mismatch (CBM) features to predict responses to temporal interference (TI) and deep brain stimulation (DBS). The framework significantly outperforms AI and neuroimaging baselines, achieving high AUPR for both TI and DBS outcomes, and is validated across external and prospective cohorts.",
+        "evaluation": {
+          "benchmarks": [
+            "TI PD cohort",
+            "DBS PD cohort",
+            "External validation cohort",
+            "Prospective validation cohort"
+          ],
+          "headline_results": [
+            "TI prediction AUPR: 0.853",
+            "DBS prediction AUPR: 0.915",
+            "iVB FC correlation: r=0.935"
+          ],
+          "tasks": [
+            "Neuromodulation outcome prediction (Responder vs Non-responder)",
+            "BOLD signal forecasting",
+            "Functional connectivity reconstruction"
+          ]
+        },
+        "key_points": [
+          "New fMRI foundation model: A generative virtual brain model (FVB) pretrained on 2,707 subjects to capture universal brain dynamics.",
+          "Method novelty: Employs a pretraining-finetuning pipeline to create individualized virtual brains (iVBs) and extracts Counterfactual Brain Mismatch (CBM) features as interpretable biomarkers.",
+          "Strong evidence: Achieved high prediction accuracy for TI (AUPR=0.853) and DBS (AUPR=0.915) outcomes, validated across external and prospective PD cohorts."
+        ],
+        "limitations": [
+          "Small size of the labeled PD neuromodulation cohorts for finetuning (n=106).",
+          "Reliance on resting-state fMRI, which may not capture all dynamic aspects of disease progression.",
+          "The 'what-if-healthy' counterfactual depends on the quality of the normative prior learned during pretraining.",
+          "Prospective validation cohort is very small (n=11)."
+        ],
+        "method": {
+          "architecture": "Transformer-based generative architecture using self-attention and cross-attention mechanisms.",
+          "finetuning": "Finetuned on individual patient rs-fMRI to create individualized virtual brains (iVBs) for specific PD cohorts.",
+          "objective": "Autoregressive prediction loss minimization of BOLD signals.",
+          "pretraining": "Pretrained on a large-scale multi-cohort rs-fMRI dataset (2,707 subjects) to learn general brain dynamics."
+        },
+        "notes": "{\"chars\": 95380, \"error\": null, \"pages\": 27, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8141;max_tokens=8000",
+        "one_liner": "A generative fMRI foundation model that predicts neuromodulation outcomes in Parkinson's disease via individualized virtual brain simulations and counterfactual analysis.",
+        "open_source": {
+          "code_url": null,
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "new_model",
+        "published_date": "2026-03-31",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [
+            "autoregressive"
+          ],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [
+            "latent-tokens"
+          ],
+          "topology": [
+            "fixed-montage"
+          ]
+        },
+        "title": "Predicting Neuromodulation Outcome for Parkinson's Disease with Generative Virtual Brain Model",
+        "unique_contribution": "Introduces a generative virtual brain foundation model that uses counterfactual simulations between pathological and healthy states to predict individualized neuromodulation outcomes.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "Predicting Neuromodulation Outcome for Parkinson's Disease with Generative Virtual Brain Model",
+      "triage": {
+        "confidence": 1.0,
+        "decision": "accept",
+        "modalities": [
+          "fmri"
+        ],
+        "reasons": [
+          "Uses a generative virtual brain foundation model pretrained on a large collective dataset (2707 subjects, 5621 sessions)",
+          "Employs a pretraining-finetuning framework to capture universal disorder patterns and adapt to specific PD cohorts",
+          "Primary data source is resting-state fMRI"
         ]
       }
     }
   ],
   "stats": {
-    "accepted": 6,
-    "candidates": 22,
-    "summarized": 6
+    "accepted": 10,
+    "candidates": 94,
+    "summarized": 7
   },
   "top_picks": [
+    "2603.29176",
     "2603.26716",
     "2603.19100",
     "2603.16739",
-    "2603.16281",
-    "2603.04478"
+    "2603.16281"
   ]
 }

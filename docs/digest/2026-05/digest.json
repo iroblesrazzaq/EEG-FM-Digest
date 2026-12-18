@@ -46,15 +46,16 @@
         "2605.18172",
         "2605.18298",
         "2605.24523",
-        "2605.24921"
+        "2605.24921",
+        "2605.28990"
       ],
       "title": "new_model"
     }
   ],
   "stats": {
-    "accepted": 35,
+    "accepted": 38,
     "candidates": 166,
-    "summarized": 33
+    "summarized": 34
   },
   "top_picks": [
     "2606.04010",

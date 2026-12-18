@@ -3,6 +3,41 @@
   "month": "2026-02",
   "papers": [
     {
+      "arxiv_id": "2602.02494v2",
+      "arxiv_id_base": "2602.02494",
+      "authors": [
+        "Dulhan Jayalath",
+        "Oiwi Parker Jones"
+      ],
+      "categories": [
+        "cs.LG",
+        "q-bio.NC"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2602.02494v2",
+        "pdf": "https://arxiv.org/pdf/2602.02494v2"
+      },
+      "modalities": [
+        "meg"
+      ],
+      "published_date": "2026-02-02",
+      "summary": null,
+      "summary_failed_reason": "llm_invalid_json",
+      "title": "MEG-XL: Data-Efficient Brain-to-Text via Long-Context Pre-Training",
+      "triage": {
+        "confidence": 1.0,
+        "decision": "accept",
+        "modalities": [
+          "meg"
+        ],
+        "reasons": [
+          "Proposes MEG-XL, a model pre-trained on MEG data to learn statistical priors across subjects",
+          "Explicitly compares performance against other brain foundation models",
+          "Demonstrates transferability from pre-training to a downstream word decoding task with high data efficiency"
+        ]
+      }
+    },
+    {
       "arxiv_id": "2602.03269v1",
       "arxiv_id_base": "2602.03269",
       "authors": [
@@ -16,6 +51,9 @@
         "abs": "http://arxiv.org/abs/2602.03269v1",
         "pdf": "https://arxiv.org/pdf/2602.03269v1"
       },
+      "modalities": [
+        "eeg"
+      ],
       "published_date": "2026-02-03",
       "summary": {
         "arxiv_id_base": "2602.03269",
@@ -97,14 +135,24 @@
       "triage": {
         "confidence": 1.0,
         "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
         "reasons": [
-          "Explicitly titled as a systematic review of self-supervised foundation models for EEG.",
-          "Focuses on pretrained reusable EEG representations and their adaptation to downstream tasks.",
-          "Analyzes the EEG-FM ecosystem, including architectures, SSL objectives, and datasets."
+          "Systematic review specifically focusing on self-supervised foundation models for EEG",
+          "Discusses pretraining on large unlabeled datasets for adaptation to diverse downstream tasks",
+          "Analyzes pretraining architectures (Transformers, Mamba, S4) and SSL objectives (masked auto-encoding, contrastive learning)"
         ]
       }
     },
     {
+      "architecture": {
+        "fact_sheet": null,
+        "hf_repo": null,
+        "hfviewer_url": null,
+        "skip_reason": "not_huggingface",
+        "status": "skipped"
+      },
       "arxiv_id": "2602.18478v1",
       "arxiv_id_base": "2602.18478",
       "authors": [
@@ -123,6 +171,9 @@
         "abs": "http://arxiv.org/abs/2602.18478v1",
         "pdf": "https://arxiv.org/pdf/2602.18478v1"
       },
+      "modalities": [
+        "eeg"
+      ],
       "published_date": "2026-02-09",
       "summary": {
         "arxiv_id_base": "2602.18478",
@@ -207,18 +258,137 @@
       "summary_failed_reason": null,
       "title": "ZUNA: Flexible EEG Superresolution with Position-Aware Diffusion Autoencoders",
       "triage": {
-        "confidence": 0.95,
+        "confidence": 1.0,
         "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
         "reasons": [
-          "Trained on a massive aggregated corpus of 208 public datasets containing approximately 2 million channel-hours.",
-          "Designed for generalizability across arbitrary electrode positions and novel datasets.",
-          "Explicitly releases pretrained weights for downstream use in EEG analysis pipelines.",
-          "Large-scale 380M-parameter model utilizing a masked diffusion autoencoder for broad EEG representation."
+          "Trained on a massive aggregated corpus of 208 public datasets (2 million channel-hours)",
+          "Designed for generalizability across datasets and channel positions for broad downstream use",
+          "Uses a masked diffusion autoencoder for reusable representation learning (superresolution/infilling)"
         ]
       }
     },
     {
-      "arxiv_id": "2602.11558v1",
+      "arxiv_id": "2602.09793v2",
+      "arxiv_id_base": "2602.09793",
+      "authors": [
+        "Jesper Strøm",
+        "Casper Skjærbæk",
+        "Natasha Becker Bertelsen",
+        "Steffen Torpe Simonsen",
+        "Niels Okkels",
+        "David Bertram",
+        "Sinah Röttgen",
+        "Konstantin Kufer",
+        "Kaare B. Mikkelsen",
+        "Marit Otto",
+        "Poul Jørgen Jennum",
+        "Per Borghammer",
+        "Michael Sommerauer",
+        "Preben Kidmose"
+      ],
+      "categories": [
+        "cs.LG",
+        "q-bio.QM"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2602.09793v2",
+        "pdf": "https://arxiv.org/pdf/2602.09793v2"
+      },
+      "modalities": [
+        "eeg"
+      ],
+      "published_date": "2026-02-10",
+      "summary": {
+        "arxiv_id_base": "2602.09793",
+        "categories": [
+          "cs.LG",
+          "q-bio.QM"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "PUB",
+            "PACE",
+            "CBC",
+            "DCSM"
+          ],
+          "eeg_hours": null,
+          "subjects": 19779.0
+        },
+        "detailed_summary": "The authors adapted U-Sleep, a fully convolutional neural network pretrained on 19,236 non-neurodegenerative PSGs, for sleep staging in PD and iRBD. By fine-tuning the model on two research cohorts (PACE and CBC), they developed a generalized model that outperformed the pretrained version on both the training cohorts and an independent clinical hold-out set (DCSM). The study further shows that model-derived confidence can effectively identify challenging recordings and optimize REM sleep detection.",
+        "evaluation": {
+          "benchmarks": [
+            "PACE",
+            "CBC",
+            "DCSM"
+          ],
+          "headline_results": [
+            "Generalized model achieved kappa = 0.74 on PACE/CBC",
+            "Generalized model achieved kappa = 0.64 on DCSM hold-out (vs 0.60 for pretrained)"
+          ],
+          "tasks": [
+            "Sleep staging (Wake, N1, N2, N3, REM)"
+          ]
+        },
+        "key_points": [
+          "Application of a pretrained EEG foundation model: Adapts U-Sleep for automated sleep staging in Parkinson's disease and iRBD.",
+          "Evidence of generalizability: Fine-tuning on two research centers improved Cohen's kappa from 0.60 to 0.64 on an unseen clinical hold-out dataset.",
+          "Clinical utility: Model confidence thresholds increased REM sleep epoch identification accuracy from 85% to 95.5%."
+        ],
+        "limitations": [
+          "Model tends to score longer consecutive periods of REM and N2 than human raters.",
+          "Model predicts stage changes significantly less frequently than human scorers.",
+          "Performance is lower in PD+RBD subgroups compared to controls.",
+          "Reliance on a pretrained model whose original architecture details are external to this paper."
+        ],
+        "method": {
+          "architecture": "Fully convolutional neural network (U-Sleep)",
+          "finetuning": "Supervised fine-tuning on PD and iRBD research datasets from PACE and CBC",
+          "objective": "Supervised sleep stage classification",
+          "pretraining": "Pretrained on 19,236 PSGs from 12 sites (non-neurodegenerative population)"
+        },
+        "notes": "{\"chars\": 81422, \"error\": null, \"pages\": 27, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8214;max_tokens=8000",
+        "one_liner": "Adaptation and validation of the U-Sleep deep neural network for automated sleep staging in Parkinson's disease and isolated REM sleep behavior disorder.",
+        "open_source": {
+          "code_url": "https://github.com/jesperstroem/U-Sleep-for-RBD-PD",
+          "license": "unknown",
+          "weights_url": "https://github.com/jesperstroem/U-Sleep-for-RBD-PD"
+        },
+        "paper_type": "application",
+        "published_date": "2026-02-10",
+        "tags": {
+          "backbone": [],
+          "objective": [],
+          "paper_type": [
+            "post-training"
+          ],
+          "tokenization": [],
+          "topology": []
+        },
+        "title": "Fully-automated sleep staging: multicenter validation of a generalizable deep neural network for Parkinson's disease and isolated REM sleep behavior disorder",
+        "unique_contribution": "Demonstrates that fine-tuning a large-scale pretrained sleep-staging model significantly improves performance and generalizability across clinical sites for neurodegenerative disease populations.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "Fully-automated sleep staging: multicenter validation of a generalizable deep neural network for Parkinson's disease and isolated REM sleep behavior disorder",
+      "triage": {
+        "confidence": 0.9,
+        "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
+        "reasons": [
+          "Uses U-Sleep, a model pretrained on a large-scale, multisite dataset (19,236 PSGs) intended for generalizable sleep staging",
+          "Focuses on the adaptation and fine-tuning of a pretrained brain-data model for specific clinical populations (PD and iRBD)",
+          "Evaluates the transferability of the pretrained representation across different centers and datasets"
+        ]
+      }
+    },
+    {
+      "arxiv_id": "2602.11558v2",
       "arxiv_id_base": "2602.11558",
       "authors": [
         "Fanqi Shen",
@@ -234,9 +404,13 @@
         "cs.LG"
       ],
       "links": {
-        "abs": "http://arxiv.org/abs/2602.11558v1",
-        "pdf": "https://arxiv.org/pdf/2602.11558v1"
+        "abs": "http://arxiv.org/abs/2602.11558v2",
+        "pdf": "https://arxiv.org/pdf/2602.11558v2"
       },
+      "modalities": [
+        "eeg",
+        "ieeg"
+      ],
       "published_date": "2026-02-12",
       "summary": {
         "arxiv_id_base": "2602.11558",
@@ -329,131 +503,110 @@
       "triage": {
         "confidence": 1.0,
         "decision": "accept",
+        "modalities": [
+          "eeg",
+          "ieeg"
+        ],
         "reasons": [
-          "Explicitly targets Brain Foundation Models (BFMs) with a focus on EEG and intracranial EEG.",
-          "Introduces Brain4FMs, a standardized evaluation platform and benchmark for 15 representative BFMs.",
-          "Analyzes the impact of pretraining data and SSL strategies on generalization and downstream performance."
+          "Introduces a unified benchmark specifically for Brain Foundation Models (BFMs)",
+          "Evaluates 17 representative BFMs across 21 public datasets",
+          "Covers both scalp EEG and intracranial EEG modalities"
         ]
       }
     },
     {
-      "arxiv_id": "2602.13857v1",
-      "arxiv_id_base": "2602.13857",
+      "arxiv_id": "2602.16072v2",
+      "arxiv_id_base": "2602.16072",
       "authors": [
-        "Weixuan Yuan",
-        "Zengrui Jin",
-        "Yichen Wang",
-        "Donglin Xie",
-        "Ziyi Ye",
-        "Chao Zhang",
-        "Xuesong Chen"
+        "Chenda Duan",
+        "Yipeng Zhang",
+        "Sotaro Kanai",
+        "Yuanyi Ding",
+        "Atsuro Daida",
+        "Pengyue Yu",
+        "Tiancheng Zheng",
+        "Naoto Kuroda",
+        "Shaun A. Hussain",
+        "Eishi Asano",
+        "Hiroki Nariai",
+        "Vwani Roychowdhury"
       ],
       "categories": [
         "cs.LG",
-        "eess.SP"
+        "cs.AI",
+        "q-bio.NC"
       ],
       "links": {
-        "abs": "http://arxiv.org/abs/2602.13857v1",
-        "pdf": "https://arxiv.org/pdf/2602.13857v1"
+        "abs": "http://arxiv.org/abs/2602.16072v2",
+        "pdf": "https://arxiv.org/pdf/2602.16072v2"
       },
-      "published_date": "2026-02-14",
-      "summary": {
-        "arxiv_id_base": "2602.13857",
-        "categories": [
-          "cs.LG",
-          "eess.SP"
-        ],
-        "data_scale": {
-          "channels": 9.0,
-          "datasets": [
-            "SHHS",
-            "WSC",
-            "MrOS",
-            "MESA",
-            "HSP"
-          ],
-          "eeg_hours": 353538.0,
-          "subjects": 30852.0
-        },
-        "detailed_summary": "The paper proposes sleep2vec, a foundation model designed to align nine different nocturnal biosignals (including EEG, ECG, and SpO2) into a shared embedding space. Unlike prior work focusing on reconstruction or limited channel sets, sleep2vec uses a metadata-aware contrastive objective (DASH-InfoNCE) to improve robustness across diverse recording sites and demographics. Evaluation on sleep staging and clinical diagnosis tasks across SHHS and WSC datasets demonstrates that the model outperforms existing foundation models and remains robust to sensor dropout.",
-        "evaluation": {
-          "benchmarks": [
-            "SHHS",
-            "WSC",
-            "APPLES"
-          ],
-          "headline_results": [
-            "Outperforms SleepFM and SleepFounder in cross-cohort sleep staging.",
-            "Maintains high performance despite significant sensor dropout.",
-            "Demonstrates scaling laws regarding modality diversity and model capacity."
-          ],
-          "tasks": [
-            "5-class sleep staging",
-            "Clinical outcome assessment (hypertension, asthma, etc.)",
-            "Demographic prediction"
-          ]
-        },
-        "key_points": [
-          "New EEG foundation model: sleep2vec aligns nine heterogeneous nocturnal biosignals into a unified representation space using a RoFormer backbone.",
-          "Introduces DASH-InfoNCE, which uses age, gender, and site metadata to dynamically weight negatives, reducing overfitting to cohort-specific shortcuts.",
-          "Demonstrates clear scaling laws where increasing modality diversity and model capacity (up to 238M parameters) consistently improves cross-cohort generalization."
-        ],
-        "limitations": [
-          "The Gating Mechanism for feature fusion does not capture higher-order interactions between modalities.",
-          "Scaling effects exhibit diminishing returns as model size increases.",
-          "Performance on some specialized sleep staging tasks still slightly trails the best task-specific non-FM models.",
-          "The DASH-InfoNCE objective relies on the availability of demographic and site metadata during pre-training."
-        ],
-        "method": {
-          "architecture": "Modality-specific MLP tokenizers feeding into a modality-agnostic RoFormer backbone.",
-          "finetuning": "LoRA with a Gating Mechanism for modality feature fusion.",
-          "objective": "DASH-InfoNCE (Demography, Age, Site & History-aware InfoNCE) contrastive loss.",
-          "pretraining": "Cross-modal alignment of 9 biosignals using metadata-weighted negatives."
-        },
-        "notes": "{\"chars\": 91149, \"error\": null, \"pages\": null, \"tool\": \"cached\"};input_mode=fulltext;prompt_tokens=24469",
-        "one_liner": "A multimodal foundation model for nocturnal biosignals that uses metadata-aware contrastive alignment to handle heterogeneous sensor sets and missing modalities.",
-        "open_source": {
-          "code_url": null,
-          "license": null,
-          "weights_url": null
-        },
-        "paper_type": "new_model",
-        "published_date": "2026-02-14",
-        "tags": {
-          "backbone": [
-            "transformer"
-          ],
-          "objective": [
-            "contrastive"
-          ],
-          "paper_type": [
-            "new-model"
-          ],
-          "tokenization": [
-            "time-patch"
-          ],
-          "topology": [
-            "channel-flexible"
-          ]
-        },
-        "title": "sleep2vec: Unified Cross-Modal Alignment for Heterogeneous Nocturnal Biosignals",
-        "unique_contribution": "Introduces DASH-InfoNCE, a contrastive objective that leverages demographic and acquisition metadata to weight negative samples and mitigate cohort-specific shortcuts.",
-        "used_fulltext": true
-      },
-      "summary_failed_reason": null,
-      "title": "sleep2vec: Unified Cross-Modal Alignment for Heterogeneous Nocturnal Biosignals",
+      "modalities": [
+        "ieeg"
+      ],
+      "published_date": "2026-02-17",
+      "summary": null,
+      "summary_failed_reason": "llm_other:InternalServerError",
+      "title": "Omni-iEEG: A Large-Scale, Comprehensive iEEG Dataset and Benchmark for Epilepsy Research",
       "triage": {
-        "confidence": 1.0,
+        "confidence": 0.9,
         "decision": "accept",
+        "modalities": [
+          "ieeg"
+        ],
         "reasons": [
-          "Explicitly describes sleep2vec as a 'foundation model for diverse and incomplete nocturnal biosignals'.",
-          "Uses large-scale contrastive pre-training on 42,249 recordings across multiple modalities, including EEG.",
-          "Demonstrates transferability to downstream tasks such as sleep staging and clinical outcome assessment.",
-          "Includes scaling laws analysis for nocturnal biosignals, fitting the EEG-FM ecosystem criteria."
+          "Presents a large-scale, harmonized iEEG dataset designed as a foundation for generalizable research",
+          "Provides a benchmark for evaluating models in clinically relevant settings",
+          "Explicitly discusses the transferability of representations pretrained on non-neurophysiological domains for iEEG"
         ]
       }
     },
     {
+      "arxiv_id": "2602.16626v1",
+      "arxiv_id_base": "2602.16626",
+      "authors": [
+        "SungJun Cho",
+        "Chetan Gohil",
+        "Rukuang Huang",
+        "Oiwi Parker Jones",
+        "Mark W. Woolrich"
+      ],
+      "categories": [
+        "cs.LG",
+        "cs.AI",
+        "q-bio.NC"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2602.16626v1",
+        "pdf": "https://arxiv.org/pdf/2602.16626v1"
+      },
+      "modalities": [
+        "meg"
+      ],
+      "published_date": "2026-02-18",
+      "summary": null,
+      "summary_failed_reason": "llm_invalid_json",
+      "title": "A Systematic Evaluation of Sample-Level Tokenization Strategies for MEG Foundation Models",
+      "triage": {
+        "confidence": 1.0,
+        "decision": "accept",
+        "modalities": [
+          "meg"
+        ],
+        "reasons": [
+          "Focuses on tokenization strategies specifically for MEG foundation models",
+          "Evaluates impact on foundation modeling performance including token prediction and downstream tasks",
+          "Uses three publicly available MEG datasets across different sites and paradigms"
+        ]
+      }
+    },
+    {
+      "architecture": {
+        "fact_sheet": null,
+        "hf_repo": null,
+        "hfviewer_url": null,
+        "skip_reason": "not_huggingface",
+        "status": "skipped"
+      },
       "arxiv_id": "2602.16951v1",
       "arxiv_id_base": "2602.16951",
       "authors": [
@@ -473,6 +626,9 @@
         "abs": "http://arxiv.org/abs/2602.16951v1",
         "pdf": "https://arxiv.org/pdf/2602.16951v1"
       },
+      "modalities": [
+        "eeg"
+      ],
       "published_date": "2026-02-18",
       "summary": {
         "arxiv_id_base": "2602.16951",
@@ -559,15 +715,18 @@
       "triage": {
         "confidence": 1.0,
         "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
         "reasons": [
-          "Explicitly identifies as a 'general-purpose EEG foundation model'",
-          "Pre-trained on a large-scale corpus of clinical EEG data",
-          "Demonstrates broad transferability across 8 diverse downstream datasets"
+          "Explicitly proposes a 'general-purpose EEG foundation model' pre-trained on a large-scale corpus",
+          "Uses a tokenizer and autoregressive pre-training for reusable neural representations",
+          "Evaluated across 8 diverse downstream datasets to demonstrate generalizability"
         ]
       }
     },
     {
-      "arxiv_id": "2602.17251v1",
+      "arxiv_id": "2602.17251v3",
       "arxiv_id_base": "2602.17251",
       "authors": [
         "Jingying Ma",
@@ -583,9 +742,12 @@
         "cs.LG"
       ],
       "links": {
-        "abs": "http://arxiv.org/abs/2602.17251v1",
-        "pdf": "https://arxiv.org/pdf/2602.17251v1"
+        "abs": "http://arxiv.org/abs/2602.17251v3",
+        "pdf": "https://arxiv.org/pdf/2602.17251v3"
       },
+      "modalities": [
+        "eeg"
+      ],
       "published_date": "2026-02-19",
       "summary": {
         "arxiv_id_base": "2602.17251",
@@ -662,14 +824,55 @@
         "used_fulltext": true
       },
       "summary_failed_reason": null,
-      "title": "Structured Prototype-Guided Adaptation for EEG Foundation Models",
+      "title": "SCOPE: Structured Prototype-Guided Adaptation for EEG Foundation Models with Limited Labels",
       "triage": {
         "confidence": 1.0,
         "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
         "reasons": [
-          "Explicitly targets EEG foundation models (EFMs) in both title and abstract.",
-          "Proposes a specific adaptation framework (SCOPE) for EFM fine-tuning.",
-          "Evaluates the method across five different foundation model backbones."
+          "Focuses on the adaptation and fine-tuning of EEG Foundation Models (EFMs)",
+          "Proposes a lightweight adapter (ProAdapter) to modulate frozen EFMs",
+          "Evaluates the method across 5 EFM backbones and 6 different EEG tasks"
+        ]
+      }
+    },
+    {
+      "arxiv_id": "2602.17868v1",
+      "arxiv_id_base": "2602.17868",
+      "authors": [
+        "Vasilii Feofanov",
+        "Songkang Wen",
+        "Jianfeng Zhang",
+        "Lujia Pan",
+        "Ievgen Redko"
+      ],
+      "categories": [
+        "cs.LG",
+        "cs.AI"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2602.17868v1",
+        "pdf": "https://arxiv.org/pdf/2602.17868v1"
+      },
+      "modalities": [
+        "eeg"
+      ],
+      "published_date": "2026-02-19",
+      "summary": null,
+      "summary_failed_reason": "llm_other:InternalServerError",
+      "title": "MantisV2: Closing the Zero-Shot Gap in Time Series Classification with Synthetic Data and Test-Time Strategies",
+      "triage": {
+        "confidence": 0.9,
+        "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
+        "reasons": [
+          "Develops MantisV2, a foundation model for time series classification intended as a universal feature extractor",
+          "Evaluates the model on EEG datasets as part of its zero-shot performance benchmarks",
+          "Frames the work as improving upon prior time series foundation models for diverse downstream tasks"
         ]
       }
     },
@@ -693,6 +896,9 @@
         "abs": "http://arxiv.org/abs/2603.16880v2",
         "pdf": "https://arxiv.org/pdf/2603.16880v2"
       },
+      "modalities": [
+        "eeg"
+      ],
       "published_date": "2026-02-24",
       "summary": {
         "arxiv_id_base": "2603.16880",
@@ -783,21 +989,61 @@
       "triage": {
         "confidence": 1.0,
         "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
         "reasons": [
-          "Explicitly identifies as a 'generalist EEG-to-text foundation model'",
-          "Utilizes a large-scale dataset (NeuroCorpus-160K) for pretraining",
-          "Demonstrates zero-shot transfer capabilities across diverse benchmarks",
-          "Focuses on creating a foundational framework for open-ended clinical interpretation"
+          "Introduces NeuroNarrator, explicitly described as a generalist EEG-to-text foundation model",
+          "Curation of NeuroCorpus-160K, a large-scale harmonized resource for pretraining",
+          "Demonstrates zero-shot transfer tasks across diverse benchmarks",
+          "Focuses on creating a foundational framework for open-ended clinical interpretation of EEG data"
         ]
       }
     },
     {
-      "arxiv_id": "2602.23410v2",
+      "arxiv_id": "2602.22555v2",
+      "arxiv_id_base": "2602.22555",
+      "authors": [
+        "Sicheng Dai",
+        "Hongwang Xiao",
+        "Shan Yu",
+        "Qiwei Ye"
+      ],
+      "categories": [
+        "cs.LG",
+        "cs.AI"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2602.22555v2",
+        "pdf": "https://arxiv.org/pdf/2602.22555v2"
+      },
+      "modalities": [
+        "eeg"
+      ],
+      "published_date": "2026-02-26",
+      "summary": null,
+      "summary_failed_reason": "llm_other:InternalServerError",
+      "title": "Autoregressive Visual Decoding from EEG Signals",
+      "triage": {
+        "confidence": 1.0,
+        "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
+        "reasons": [
+          "leverages LaBraM, a pre-trained EEG model, as a base encoder",
+          "performs fine-tuning and adaptation of a brain foundation model for a downstream visual decoding task",
+          "uses EEG signals as the primary brain-recording modality"
+        ]
+      }
+    },
+    {
+      "arxiv_id": "2602.23410v4",
       "arxiv_id_base": "2602.23410",
       "authors": [
         "Hanning Guo",
-        "Farah Abdellatif",
         "Hanwen Bi",
+        "Farah Abdellatif",
         "Andrei Galbenus",
         "Jon. N. Shah",
         "Abigail Morrison",
@@ -810,9 +1056,14 @@
         "q-bio.NC"
       ],
       "links": {
-        "abs": "http://arxiv.org/abs/2602.23410v2",
-        "pdf": "https://arxiv.org/pdf/2602.23410v2"
+        "abs": "http://arxiv.org/abs/2602.23410v4",
+        "pdf": "https://arxiv.org/pdf/2602.23410v4"
       },
+      "modalities": [
+        "fmri",
+        "eeg",
+        "meg"
+      ],
       "published_date": "2026-02-26",
       "summary": {
         "arxiv_id_base": "2602.23410",
@@ -907,15 +1158,20 @@
       "triage": {
         "confidence": 1.0,
         "decision": "accept",
+        "modalities": [
+          "fmri",
+          "eeg",
+          "meg"
+        ],
         "reasons": [
-          "Explicitly proposes a brain foundation model (Brain-OF) with EEG as a core target modality.",
-          "Pretrained on a large-scale corpus of 40 datasets for broad transfer to diverse downstream tasks.",
-          "Introduces foundation-model specific architectures and pretraining objectives like Masked Temporal-Frequency Modeling."
+          "Proposes 'Brain-OF', an omnifunctional foundation model jointly pretrained on fMRI, EEG, and MEG",
+          "Pretrained on a large-scale corpus of approximately 40 datasets using self-supervised learning",
+          "Designed for broad transfer across diverse downstream tasks and modalities"
         ]
       }
     },
     {
-      "arxiv_id": "2603.13272v1",
+      "arxiv_id": "2603.13272v2",
       "arxiv_id_base": "2603.13272",
       "authors": [
         "Hanseul Choi",
@@ -929,9 +1185,12 @@
         "cs.AI"
       ],
       "links": {
-        "abs": "http://arxiv.org/abs/2603.13272v1",
-        "pdf": "https://arxiv.org/pdf/2603.13272v1"
+        "abs": "http://arxiv.org/abs/2603.13272v2",
+        "pdf": "https://arxiv.org/pdf/2603.13272v2"
       },
+      "modalities": [
+        "eeg"
+      ],
       "published_date": "2026-02-27",
       "summary": {
         "arxiv_id_base": "2603.13272",
@@ -1015,10 +1274,52 @@
       "triage": {
         "confidence": 1.0,
         "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
         "reasons": [
-          "Explicitly proposes a 'contrastive EEG-text multimodal foundation model' for generalizable representations.",
-          "Targets broad applicability across 'diverse downstream tasks' using linear-probing.",
-          "Directly addresses challenges in EEG foundation models, specifically channel heterogeneity."
+          "Explicitly proposes a 'multimodal EEG-text multimodal foundation model'",
+          "Designed for generalizable representations across diverse downstream tasks and heterogeneous channel configurations",
+          "Evaluated using linear probing across multiple datasets, indicating a reusable pretrained representation",
+          "Uses contrastive pretraining to align EEG signals with text"
+        ]
+      }
+    },
+    {
+      "arxiv_id": "2603.00786v1",
+      "arxiv_id_base": "2603.00786",
+      "authors": [
+        "Karanpartap Singh",
+        "Adam Turnbull",
+        "Mohammad Abbasi",
+        "Kilian Pohl",
+        "Feng Vankee Lin",
+        "Ehsan Adeli"
+      ],
+      "categories": [
+        "cs.LG"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2603.00786v1",
+        "pdf": "https://arxiv.org/pdf/2603.00786v1"
+      },
+      "modalities": [
+        "fmri"
+      ],
+      "published_date": "2026-02-28",
+      "summary": null,
+      "summary_failed_reason": "llm_other:InternalServerError",
+      "title": "Interpretable Cross-Network Attention for Resting-State fMRI Representation Learning",
+      "triage": {
+        "confidence": 0.9,
+        "decision": "accept",
+        "modalities": [
+          "fmri"
+        ],
+        "reasons": [
+          "Uses self-supervised masked reconstruction for representation learning on rs-fMRI",
+          "Trained on a large-scale multi-cohort dataset (ABCD, HCP Development, HCP Young Adults, HCP Aging) totaling 5,582 recordings",
+          "Evaluated on a separate dataset (ADNI) for downstream Alzheimer's classification and longitudinal tracking"
         ]
       }
     },
@@ -1042,6 +1343,9 @@
         "abs": "http://arxiv.org/abs/2603.02268v1",
         "pdf": "https://arxiv.org/pdf/2603.02268v1"
       },
+      "modalities": [
+        "eeg"
+      ],
       "published_date": "2026-02-28",
       "summary": {
         "arxiv_id_base": "2603.02268",
@@ -1132,18 +1436,20 @@
       "triage": {
         "confidence": 1.0,
         "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
         "reasons": [
-          "Explicitly focuses on EEG foundation models and their transferability to clinical diagnosis.",
-          "Introduces PRISM, a pretrained masked autoencoder designed for reusable EEG representations.",
-          "Compares performance against other EEG-FMs (REVE) and analyzes EEG-FM benchmarks.",
-          "Systematically evaluates the impact of pretraining population diversity on downstream adaptation."
+          "Explicitly develops and evaluates EEG foundation models (PRISM) using masked autoencoders",
+          "Focuses on pretraining on large-scale, diverse corpora (TUH, PhysioNet, South Asian recordings) for broad transfer",
+          "Evaluates model adaptability and transfer across multiple benchmarks and clinical differential diagnosis tasks"
         ]
       }
     }
   ],
   "stats": {
-    "accepted": 10,
-    "candidates": 27,
+    "accepted": 16,
+    "candidates": 96,
     "summarized": 10
   },
   "top_picks": [
@@ -1151,6 +1457,6 @@
     "2603.13272",
     "2603.02268",
     "2602.23410",
-    "2602.17251"
+    "2602.18478"
   ]
 }

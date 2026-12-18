@@ -235,6 +235,112 @@
       }
     },
     {
+      "arxiv_id": "2608.04389v1",
+      "arxiv_id_base": "2608.04389",
+      "authors": [
+        "Luyao Jin",
+        "Yonghao Song",
+        "Huan Zhao",
+        "Vincent C. K. Cheung",
+        "Wei-Hsin Liao"
+      ],
+      "categories": [
+        "cs.LG"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2608.04389v1",
+        "pdf": "https://arxiv.org/pdf/2608.04389v1"
+      },
+      "modalities": [
+        "spikes"
+      ],
+      "published_date": "2026-08-05",
+      "summary": {
+        "arxiv_id_base": "2608.04389",
+        "categories": [
+          "cs.LG"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "macaque motor datasets",
+            "robotic trajectory data"
+          ],
+          "eeg_hours": null,
+          "subjects": null
+        },
+        "detailed_summary": "NeuroPB proposes a neural decoding framework that leverages pretrained behavioral representations as anchors to learn motor-informed neural embeddings. The method first pretrains a motor encoder on diverse behavioral data—including robotic trajectories—and then aligns neural signals to this representation space using a limited set of paired recordings. Evaluation on macaque motor datasets demonstrates that this approach improves trajectory decoding accuracy and significantly enhances generalization across recording sessions, subjects, and motor tasks.",
+        "evaluation": {
+          "benchmarks": [
+            "macaque motor datasets"
+          ],
+          "headline_results": [
+            "11% R^2 increase on center-out task",
+            "8% R^2 increase on random-target task",
+            "10% calibration data matches scratch training performance"
+          ],
+          "tasks": [
+            "center-out task",
+            "random-target task"
+          ]
+        },
+        "key_points": [
+          "New spiking population foundation model framework: NeuroPB aligns neural activity with a behavioral representation space pretrained on macaque and robotic trajectories.",
+          "Demonstrates that robotic trajectory pretraining is comparable to biological data and that scaling robotic data improves neural decoding performance.",
+          "Achieves significant gains in calibration efficiency, requiring only 10% of calibration data to match the performance of models trained from scratch."
+        ],
+        "limitations": [
+          "Dependence on the availability of paired neural-behavioral data for alignment",
+          "Performance may be limited by the inherent noise of biological recordings",
+          "Transferability to non-motor tasks is not explored"
+        ],
+        "method": {
+          "architecture": "Neural encoder and motor encoder with a lightweight motor decoder",
+          "finetuning": "Alignment of neural activity to the pretrained behavioral space",
+          "objective": "Masked trajectory reconstruction for pretraining; alignment for neural encoding",
+          "pretraining": "Pretrained on large-scale behavioral and robotic trajectories"
+        },
+        "notes": "{\"chars\": 49470, \"error\": null, \"pages\": 12, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8232;max_tokens=8000",
+        "one_liner": "A framework that scales neural decoding by aligning neural activity with representations pretrained on large-scale behavioral and robotic trajectories.",
+        "open_source": {
+          "code_url": null,
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "new_model",
+        "published_date": "2026-08-05",
+        "tags": {
+          "backbone": [],
+          "objective": [
+            "masked-reconstruction"
+          ],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [],
+          "topology": []
+        },
+        "title": "NeuroPB: Scaling Neural Decoding with Pretrained Behavioral Representations",
+        "unique_contribution": "Introduces the use of large-scale behavioral and robotic trajectory pretraining to provide transferable motor priors for neural decoding.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "NeuroPB: Scaling Neural Decoding with Pretrained Behavioral Representations",
+      "triage": {
+        "confidence": 0.9,
+        "decision": "accept",
+        "modalities": [
+          "spikes"
+        ],
+        "reasons": [
+          "Uses pretrained behavioral representations to scale neural decoding across multiple macaque motor datasets",
+          "Demonstrates transferability across recording sessions, subjects, and motor tasks",
+          "Shows that scaling pretraining data (including robotic trajectories) improves performance on neural data",
+          "Focuses on creating a reusable representation space for neural-behavioral alignment"
+        ]
+      }
+    },
+    {
       "arxiv_id": "2608.16931v1",
       "arxiv_id_base": "2608.16931",
       "authors": [
@@ -482,8 +588,78 @@
         "fmri"
       ],
       "published_date": "2026-08-07",
-      "summary": null,
-      "summary_failed_reason": "llm_invalid_json",
+      "summary": {
+        "arxiv_id_base": "2608.07287",
+        "categories": [
+          "cs.LG"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "Pediatric Headache rs-fMRI Dataset"
+          ],
+          "eeg_hours": null,
+          "subjects": 110.0
+        },
+        "detailed_summary": "The paper proposes using the NeuroSTORM foundation model to encode rs-fMRI data for the classification of pediatric headache and its subtypes. Unlike traditional neuroscience approaches that rely on functional connectivity (FC) matrices, this method leverages latent representations from a large-scale pre-trained model. Using 189 scans from 110 children, the authors demonstrate that NeuroSTORM achieves significantly higher AUROC (0.82) than FC-based models (0.67) for binary headache detection.",
+        "evaluation": {
+          "benchmarks": [
+            "Functional Connectivity (FC) matrices"
+          ],
+          "headline_results": [
+            "Binary AUROC: 0.82 (NeuroSTORM) vs 0.67 (FC)",
+            "Binary AUPRC: 0.93 (NeuroSTORM) vs 0.85 (FC)",
+            "Multiclass Macro-AUROC: 0.69"
+          ],
+          "tasks": [
+            "Binary classification (Healthy vs. Headache)",
+            "Multiclass classification (Healthy vs. Chronic Migraine vs. Non-chronic Headache)"
+          ]
+        },
+        "key_points": [
+          "Application of an fMRI foundation model: Uses NeuroSTORM to distinguish healthy children from those with headaches and to identify subtypes like chronic migraine.",
+          "Superiority over FC: Outperforms standard functional connectivity matrices in binary classification, achieving an AUROC of 0.82 compared to 0.67.",
+          "Clinical utility: Provides a proof-of-concept for using foundation models to improve pediatric headache diagnosis and individualized treatment strategies."
+        ],
+        "limitations": [
+          "Small sample size (110 individuals) may limit the generalizability of the results.",
+          "Difficulty in differentiating specific non-chronic headache subtypes from chronic migraine.",
+          "Performance degradation observed when fine-tuning on very small datasets compared to linear probing."
+        ],
+        "method": {
+          "architecture": "NeuroSTORM encoder (hierarchical Mamba-based architecture with SwinBlock4D layers) followed by an MLP classifier head.",
+          "finetuning": "Fine-tuned on a pediatric headache dataset using the pre-trained encoder as a feature extractor or end-to-end.",
+          "objective": "Binary and multiclass classification of headache subtypes.",
+          "pretraining": "Pre-trained on large-scale fMRI data (NeuroSTORM)."
+        },
+        "notes": "{\"chars\": 61809, \"error\": null, \"pages\": 22, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8186;max_tokens=8000",
+        "one_liner": "Application of the NeuroSTORM foundation model to classify pediatric headache subtypes from resting-state fMRI data.",
+        "open_source": {
+          "code_url": null,
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "application",
+        "published_date": "2026-08-07",
+        "tags": {
+          "backbone": [
+            "mamba-ssm",
+            "transformer"
+          ],
+          "objective": [],
+          "paper_type": [
+            "post-training"
+          ],
+          "tokenization": [
+            "time-patch"
+          ],
+          "topology": []
+        },
+        "title": "A foundation-model approach to pediatric headache classification from rs-fMRI",
+        "unique_contribution": "Demonstrates that a pre-trained fMRI foundation model (NeuroSTORM) outperforms traditional functional connectivity features for pediatric headache classification under limited-data conditions.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
       "title": "A foundation-model approach to pediatric headache classification from rs-fMRI",
       "triage": {
         "confidence": 1.0,
@@ -516,8 +692,82 @@
         "fmri"
       ],
       "published_date": "2026-08-10",
-      "summary": null,
-      "summary_failed_reason": "llm_invalid_json",
+      "summary": {
+        "arxiv_id_base": "2608.10295",
+        "categories": [
+          "cs.CV",
+          "cs.AI"
+        ],
+        "data_scale": {
+          "channels": 884736.0,
+          "datasets": [
+            "ABIDE-I",
+            "ABIDE-II"
+          ],
+          "eeg_hours": null,
+          "subjects": 1535.0
+        },
+        "detailed_summary": "The paper argues that high probe accuracy in frozen brain foundation models can be misleading if not compared against untrained models and raw inputs. By probing three 3-D brain-MRI models on ABIDE-I and ABIDE-II cohorts, the authors demonstrate that acquisition site is highly decodable regardless of pretraining. The results show that pretraining provided no reliable advantage for clinical targets and that the site signal is inherent in the raw scans, suggesting that many reported 'learned' features may simply be artifacts of the data or architecture.",
+        "evaluation": {
+          "benchmarks": [
+            "ABIDE-I",
+            "ABIDE-II"
+          ],
+          "headline_results": [
+            "Site decodability ~0.9 across pretrained, untrained, and raw input",
+            "No reliable advantage for clinical targets from pretraining",
+            "Site removal degrades segmentation Dice scores"
+          ],
+          "tasks": [
+            "Acquisition site decoding",
+            "Clinical target prediction (age, sex, diagnosis)",
+            "Subcortical segmentation"
+          ]
+        },
+        "key_points": [
+          "Method for evaluating brain foundation models: recommends using untrained models and raw inputs as negative controls to avoid overestimating the impact of pretraining.",
+          "Evidence from MRI/fMRI: shows that acquisition site is highly predictable (~0.9) even in untrained models and raw images, while clinical targets show no reliable pretraining gain.",
+          "Impact of site removal: demonstrates that removing site-specific signals is neutral for classification but significantly degrades subcortical segmentation performance."
+        ],
+        "limitations": [
+          "Clinical targets were predicted weakly, making it hard to definitively prove a pretraining advantage exists for any target.",
+          "The study relies on ABIDE cohorts, which may have specific site characteristics.",
+          "Only two pretrained models were extensively compared.",
+          "Site removal was tested post-hoc on frozen outputs rather than during training."
+        ],
+        "method": {
+          "architecture": "SwinUNETR, ViT, ResNet",
+          "finetuning": "None (frozen encoders)",
+          "objective": "Probing frozen encoders using linear and MLP classifiers",
+          "pretraining": "Brain-pretrained and CT-pretrained SwinUNETR"
+        },
+        "notes": "{\"chars\": 48373, \"error\": null, \"pages\": 17, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8145;max_tokens=8000",
+        "one_liner": "Proposes negative controls (untrained models and raw inputs) to prevent misinterpreting probe results in frozen brain-MRI foundation models.",
+        "open_source": {
+          "code_url": "unknown",
+          "license": "unknown",
+          "weights_url": null
+        },
+        "paper_type": "method",
+        "published_date": "2026-08-10",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [],
+          "paper_type": [
+            "benchmark"
+          ],
+          "tokenization": [],
+          "topology": [
+            "topology-agnostic"
+          ]
+        },
+        "title": "Site Is Decodable Before Pretraining: Negative Controls for Probing Frozen Brain-MRI Foundation Models",
+        "unique_contribution": "Introduces a framework of negative controls (untrained models and raw input probing) to disambiguate whether a probe's success is due to pretraining, architecture, or the input data.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
       "title": "Site Is Decodable Before Pretraining: Negative Controls for Probing Frozen Brain-MRI Foundation Models",
       "triage": {
         "confidence": 0.9,
@@ -815,7 +1065,7 @@
       ],
       "published_date": "2026-08-22",
       "summary": null,
-      "summary_failed_reason": "llm_invalid_json",
+      "summary_failed_reason": "llm_other:InternalServerError",
       "title": "Retrieval-Augmented Visual Prompting: Guiding Foundation Models in Two-Photon Imaging",
       "triage": {
         "confidence": 0.9,
@@ -855,7 +1105,7 @@
       ],
       "published_date": "2026-08-22",
       "summary": null,
-      "summary_failed_reason": "llm_invalid_json",
+      "summary_failed_reason": "llm_other:InternalServerError",
       "title": "ReMAP: Self-supervised learning to unveil brain representations and vulnerability",
       "triage": {
         "confidence": 0.9,
@@ -895,8 +1145,78 @@
         "fmri"
       ],
       "published_date": "2026-08-25",
-      "summary": null,
-      "summary_failed_reason": "llm_invalid_json",
+      "summary": {
+        "arxiv_id_base": "2608.23936",
+        "categories": [
+          "cs.LG"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "ADNI",
+            "HCP-Aging"
+          ],
+          "eeg_hours": null,
+          "subjects": null
+        },
+        "detailed_summary": "MnemoDyn proposes a foundation model for resting-state fMRI that treats neural signals as trajectories in a latent dynamical system governed by a learnable evolution operator. Unlike typical Transformer-based models, it utilizes multi-resolution wavelet bases and pseudo-differential operators to capture temporal dependencies across scales efficiently. The model was pre-trained on 40,000 rs-fMRI sequences and demonstrated superior performance in signal reconstruction and downstream clinical tasks, including NC/MCI diagnosis and amyloid prediction, showing strong generalization across diverse populations.",
+        "evaluation": {
+          "benchmarks": [
+            "ADNI",
+            "HCP-Aging"
+          ],
+          "headline_results": [
+            "89.9% accuracy for NC/MCI classification",
+            "93.9% accuracy for amyloid prediction"
+          ],
+          "tasks": [
+            "Signal reconstruction",
+            "NC/MCI diagnosis",
+            "Amyloid prediction",
+            "Age/Sex/Trait prediction"
+          ]
+        },
+        "key_points": [
+          "New fMRI foundation model: MnemoDyn uses a dynamical-systems approach to learn latent brain trajectories from 40K rs-fMRI sequences.",
+          "Replaces attention with a multi-resolution pseudo-differential operator, enabling compute-efficient modeling of long sequences and multiscale temporal dependencies.",
+          "Demonstrates strong generalization on clinical tasks, achieving up to 89.9% accuracy for NC/MCI classification on the ADNI dataset."
+        ],
+        "limitations": [
+          "The model's latent-space dynamical framing does not provide explicit neurophysiological validation.",
+          "The use of standardized gray-ordinate representations may limit application to non-standardized fMRI data without additional pre-processing.",
+          "The absolute lower bound of sample efficiency for extremely small datasets is not fully quantified."
+        ],
+        "method": {
+          "architecture": "Latent dynamical system using a wavelet-parameterized evolution operator (pseudo-differential operator) with CP tensor factorization for low-rank parameterization.",
+          "finetuning": "Lightweight adapter layers used for downstream clinical and demographic prediction tasks.",
+          "objective": "Masked auto-encoding reconstruction of rs-fMRI signals.",
+          "pretraining": "Pre-trained on 40,000 rs-fMRI sequences from diverse public datasets."
+        },
+        "notes": "{\"chars\": 100035, \"error\": null, \"pages\": 27, \"tool\": \"pymupdf\"};input_mode=fulltext;prompt_tokens=7951",
+        "one_liner": "A dynamical-systems based foundation model for rs-fMRI that replaces Transformers with a wavelet-parameterized evolution operator to learn multiscale brain dynamics.",
+        "open_source": {
+          "code_url": null,
+          "license": "To be released",
+          "weights_url": null
+        },
+        "paper_type": "new_model",
+        "published_date": "2026-08-25",
+        "tags": {
+          "backbone": [],
+          "objective": [
+            "masked-reconstruction"
+          ],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [],
+          "topology": []
+        },
+        "title": "MnemoDyn: Learning Resting State Dynamics from 40K FMRI sequences",
+        "unique_contribution": "Introduces a wavelet-parameterized evolution operator and CP tensor decomposition to model rs-fMRI dynamics without the need for attention mechanisms or tokenization.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
       "title": "MnemoDyn: Learning Resting State Dynamics from 40K FMRI sequences",
       "triage": {
         "confidence": 1.0,
@@ -1701,9 +2021,9 @@
     }
   ],
   "stats": {
-    "accepted": 19,
+    "accepted": 20,
     "candidates": 105,
-    "summarized": 13
+    "summarized": 17
   },
   "top_picks": [
     "2609.00282",

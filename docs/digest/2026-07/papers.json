@@ -3,6 +3,114 @@
   "month": "2026-07",
   "papers": [
     {
+      "arxiv_id": "2607.03094v1",
+      "arxiv_id_base": "2607.03094",
+      "authors": [
+        "Aymen Sarhane",
+        "Fouad Lbakali",
+        "Mouad Souissi",
+        "Jonathan Lys",
+        "Giulia Lioi"
+      ],
+      "categories": [
+        "cs.LG"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2607.03094v1",
+        "pdf": "https://arxiv.org/pdf/2607.03094v1"
+      },
+      "modalities": [
+        "eeg"
+      ],
+      "published_date": "2026-07-03",
+      "summary": {
+        "arxiv_id_base": "2607.03094",
+        "categories": [
+          "cs.LG"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "BCI Competition IV-2a",
+            "PhysioNet Motor Imagery",
+            "Zuo2025"
+          ],
+          "eeg_hours": 22.5,
+          "subjects": 148.0
+        },
+        "detailed_summary": "The paper proposes Stacked LoRA, an adaptation framework designed to mitigate inter-subject variability when fine-tuning frozen EEG foundation models (REVE, LaBraM, and LUNA). The method structurally separates the low-rank update into a shared Global adapter for subject-invariant task knowledge and individual Subject-Specific adapters to absorb personal neural signatures. Experiments on three motor imagery datasets demonstrate that this decoupled approach generally outperforms single-path adaptation, with the optimal balance shifting toward global paths for large cohorts and subject-specific paths for high-variability clinical data.",
+        "evaluation": {
+          "benchmarks": [
+            "BCI Competition IV-2a",
+            "PhysioNet MI",
+            "Zuo2025"
+          ],
+          "headline_results": [
+            "Stacked LoRA achieved best or tied-best balanced accuracy in 7 out of 9 backbone-dataset combinations."
+          ],
+          "tasks": [
+            "Motor Imagery Decoding"
+          ]
+        },
+        "key_points": [
+          "Method for EEG-FM adaptation: Introduces Stacked LoRA to decouple subject-invariant and subject-specific knowledge during fine-tuning.",
+          "Versatile performance: Outperforms linear probing and single-path LoRA across REVE, LaBraM, and LUNA backbones on multiple MI datasets.",
+          "Population-dependent utility: Demonstrates that shared adapters suffice for large, diverse cohorts, while subject-specific paths are critical for high-variability clinical recordings."
+        ],
+        "limitations": [
+          "Requires subject identity at inference time, preventing zero-shot personalization for unseen subjects.",
+          "Training cost increases linearly with the number of subjects due to joint optimization of all subject-specific adapters.",
+          "Subject-specific adapters offer diminishing returns when data per subject is very scarce.",
+          "Evaluation was restricted to motor imagery decoding with within-dataset splits."
+        ],
+        "method": {
+          "architecture": "Frozen backbone (REVE, LaBraM, LUNA) + Stacked LoRA (Global adapter r=32, Subject-Specific adapters r=8) + linear classification head.",
+          "finetuning": "Joint optimization of Global and Subject-Specific LoRA weights using AdamW with cosine-annealing.",
+          "objective": "Cross-entropy loss for motor imagery classification.",
+          "pretraining": "Utilizes existing pretrained weights from REVE, LaBraM, and LUNA."
+        },
+        "notes": "{\"chars\": 34871, \"error\": null, \"pages\": 13, \"tool\": \"pymupdf\"};input_mode=fulltext;prompt_tokens=10319",
+        "one_liner": "A dual-path LoRA framework that decouples global task knowledge from subject-specific signatures to improve the adaptation of EEG foundation models for motor imagery decoding.",
+        "open_source": {
+          "code_url": null,
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "method",
+        "published_date": "2026-07-03",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [],
+          "paper_type": [
+            "post-training"
+          ],
+          "tokenization": [],
+          "topology": [
+            "topology-agnostic"
+          ]
+        },
+        "title": "Stacked LoRA for Subject-Adaptive EEG Foundation Models in Motor Imagery Decoding",
+        "unique_contribution": "Proposes a dual-path adaptation architecture (Stacked LoRA) that explicitly decouples population-level task knowledge from individual subject variability during the fine-tuning of frozen EEG foundation models.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "Stacked LoRA for Subject-Adaptive EEG Foundation Models in Motor Imagery Decoding",
+      "triage": {
+        "confidence": 1.0,
+        "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
+        "reasons": [
+          "Focuses on adaptation strategies for existing EEG foundation models (REVE, LaBraM, LUNA)",
+          "Proposes a stacked LoRA framework to decouple subject-invariant and subject-specific knowledge",
+          "Evaluates the model on multiple EEG datasets including BCI Competition IV-2a and PhysioNet"
+        ]
+      }
+    },
+    {
       "arxiv_id": "2607.07720v2",
       "arxiv_id_base": "2607.07720",
       "authors": [
@@ -1486,6 +1594,43 @@
       }
     },
     {
+      "arxiv_id": "2607.23258v3",
+      "arxiv_id_base": "2607.23258",
+      "authors": [
+        "Xinhong Xu",
+        "Yimeng Zhang",
+        "Yuanlong Zhang"
+      ],
+      "categories": [
+        "cs.AI",
+        "cs.LG"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2607.23258v3",
+        "pdf": "https://arxiv.org/pdf/2607.23258v3"
+      },
+      "modalities": [
+        "spikes"
+      ],
+      "published_date": "2026-07-25",
+      "summary": null,
+      "summary_failed_reason": "llm_invalid_json",
+      "title": "CAPT: A Multi-task Continuous Autoregressive Transformer enabling Cross-dataset and Cross-species Transfer for Calcium Population Dynamics",
+      "triage": {
+        "confidence": 1.0,
+        "decision": "accept",
+        "modalities": [
+          "spikes"
+        ],
+        "reasons": [
+          "Presents CAPT, a transformer pretrained on large-scale calcium imaging data for reusable representations",
+          "Explicitly demonstrates cross-dataset and cross-species transfer (mouse, zebrafish, C. elegans)",
+          "Uses a frozen pretrained backbone with adaptation modules for downstream tasks, fitting the FM paradigm",
+          "Focuses on learning a shared functional space across diverse neural population recordings"
+        ]
+      }
+    },
+    {
       "arxiv_id": "2607.23554v1",
       "arxiv_id_base": "2607.23554",
       "authors": [
@@ -2443,9 +2588,9 @@
     }
   ],
   "stats": {
-    "accepted": 22,
+    "accepted": 24,
     "candidates": 128,
-    "summarized": 21
+    "summarized": 22
   },
   "top_picks": [
     "2608.00114",
