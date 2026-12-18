@@ -3,6 +3,13 @@
   "month": "2026-02",
   "papers": [
     {
+      "architecture": {
+        "fact_sheet": null,
+        "hf_repo": null,
+        "hfviewer_url": null,
+        "skip_reason": "not_huggingface",
+        "status": "skipped"
+      },
       "arxiv_id": "2602.02494v2",
       "arxiv_id_base": "2602.02494",
       "authors": [
@@ -21,8 +28,75 @@
         "meg"
       ],
       "published_date": "2026-02-02",
-      "summary": null,
-      "summary_failed_reason": "llm_invalid_json",
+      "summary": {
+        "arxiv_id_base": "2602.02494",
+        "categories": [
+          "cs.LG",
+          "q-bio.NC"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [],
+          "eeg_hours": null,
+          "subjects": null
+        },
+        "detailed_summary": "The paper proposes MEG-XL, a foundation model for MEG data that utilizes an exceptionally long pre-training context of 2.5 minutes per sample, significantly exceeding the few-second windows used in prior work. By learning statistical priors across hundreds of subjects using masked token prediction, the model captures extended neural dependencies relevant to linguistic structure. Evaluation on word decoding shows that MEG-XL can match supervised performance using only 1 hour of subject-specific data compared to 50 hours for supervised baselines, while also outperforming existing brain foundation models.",
+        "evaluation": {
+          "benchmarks": [
+            "Supervised baselines",
+            "Existing brain foundation models"
+          ],
+          "headline_results": [
+            "Matched supervised performance with 1 hour of data vs 50 hours",
+            "Outperformed existing brain foundation models"
+          ],
+          "tasks": [
+            "Word decoding"
+          ]
+        },
+        "key_points": [
+          "New MEG foundation model: MEG-XL uses long-context pre-training (2.5 minutes per sample) to learn transferable neural priors.",
+          "Demonstrates high data efficiency in word decoding, matching supervised SOTA performance with 1 hour of data versus 50 hours.",
+          "Outperforms existing brain foundation models by exploiting long-range neural context that is typically discarded."
+        ],
+        "limitations": [
+          "Relies on non-invasive MEG which has lower signal-to-noise ratio compared to invasive implants.",
+          "Computational cost of processing very long contexts.",
+          "Performance is evaluated primarily on word decoding, which may not generalize to all brain-to-text tasks."
+        ],
+        "method": {
+          "architecture": "Transformer-based architecture",
+          "finetuning": "Fine-tuned for brain-to-text word decoding",
+          "objective": "Masked token prediction",
+          "pretraining": "Pre-trained on hundreds of subjects using 2.5-minute MEG samples"
+        },
+        "notes": "{\"chars\": 71403, \"error\": null, \"pages\": 19, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8031;max_tokens=8000",
+        "one_liner": "A long-context MEG foundation model pre-trained on 2.5-minute windows to improve data efficiency in brain-to-text word decoding.",
+        "open_source": {
+          "code_url": "https://github.com/neural-processing-lab/MEG-XL",
+          "license": "unknown",
+          "weights_url": "https://github.com/neural-processing-lab/MEG-XL"
+        },
+        "paper_type": "new_model",
+        "published_date": "2026-02-02",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [
+            "masked-reconstruction"
+          ],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [],
+          "topology": []
+        },
+        "title": "MEG-XL: Data-Efficient Brain-to-Text via Long-Context Pre-Training",
+        "unique_contribution": "Introduces long-context pre-training for MEG (2.5-minute windows) to capture extended neural dependencies, drastically reducing the amount of labeled data needed for brain-to-text decoding.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
       "title": "MEG-XL: Data-Efficient Brain-to-Text via Long-Context Pre-Training",
       "triage": {
         "confidence": 1.0,
@@ -271,6 +345,110 @@
       }
     },
     {
+      "arxiv_id": "2602.09437v3",
+      "arxiv_id_base": "2602.09437",
+      "authors": [
+        "Xinxu Wei",
+        "Rong Zhou",
+        "Lifang He",
+        "Yu Zhang"
+      ],
+      "categories": [
+        "cs.LG",
+        "cs.AI"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2602.09437v3",
+        "pdf": "https://arxiv.org/pdf/2602.09437v3"
+      },
+      "modalities": [
+        "fmri"
+      ],
+      "published_date": "2026-02-10",
+      "summary": {
+        "arxiv_id_base": "2602.09437",
+        "categories": [
+          "cs.LG",
+          "cs.AI"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [],
+          "eeg_hours": null,
+          "subjects": 25000.0
+        },
+        "detailed_summary": "The paper proposes a unified diffusion-based pretraining framework for brain connectome data, applicable to both graph and hypergraph representations. It replaces naive random masking and dropping with diffusion-guided, structure-aware strategies to preserve semantic connectivity patterns. Additionally, it employs diffusion kernels for topology-aware graph readout and global node reconstruction to overcome the locality bias of standard graph neural networks. The framework is evaluated on large-scale fMRI datasets with over 25,000 subjects, showing consistent improvements across various mental disorder classification tasks.",
+        "evaluation": {
+          "benchmarks": [
+            "Large-scale fMRI connectome datasets"
+          ],
+          "headline_results": [
+            "Consistent performance improvements across various brain atlases and mental disorder datasets."
+          ],
+          "tasks": [
+            "Mental disorder classification"
+          ]
+        },
+        "key_points": [
+          "New fMRI foundation model: A diffusion-guided framework for pretraining brain graph and hypergraph representations from connectome data.",
+          "Introduces structure-aware dropping and masking guided by diffusion to preserve critical functional semantics during pretraining.",
+          "Implements diffusion-based readout and reconstruction to capture long-range dependencies and global structural information."
+        ],
+        "limitations": [
+          "Computational overhead of computing diffusion kernels for very large graphs.",
+          "Dependence on the quality of the initial connectome estimation."
+        ],
+        "method": {
+          "architecture": "Unified diffusion-based pretraining framework integrated into Graph Contrastive Learning (GCL) and Graph Masked Autoencoder (GMAE).",
+          "finetuning": "Downstream classification of mental disorders using pre-trained brain graph representations.",
+          "objective": "Contrastive learning and masked reconstruction guided by graph diffusion kernels.",
+          "pretraining": "Diffusion-guided structure-aware dropping and masking for augmentation and global structural aggregation."
+        },
+        "notes": "{\"chars\": 63747, \"error\": null, \"pages\": 18, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8115;max_tokens=8000",
+        "one_liner": "A diffusion-guided pretraining framework for brain graph and hypergraph foundation models that uses graph diffusion to improve augmentation, masking, and global structural aggregation.",
+        "open_source": {
+          "code_url": null,
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "new_model",
+        "published_date": "2026-02-10",
+        "tags": {
+          "backbone": [
+            "diffusion"
+          ],
+          "objective": [
+            "contrastive",
+            "masked-reconstruction"
+          ],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [],
+          "topology": [
+            "channel-flexible"
+          ]
+        },
+        "title": "Diffusion-Guided Pretraining for Brain Graph Foundation Models",
+        "unique_contribution": "Integrates graph diffusion into contrastive and masked autoencoder pretraining to enable structure-aware augmentation and global structural aggregation for brain connectomes.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "Diffusion-Guided Pretraining for Brain Graph Foundation Models",
+      "triage": {
+        "confidence": 1.0,
+        "decision": "accept",
+        "modalities": [
+          "fmri"
+        ],
+        "reasons": [
+          "Explicitly proposes a 'Brain Graph Foundation Model' using a diffusion-based pretraining framework",
+          "Aims to learn 'transferable representations' from connectome data",
+          "Evaluated on large-scale neuroimaging datasets with over 25,000 subjects and 60,000 scans"
+        ]
+      }
+    },
+    {
       "arxiv_id": "2602.09793v2",
       "arxiv_id_base": "2602.09793",
       "authors": [
@@ -515,6 +693,129 @@
       }
     },
     {
+      "arxiv_id": "2602.13857v1",
+      "arxiv_id_base": "2602.13857",
+      "authors": [
+        "Weixuan Yuan",
+        "Zengrui Jin",
+        "Yichen Wang",
+        "Donglin Xie",
+        "Ziyi Ye",
+        "Chao Zhang",
+        "Xuesong Chen"
+      ],
+      "categories": [
+        "cs.LG",
+        "eess.SP"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2602.13857v1",
+        "pdf": "https://arxiv.org/pdf/2602.13857v1"
+      },
+      "modalities": [
+        "eeg"
+      ],
+      "published_date": "2026-02-14",
+      "summary": {
+        "arxiv_id_base": "2602.13857",
+        "categories": [
+          "cs.LG",
+          "eess.SP"
+        ],
+        "data_scale": {
+          "channels": 9.0,
+          "datasets": [
+            "SHHS",
+            "WSC",
+            "MrOS",
+            "MESA",
+            "HSP"
+          ],
+          "eeg_hours": 353538.0,
+          "subjects": 30852.0
+        },
+        "detailed_summary": "The paper proposes sleep2vec, a foundation model designed to align nine different nocturnal biosignals (including EEG, ECG, and SpO2) into a shared embedding space. Unlike prior work focusing on reconstruction or limited channel sets, sleep2vec uses a metadata-aware contrastive objective (DASH-InfoNCE) to improve robustness across diverse recording sites and demographics. Evaluation on sleep staging and clinical diagnosis tasks across SHHS and WSC datasets demonstrates that the model outperforms existing foundation models and remains robust to sensor dropout.",
+        "evaluation": {
+          "benchmarks": [
+            "SHHS",
+            "WSC",
+            "APPLES"
+          ],
+          "headline_results": [
+            "Outperforms SleepFM and SleepFounder in cross-cohort sleep staging.",
+            "Maintains high performance despite significant sensor dropout.",
+            "Demonstrates scaling laws regarding modality diversity and model capacity."
+          ],
+          "tasks": [
+            "5-class sleep staging",
+            "Clinical outcome assessment (hypertension, asthma, etc.)",
+            "Demographic prediction"
+          ]
+        },
+        "key_points": [
+          "New EEG foundation model: sleep2vec aligns nine heterogeneous nocturnal biosignals into a unified representation space using a RoFormer backbone.",
+          "Introduces DASH-InfoNCE, which uses age, gender, and site metadata to dynamically weight negatives, reducing overfitting to cohort-specific shortcuts.",
+          "Demonstrates clear scaling laws where increasing modality diversity and model capacity (up to 238M parameters) consistently improves cross-cohort generalization."
+        ],
+        "limitations": [
+          "The Gating Mechanism for feature fusion does not capture higher-order interactions between modalities.",
+          "Scaling effects exhibit diminishing returns as model size increases.",
+          "Performance on some specialized sleep staging tasks still slightly trails the best task-specific non-FM models.",
+          "The DASH-InfoNCE objective relies on the availability of demographic and site metadata during pre-training."
+        ],
+        "method": {
+          "architecture": "Modality-specific MLP tokenizers feeding into a modality-agnostic RoFormer backbone.",
+          "finetuning": "LoRA with a Gating Mechanism for modality feature fusion.",
+          "objective": "DASH-InfoNCE (Demography, Age, Site & History-aware InfoNCE) contrastive loss.",
+          "pretraining": "Cross-modal alignment of 9 biosignals using metadata-weighted negatives."
+        },
+        "notes": "{\"chars\": 91149, \"error\": null, \"pages\": null, \"tool\": \"cached\"};input_mode=fulltext;prompt_tokens=24469",
+        "one_liner": "A multimodal foundation model for nocturnal biosignals that uses metadata-aware contrastive alignment to handle heterogeneous sensor sets and missing modalities.",
+        "open_source": {
+          "code_url": null,
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "new_model",
+        "published_date": "2026-02-14",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [
+            "contrastive"
+          ],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [
+            "time-patch"
+          ],
+          "topology": [
+            "channel-flexible"
+          ]
+        },
+        "title": "sleep2vec: Unified Cross-Modal Alignment for Heterogeneous Nocturnal Biosignals",
+        "unique_contribution": "Introduces DASH-InfoNCE, a contrastive objective that leverages demographic and acquisition metadata to weight negative samples and mitigate cohort-specific shortcuts.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "sleep2vec: Unified Cross-Modal Alignment for Heterogeneous Nocturnal Biosignals",
+      "triage": {
+        "confidence": 1.0,
+        "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
+        "reasons": [
+          "Explicitly describes 'sleep2vec' as a foundation model for nocturnal biosignals",
+          "Pre-trained on a large-scale dataset of 42,249 overnight recordings across nine modalities",
+          "Evaluated on downstream tasks (sleep staging, clinical assessment) and analyzes scaling laws",
+          "Includes EEG as a core modality among the nocturnal biosignals"
+        ]
+      }
+    },
+    {
       "arxiv_id": "2602.16072v2",
       "arxiv_id_base": "2602.16072",
       "authors": [
@@ -545,7 +846,7 @@
       ],
       "published_date": "2026-02-17",
       "summary": null,
-      "summary_failed_reason": "llm_other:InternalServerError",
+      "summary_failed_reason": "llm_invalid_json",
       "title": "Omni-iEEG: A Large-Scale, Comprehensive iEEG Dataset and Benchmark for Epilepsy Research",
       "triage": {
         "confidence": 0.9,
@@ -584,7 +885,7 @@
       ],
       "published_date": "2026-02-18",
       "summary": null,
-      "summary_failed_reason": "llm_invalid_json",
+      "summary_failed_reason": "llm_other:InternalServerError",
       "title": "A Systematic Evaluation of Sample-Level Tokenization Strategies for MEG Foundation Models",
       "triage": {
         "confidence": 1.0,
@@ -839,6 +1140,13 @@
       }
     },
     {
+      "architecture": {
+        "fact_sheet": null,
+        "hf_repo": null,
+        "hfviewer_url": null,
+        "skip_reason": "not_a_model_repo",
+        "status": "skipped"
+      },
       "arxiv_id": "2602.17868v1",
       "arxiv_id_base": "2602.17868",
       "authors": [
@@ -860,8 +1168,83 @@
         "eeg"
       ],
       "published_date": "2026-02-19",
-      "summary": null,
-      "summary_failed_reason": "llm_other:InternalServerError",
+      "summary": {
+        "arxiv_id_base": "2602.17868",
+        "categories": [
+          "cs.LG",
+          "cs.AI"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "CauKer 2M"
+          ],
+          "eeg_hours": null,
+          "subjects": null
+        },
+        "detailed_summary": "The paper proposes MantisV2 and Mantis+, foundation models for time series classification that utilize a Transformer architecture with a specialized tokenization unit. To ensure strictly out-of-distribution zero-shot evaluation and improve robustness, the models are pre-trained on large-scale synthetic data (CauKer 2M) using a contrastive objective. The authors further introduce test-time strategies, including intermediate-layer representation usage and cross-model embedding fusion, to enhance zero-shot feature extraction across UCR, UEA, HAR, and EEG benchmarks.",
+        "evaluation": {
+          "benchmarks": [
+            "UCR",
+            "UEA",
+            "HAR",
+            "EEG"
+          ],
+          "headline_results": [
+            "Closed the gap between frozen and fine-tuned encoders",
+            "Outperformed TS2Vec and T-Loss in zero-shot settings"
+          ],
+          "tasks": [
+            "Zero-shot time series classification"
+          ]
+        },
+        "key_points": [
+          "New EEG and general time series foundation model: MantisV2 serves as a universal feature extractor for classification tasks.",
+          "Methodological novelty: Employs pre-training on synthetic data to eliminate data leakage and introduces test-time self-ensembling and embedding fusion.",
+          "Strong evidence: Achieves state-of-the-art zero-shot performance on UCR, UEA, HAR, and EEG datasets, narrowing the gap to fine-tuned models."
+        ],
+        "limitations": [
+          "Random Crop Resize augmentation perturbs unit measurements, making the model unsuitable for forecasting tasks.",
+          "Performance gap between frozen and fine-tuned encoders still exists, though reduced.",
+          "Multi-channel data is handled by independent encoding and concatenation, which may not capture complex inter-channel dynamics."
+        ],
+        "method": {
+          "architecture": "Transformer-based encoder with a Token Generator Unit (patching signal, first-order differential, and statistics).",
+          "finetuning": "Evaluated primarily in a frozen zero-shot setting, with test-time optimization strategies for feature extraction.",
+          "objective": "Contrastive learning using Random Crop Resize (RCR) augmentation.",
+          "pretraining": "Pre-trained on the CauKer 2M synthetic dataset to ensure zero-shot generalization."
+        },
+        "notes": "{\"chars\": 163148, \"error\": null, \"pages\": 33, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8087;max_tokens=8000",
+        "one_liner": "MantisV2 is a lightweight time series foundation model for zero-shot classification, pre-trained on synthetic data to improve generalization and eliminate data leakage.",
+        "open_source": {
+          "code_url": "https://github.com/Mantis-TS/Mantis",
+          "license": "unknown",
+          "weights_url": "https://huggingface.co/Mantis-TS"
+        },
+        "paper_type": "new_model",
+        "published_date": "2026-02-19",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [
+            "contrastive"
+          ],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [
+            "time-patch"
+          ],
+          "topology": [
+            "topology-agnostic"
+          ]
+        },
+        "title": "MantisV2: Closing the Zero-Shot Gap in Time Series Classification with Synthetic Data and Test-Time Strategies",
+        "unique_contribution": "Introduces a synthetic-data pre-training pipeline and test-time optimization strategies to close the performance gap between frozen and fine-tuned time series encoders.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
       "title": "MantisV2: Closing the Zero-Shot Gap in Time Series Classification with Synthetic Data and Test-Time Strategies",
       "triage": {
         "confidence": 0.9,
@@ -1001,6 +1384,130 @@
       }
     },
     {
+      "arxiv_id": "2602.21522v1",
+      "arxiv_id_base": "2602.21522",
+      "authors": [
+        "Changli Tang",
+        "Shurui Li",
+        "Junliang Wang",
+        "Qinfan Xiao",
+        "Zhonghao Zhai",
+        "Lei Bai",
+        "Yu Qiao",
+        "Bowen Zhou",
+        "Wen Wu",
+        "Yuanning Li",
+        "Chao Zhang"
+      ],
+      "categories": [
+        "q-bio.NC",
+        "cs.AI",
+        "cs.CL"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2602.21522v1",
+        "pdf": "https://arxiv.org/pdf/2602.21522v1"
+      },
+      "modalities": [
+        "eeg",
+        "meg",
+        "fmri"
+      ],
+      "published_date": "2026-02-25",
+      "summary": {
+        "arxiv_id_base": "2602.21522",
+        "categories": [
+          "q-bio.NC",
+          "cs.AI",
+          "cs.CL"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "NSD",
+            "HAD"
+          ],
+          "eeg_hours": null,
+          "subjects": null
+        },
+        "detailed_summary": "The paper proposes NOBEL, a neuro-omni-modal brain-encoding LLM that integrates high-frequency electromagnetic (EEG/MEG) and low-frequency metabolic (fMRI) signals. It employs a unified encoder for EEG/MEG and a novel dual-path strategy for fMRI to align brain activity and external stimuli into a shared token space. Evaluation on datasets like NSD and HAD demonstrates that NOBEL outperforms unimodal baselines through synergistic fusion and enables stimulus-aware decoding of visual semantics.",
+        "evaluation": {
+          "benchmarks": [
+            "NSD",
+            "HAD"
+          ],
+          "headline_results": [
+            "Outperforms unimodal baselines through synergistic fusion of EM and metabolic signals.",
+            "Achieves robust generalist performance across diverse non-invasive modalities."
+          ],
+          "tasks": [
+            "Single-modal brain decoding",
+            "Multi-modal synergistic fusion",
+            "Stimulus-aware decoding"
+          ]
+        },
+        "key_points": [
+          "New omni-modal brain foundation model: NOBEL unifies EEG, MEG, and fMRI signals using an LLM backbone to bridge the gap between electromagnetic and metabolic neural recordings.",
+          "Novel dual-path fMRI encoding: Disentangles static subject-dependent meta-information from dynamic stimulus-evoked features to better capture spatiotemporal fMRI data.",
+          "Synergistic decoding: Demonstrates that fusing multiple modalities yields higher decoding accuracy than unimodal approaches and enables stimulus-aware verification of neural responses."
+        ],
+        "limitations": [
+          "Reliance on pre-existing encoders may inherit individual biases from those models.",
+          "The biological temporal lag between electromagnetic and metabolic signals remains a challenge for alignment.",
+          "The model is limited to non-invasive modalities and does not integrate invasive signals like LFP."
+        ],
+        "method": {
+          "architecture": "BrainOmni encoder for EEG/MEG and a dual-path fMRI encoder (NeuroSTORM for static meta-info and MindEye2 for dynamic features) projecting into an LLM backbone.",
+          "finetuning": "Stimulus-aware decoding and generalist brain decoding tasks.",
+          "objective": "Multi-modal alignment of brain signals and external sensory stimuli into a shared semantic token space.",
+          "pretraining": "Alignment of heterogeneous non-invasive brain signals with sensory stimuli."
+        },
+        "notes": "{\"chars\": 62220, \"error\": null, \"pages\": 14, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8168;max_tokens=8000",
+        "one_liner": "NOBEL is the first omni-modal brain foundation model that unifies EEG, MEG, and fMRI signals within a shared LLM semantic space for unified brain decoding.",
+        "open_source": {
+          "code_url": null,
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "new_model",
+        "published_date": "2026-02-25",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [
+            "latent-tokens"
+          ],
+          "topology": [
+            "topology-agnostic"
+          ]
+        },
+        "title": "One Brain, Omni Modalities: Towards Unified Non-Invasive Brain Decoding with Large Language Models",
+        "unique_contribution": "Introduces the first omni-modal brain foundation model that unifies EEG, MEG, and fMRI signals into a shared LLM embedding space using a novel dual-path fMRI encoding strategy.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "One Brain, Omni Modalities: Towards Unified Non-Invasive Brain Decoding with Large Language Models",
+      "triage": {
+        "confidence": 1.0,
+        "decision": "accept",
+        "modalities": [
+          "eeg",
+          "meg",
+          "fmri"
+        ],
+        "reasons": [
+          "Introduces NOBEL, a neuro-omni-modal brain-encoding LLM that unifies EEG, MEG, and fMRI signals",
+          "Uses an LLM as a universal backbone to create a shared token space for heterogeneous brain signals",
+          "Evaluated as a robust generalist across standard single-modal tasks, indicating a reusable representation"
+        ]
+      }
+    },
+    {
       "arxiv_id": "2602.22555v2",
       "arxiv_id_base": "2602.22555",
       "authors": [
@@ -1021,8 +1528,87 @@
         "eeg"
       ],
       "published_date": "2026-02-26",
-      "summary": null,
-      "summary_failed_reason": "llm_other:InternalServerError",
+      "summary": {
+        "arxiv_id_base": "2602.22555",
+        "categories": [
+          "cs.LG",
+          "cs.AI"
+        ],
+        "data_scale": {
+          "channels": 63.0,
+          "datasets": [
+            "THINGS-EEG",
+            "EEG-ImageNet"
+          ],
+          "eeg_hours": 2000.0,
+          "subjects": 10.0
+        },
+        "detailed_summary": "AVDE proposes a two-stage pipeline for visual decoding from EEG signals, replacing complex multi-stage diffusion models with a streamlined autoregressive transformer. It utilizes the pre-trained LaBraM model fine-tuned via contrastive learning for robust EEG feature extraction and a 'next-scale prediction' strategy to progressively generate image tokens from coarse to fine. Experiments on the THINGS-EEG and EEG-ImageNet datasets demonstrate state-of-the-art performance in image retrieval and reconstruction while reducing parameter count by 90% compared to diffusion-based baselines.",
+        "evaluation": {
+          "benchmarks": [
+            "THINGS-EEG",
+            "EEG-ImageNet"
+          ],
+          "headline_results": [
+            "Within-subject Top-1 retrieval accuracy: 0.300",
+            "Cross-subject Top-1 retrieval accuracy: 0.143",
+            "90% reduction in parameters compared to diffusion-based models"
+          ],
+          "tasks": [
+            "Image retrieval",
+            "Image reconstruction"
+          ]
+        },
+        "key_points": [
+          "New EEG visual decoding method: AVDE uses a pre-trained LaBraM encoder and an autoregressive transformer to reconstruct images from EEG signals.",
+          "Method novelty: Employs a 'next-scale prediction' strategy with VQ-VAE tokens, mirroring the hierarchical nature of human visual perception.",
+          "Evidence: Achieves SOTA in image retrieval (0.300 Top-1 within-subject) and reconstruction on THINGS-EEG while using only 10% of the parameters of diffusion-based baselines."
+        ],
+        "limitations": [
+          "Reliance on pre-trained VQ-VAE and CLIP models for image tokenization and alignment.",
+          "Significant performance drop in cross-subject settings compared to within-subject results.",
+          "Evaluation is limited to a small number of subjects (10) in the THINGS-EEG dataset.",
+          "Dependence on the quality and generalizability of the pre-trained LaBraM foundation model."
+        ],
+        "method": {
+          "architecture": "LaBraM EEG encoder (temporal patching, 1D conv, Transformer) combined with a VQ-VAE and an Autoregressive Transformer for next-scale prediction.",
+          "finetuning": "Contrastive fine-tuning of the LaBraM encoder and supervised training of the VAR transformer.",
+          "objective": "Contrastive learning for EEG-CLIP alignment and next-scale token prediction for image generation.",
+          "pretraining": "Leverages LaBraM, a foundation model pre-trained on over 2000 hours of EEG data."
+        },
+        "notes": "{\"chars\": 59518, \"error\": null, \"pages\": 23, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8218;max_tokens=8000",
+        "one_liner": "A lightweight autoregressive framework for EEG-to-image visual decoding that leverages a pre-trained EEG foundation model and a next-scale prediction strategy.",
+        "open_source": {
+          "code_url": "https://github.com/ddicee/avde",
+          "license": "unknown",
+          "weights_url": null
+        },
+        "paper_type": "method",
+        "published_date": "2026-02-26",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [
+            "autoregressive",
+            "contrastive"
+          ],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [
+            "time-patch",
+            "discrete-tokens"
+          ],
+          "topology": [
+            "fixed-montage"
+          ]
+        },
+        "title": "Autoregressive Visual Decoding from EEG Signals",
+        "unique_contribution": "Introduces a hierarchical 'next-scale prediction' autoregressive framework that leverages a pre-trained EEG foundation model to efficiently decode visual information from EEG signals.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
       "title": "Autoregressive Visual Decoding from EEG Signals",
       "triage": {
         "confidence": 1.0,
@@ -1307,8 +1893,86 @@
         "fmri"
       ],
       "published_date": "2026-02-28",
-      "summary": null,
-      "summary_failed_reason": "llm_other:InternalServerError",
+      "summary": {
+        "arxiv_id_base": "2603.00786",
+        "categories": [
+          "cs.LG"
+        ],
+        "data_scale": {
+          "channels": 1024.0,
+          "datasets": [
+            "HCP-YA",
+            "HCP-Aging",
+            "HCP-Development",
+            "ABCD",
+            "ADNI"
+          ],
+          "eeg_hours": null,
+          "subjects": 5582.0
+        },
+        "detailed_summary": "The paper proposes BrainInterNet, a self-supervised framework for rs-fMRI representation learning consisting of a transformer encoder and a cross-attention-only decoder. Unlike standard masked autoencoders, it employs network-guided masking that selectively removes predefined functional networks (Yeo networks), forcing the model to reconstruct them from the remaining brain context. The model was pretrained on 3,087 multi-cohort fMRI recordings and evaluated on the ADNI dataset, demonstrating superior performance in Alzheimer's spectrum classification and providing a mechanism to quantify inter-network predictability.",
+        "evaluation": {
+          "benchmarks": [
+            "ADNI"
+          ],
+          "headline_results": [
+            "Balanced Accuracy: 77.53%",
+            "F1 Score: 77.55%",
+            "AUC: 0.850"
+          ],
+          "tasks": [
+            "3-way Alzheimer's spectrum classification",
+            "Longitudinal disease severity tracking"
+          ]
+        },
+        "key_points": [
+          "New fMRI foundation model: BrainInterNet uses network-aware masked reconstruction to learn representations of large-scale brain organization.",
+          "Method novelty: Employs structured masking of Yeo functional networks and a cross-attention-only decoder to provide intrinsic interpretability of inter-network dependencies.",
+          "Evidence: Achieves 77.53% balanced accuracy on 3-way Alzheimer's classification (CN/MCI/AD) and tracks disease progression via encoder embedding norms."
+        ],
+        "limitations": [
+          "Focuses primarily on Alzheimer's disease as the primary application.",
+          "Does not comprehensively compare findings with traditional connectivity measures.",
+          "Relies on predefined functional network priors (Yeo networks).",
+          "Does not explicitly address the role of directionality in network interactions."
+        ],
+        "method": {
+          "architecture": "Transformer encoder with a cross-attention-only decoder (based on CrossMAE)",
+          "finetuning": "Finetuned with a shallow MLP for downstream classification tasks",
+          "objective": "Self-supervised masked reconstruction using network-guided masking of Yeo functional networks",
+          "pretraining": "Pretrained on 3,087 recordings from multiple cohorts"
+        },
+        "notes": "{\"chars\": 28635, \"error\": null, \"pages\": 10, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8095;max_tokens=8000",
+        "one_liner": "A network-aware self-supervised fMRI foundation model that uses structured masking and cross-attention to learn interpretable inter-network dependencies.",
+        "open_source": {
+          "code_url": "https://github.com/su-karanps/BrainInterNet",
+          "license": "unknown",
+          "weights_url": null
+        },
+        "paper_type": "new_model",
+        "published_date": "2026-02-28",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [
+            "masked-reconstruction"
+          ],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [
+            "time-patch"
+          ],
+          "topology": [
+            "fixed-montage"
+          ]
+        },
+        "title": "Interpretable Cross-Network Attention for Resting-State fMRI Representation Learning",
+        "unique_contribution": "Introduces network-guided masking and a cross-attention decoder to explicitly model and quantify inter-network dependencies in rs-fMRI.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
       "title": "Interpretable Cross-Network Attention for Resting-State fMRI Representation Learning",
       "triage": {
         "confidence": 0.9,
@@ -1448,15 +2112,15 @@
     }
   ],
   "stats": {
-    "accepted": 16,
+    "accepted": 19,
     "candidates": 96,
-    "summarized": 10
+    "summarized": 17
   },
   "top_picks": [
     "2603.16880",
     "2603.13272",
     "2603.02268",
     "2602.23410",
-    "2602.18478"
+    "2602.22555"
   ]
 }

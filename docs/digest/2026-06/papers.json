@@ -728,7 +728,7 @@
       ],
       "published_date": "2026-06-09",
       "summary": null,
-      "summary_failed_reason": "llm_other:InternalServerError",
+      "summary_failed_reason": "llm_invalid_json",
       "title": "Machine Learning Methods for Studying Latent Neural Activity Dynamics",
       "triage": {
         "confidence": 1.0,
@@ -1031,8 +1031,73 @@
         "spikes"
       ],
       "published_date": "2026-06-12",
-      "summary": null,
-      "summary_failed_reason": "llm_invalid_json",
+      "summary": {
+        "arxiv_id_base": "2606.14866",
+        "categories": [
+          "cs.NE"
+        ],
+        "data_scale": {
+          "channels": 96.0,
+          "datasets": [
+            "Non-human primate reaching dataset"
+          ],
+          "eeg_hours": null,
+          "subjects": 1.0
+        },
+        "detailed_summary": "The paper proposes Membrane Potential Alignment (MPA), a test-time adaptation (TTA) framework for spiking neural networks (SNNs) designed to handle day-to-day neural signal shifts in intracortical brain-computer interfaces. MPA realigns a pretrained decoder to shifted recordings by minimizing the KL divergence between the membrane potential distributions of the source and target sessions, using Low-Rank Adaptation (LoRA) to update fewer than 9% of the model parameters. Evaluation on a non-human primate reaching dataset demonstrates that MPA achieves decoding performance competitive with the state-of-the-art NoMAD method while utilizing a simpler architecture and operating at a finer temporal resolution (4 ms vs. 20 ms).",
+        "evaluation": {
+          "benchmarks": [
+            "NoMAD",
+            "LFADS",
+            "Non-adaptive SNN"
+          ],
+          "headline_results": [
+            "Mean R2 increased from 0.09 (non-adaptive) to 0.33 (MPA)",
+            "Performance competitive with NoMAD at 4ms temporal resolution"
+          ],
+          "tasks": [
+            "Continuous hand velocity prediction"
+          ]
+        },
+        "key_points": [
+          "New method for spiking neural network adaptation: MPA aligns membrane potential distributions via KL divergence to handle day-to-day signal shifts in iBCIs.",
+          "Parameter-efficient tuning: Employs LoRA on the first hidden layer to adapt <9% of parameters, reducing computational overhead for implantable hardware.",
+          "Competitive performance: Achieves R2 scores comparable to NoMAD on NHP reaching tasks with 5x finer temporal resolution (4ms vs 20ms)."
+        ],
+        "limitations": [
+          "Performance degrades when source and target sessions have low representational similarity",
+          "Evaluated on a single non-human primate subject",
+          "Requires a pretrained source session to serve as a reference distribution"
+        ],
+        "method": {
+          "architecture": "SNN with Leaky Integrate-and-Fire (LIF) neurons and soft reset",
+          "finetuning": "Test-time adaptation using Low-Rank Adaptation (LoRA) on the first hidden layer",
+          "objective": "KL divergence between multivariate Gaussian distributions of membrane potentials",
+          "pretraining": "Supervised pretraining on Day 0 data"
+        },
+        "notes": "{\"chars\": 30768, \"error\": null, \"pages\": 12, \"tool\": \"pymupdf\"};input_mode=fulltext;prompt_tokens=7986",
+        "one_liner": "A parameter-efficient test-time adaptation method for spiking neural network decoders that aligns membrane potential distributions to mitigate cross-session neural drift.",
+        "open_source": {
+          "code_url": null,
+          "license": "To be open-sourced after acceptance",
+          "weights_url": null
+        },
+        "paper_type": "method",
+        "published_date": "2026-06-12",
+        "tags": {
+          "backbone": [],
+          "objective": [],
+          "paper_type": [
+            "post-training"
+          ],
+          "tokenization": [],
+          "topology": []
+        },
+        "title": "Test-Time Adaptation of Spiking Neural Networks for Intracortical Neural Decoding using Membrane Potential Alignment",
+        "unique_contribution": "Introduces Membrane Potential Alignment (MPA) using LoRA to enable energy-efficient, unsupervised test-time adaptation of SNN decoders by matching internal membrane potential distributions.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
       "title": "Test-Time Adaptation of Spiking Neural Networks for Intracortical Neural Decoding using Membrane Potential Alignment",
       "triage": {
         "confidence": 0.9,
@@ -2253,7 +2318,7 @@
   "stats": {
     "accepted": 22,
     "candidates": 119,
-    "summarized": 18
+    "summarized": 19
   },
   "top_picks": [
     "2606.30319",

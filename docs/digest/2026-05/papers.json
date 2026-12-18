@@ -393,7 +393,7 @@
       ],
       "published_date": "2026-05-05",
       "summary": null,
-      "summary_failed_reason": "llm_invalid_json",
+      "summary_failed_reason": "llm_other:InternalServerError",
       "title": "A foundation model of vision, audition, and language for in-silico neuroscience",
       "triage": {
         "confidence": 1.0,
@@ -428,8 +428,82 @@
         "fmri"
       ],
       "published_date": "2026-05-08",
-      "summary": null,
-      "summary_failed_reason": "llm_other:InternalServerError",
+      "summary": {
+        "arxiv_id_base": "2605.16351",
+        "categories": [
+          "cs.LG",
+          "cs.AI"
+        ],
+        "data_scale": {
+          "channels": 360.0,
+          "datasets": [
+            "HCP motor fMRI",
+            "HCP resting-state fMRI",
+            "Weather-5K"
+          ],
+          "eeg_hours": null,
+          "subjects": null
+        },
+        "detailed_summary": "The paper proposes Physically-Anchored Latent-timescale Mamba (PALM) to address 'memory-timescale misalignment' in selective state-space models (SSMs), where the physical timescale is unidentifiable because memory depends only on the product of the step delta and state matrix A. PALM disentangles these factors by anchoring delta to spectrum-estimated knee frequencies via a SpectralHyperNet and anchoring A to a physical memory range using a coupling penalty. The model was evaluated on fMRI and weather data, demonstrating superior representation stability under context truncation and better zero-shot transfer to unseen weather stations compared to Mamba2 and Transformers.",
+        "evaluation": {
+          "benchmarks": [
+            "HCP fMRI",
+            "Weather-5K"
+          ],
+          "headline_results": [
+            "11% higher CKA similarity than Mamba2 under context truncation",
+            "15.2% lower error than best baseline on Weather-5K OOD stations"
+          ],
+          "tasks": [
+            "Motor decoding",
+            "Brain-state shift analysis",
+            "OOD weather forecasting"
+          ]
+        },
+        "key_points": [
+          "New fMRI foundation model backbone: PALM anchors latent timescales to physical units to ensure stable representations across different acquisition conditions.",
+          "Method novelty: Uses a SpectralHyperNet to calibrate delta based on signal knee frequencies and a coupling penalty to anchor A, disentangling the two.",
+          "Evidence: Retains 11% higher representation similarity than Mamba2 under fMRI context truncation and reduces weather forecasting error by 15.2% on unseen stations."
+        ],
+        "limitations": [
+          "Requires spectral estimation of the input signal for delta calibration.",
+          "Performance gains are tied to the presence of distinct physical timescales in the data.",
+          "The coupling penalty is a soft constraint that may require hyperparameter tuning.",
+          "Evaluation is limited to two specific domains (fMRI and Weather)."
+        ],
+        "method": {
+          "architecture": "Multi-scale SSM blocks extending Mamba-2 SSD with cross-scale attention",
+          "finetuning": "Task-specific heads for motor decoding and weather forecasting",
+          "objective": "Supervised classification and forecasting",
+          "pretraining": "SpectralHyperNet for delta calibration and coupling penalty for A anchoring"
+        },
+        "notes": "{\"chars\": 87427, \"error\": null, \"pages\": 29, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8168;max_tokens=8000",
+        "one_liner": "A Mamba-based architecture that anchors latent timescales to physical units to prevent representation degradation under distribution shift.",
+        "open_source": {
+          "code_url": null,
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "new_model",
+        "published_date": "2026-05-08",
+        "tags": {
+          "backbone": [
+            "mamba-ssm"
+          ],
+          "objective": [],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [],
+          "topology": [
+            "topology-agnostic"
+          ]
+        },
+        "title": "PALM: Physically-Anchored Latent-timescale Mamba for Stable Representations under Distribution Shift",
+        "unique_contribution": "Introduces dual physical anchoring of the step delta and state matrix A in selective SSMs to ensure latent memory timescales remain referenced to physical units across distribution shifts.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
       "title": "PALM: Physically-Anchored Latent-timescale Mamba for Stable Representations under Distribution Shift",
       "triage": {
         "confidence": 1.0,
@@ -3635,7 +3709,7 @@
       ],
       "published_date": "2026-05-28",
       "summary": null,
-      "summary_failed_reason": "llm_other:InternalServerError",
+      "summary_failed_reason": "llm_invalid_json",
       "title": "Mind-Omni: A Unified Multi-Task Framework for Brain-Vision-Language Modeling via Discrete Diffusion",
       "triage": {
         "confidence": 0.9,
@@ -4112,7 +4186,7 @@
   "stats": {
     "accepted": 38,
     "candidates": 166,
-    "summarized": 34
+    "summarized": 35
   },
   "top_picks": [
     "2606.04010",

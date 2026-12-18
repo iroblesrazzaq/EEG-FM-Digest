@@ -3,6 +3,333 @@
   "month": "2025-11",
   "papers": [
     {
+      "arxiv_id": "2511.00443v1",
+      "arxiv_id_base": "2511.00443",
+      "authors": [
+        "Ruthwik Reddy Doodipala",
+        "Pankaj Pandey",
+        "Carolina Torres Rojas",
+        "Manob Jyoti Saikia",
+        "Ranganatha Sitaram"
+      ],
+      "categories": [
+        "cs.LG",
+        "cs.AI",
+        "cs.CV"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2511.00443v1",
+        "pdf": "https://arxiv.org/pdf/2511.00443v1"
+      },
+      "modalities": [
+        "fmri"
+      ],
+      "published_date": "2025-11-01",
+      "summary": {
+        "arxiv_id_base": "2511.00443",
+        "categories": [
+          "cs.LG",
+          "cs.AI",
+          "cs.CV"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "ADHD-200"
+          ],
+          "eeg_hours": null,
+          "subjects": 973.0
+        },
+        "detailed_summary": "The paper introduces a region-aware reconstruction strategy for pre-training fMRI foundation models, replacing random masking with ROI-guided masking based on the AAL3 atlas. By selectively masking semantically coherent brain regions in full 4D fMRI volumes, the model is encouraged to learn more functionally relevant spatiotemporal representations. Using the ADHD-200 dataset, the authors demonstrate a 4.23% increase in classification accuracy for ADHD detection compared to random masking, with the cerebellum and limbic regions proving most critical for performance.",
+        "evaluation": {
+          "benchmarks": [
+            "ADHD-200"
+          ],
+          "headline_results": [
+            "Achieved 68.08% ACC and 0.752 AUCROC with limbic masking vs 63.82% ACC and 0.680 AUCROC with random masking"
+          ],
+          "tasks": [
+            "ADHD vs. Healthy Control Classification"
+          ]
+        },
+        "key_points": [
+          "New fMRI foundation model pre-training method: utilizes AAL3 atlas-based ROI masking instead of random masking to reconstruct 4D brain volumes.",
+          "Demonstrates a 4.23% accuracy boost in ADHD classification on the ADHD-200 dataset compared to random tube masking.",
+          "Identifies the cerebellum and limbic regions as the most significant contributors to reconstruction fidelity and model performance."
+        ],
+        "limitations": [
+          "Evaluation is limited to a single dataset (ADHD-200).",
+          "Uses a generic MSE reconstruction loss rather than a region-aware loss function.",
+          "Needs validation across a wider variety of downstream neuroimaging tasks.",
+          "Lacks exploration of adaptive, data-driven masking strategies."
+        ],
+        "method": {
+          "architecture": "NeuroSTORM (Shifted-Window Mamba backbone)",
+          "finetuning": "Frozen encoder with a lightweight linear output head for ADHD classification",
+          "objective": "Masked voxel reconstruction using Mean Squared Error (MSE) loss",
+          "pretraining": "Self-supervised pre-training using ROI-guided masking based on the AAL3 atlas on 4D fMRI volumes"
+        },
+        "notes": "{\"chars\": 24833, \"error\": null, \"pages\": 7, \"tool\": \"pymupdf\"};input_mode=fulltext;prompt_tokens=7858",
+        "one_liner": "Proposes an ROI-guided masking strategy using the AAL3 atlas for self-supervised pre-training of fMRI foundation models to improve downstream classification.",
+        "open_source": {
+          "code_url": null,
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "method",
+        "published_date": "2025-11-01",
+        "tags": {
+          "backbone": [
+            "mamba-ssm"
+          ],
+          "objective": [
+            "masked-reconstruction"
+          ],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [],
+          "topology": [
+            "topology-agnostic"
+          ]
+        },
+        "title": "Region-Aware Reconstruction Strategy for Pre-training fMRI Foundation Model",
+        "unique_contribution": "Introduces an anatomical ROI-guided masking strategy for 4D fMRI reconstruction pre-training to enhance the discriminative power and interpretability of learned representations.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "Region-Aware Reconstruction Strategy for Pre-training fMRI Foundation Model",
+      "triage": {
+        "confidence": 1.0,
+        "decision": "accept",
+        "modalities": [
+          "fmri"
+        ],
+        "reasons": [
+          "Explicitly aims to pretrain a foundation model for resting-state fMRI",
+          "Uses self-supervised reconstruction-based objectives for generalizable representations",
+          "Evaluates the pretrained model on a downstream classification task (ADHD)",
+          "Discusses scaling and extending the approach to additional neuroimaging datasets"
+        ]
+      }
+    },
+    {
+      "arxiv_id": "2511.01334v1",
+      "arxiv_id_base": "2511.01334",
+      "authors": [
+        "Ling Niu",
+        "Xiaoji Zheng",
+        "Han Wang",
+        "Chen Zheng",
+        "Ziyuan Yang",
+        "Bokui Chen",
+        "Jiangtao Gong"
+      ],
+      "categories": [
+        "cs.RO",
+        "cs.AI",
+        "cs.HC"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2511.01334v1",
+        "pdf": "https://arxiv.org/pdf/2511.01334v1"
+      },
+      "modalities": [
+        "eeg"
+      ],
+      "published_date": "2025-11-03",
+      "summary": {
+        "arxiv_id_base": "2511.01334",
+        "categories": [
+          "cs.RO",
+          "cs.AI",
+          "cs.HC"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "Self-collected cognitive dataset",
+            "Bench2Drive"
+          ],
+          "eeg_hours": null,
+          "subjects": 20.0
+        },
+        "detailed_summary": "The paper proposes E3AD, a framework that integrates human driving cognition into end-to-end autonomous driving models. It first trains a 'Driving-Thinking Model' using a CLIP-style contrastive objective to align visual features from video with cognitive embeddings from the LaBraM EEG foundation model. This pretrained visual-cognitive module is then integrated into various E2E-AD baselines, showing improved planning performance in both open-loop and closed-loop evaluations on public datasets.",
+        "evaluation": {
+          "benchmarks": [
+            "Bench2Drive"
+          ],
+          "headline_results": [
+            "Reduced L2 error and collision rates across multiple baselines including UniAD, VAD, GenAD, and LAW"
+          ],
+          "tasks": [
+            "Open-loop planning",
+            "Closed-loop planning"
+          ]
+        },
+        "key_points": [
+          "New EEG-augmented method: Enhances end-to-end autonomous driving planning by aligning visual features with human cognitive states extracted from a general EEG large model.",
+          "Two-stage training: Uses a contrastive learning stage to train a 'Driving-Thinking' visual model supervised by LaBraM EEG embeddings, followed by integration into E2E-AD frameworks.",
+          "Performance gains: Demonstrates significant improvements in L2 error and collision rates across multiple baselines (e.g., UniAD, VAD) in open-loop and closed-loop tests."
+        ],
+        "limitations": [
+          "Small scale of the self-collected cognitive dataset (20 subjects).",
+          "Dependence on the quality and generality of the pretrained LaBraM model.",
+          "The Driving-Thinking model is frozen during the second stage, potentially limiting joint optimization.",
+          "Evaluation is limited to a fixed route for the cognitive data collection."
+        ],
+        "method": {
+          "architecture": "Video Swin Transformer (visual), LaBraM (EEG), MLP adapters",
+          "finetuning": "Integrated into E2E-AD baselines and trained on driving datasets",
+          "objective": "CLIP-style contrastive learning for the Driving-Thinking model; standard E2E-AD objectives for the second stage",
+          "pretraining": "LaBraM is a pretrained EEG FM; Driving-Thinking model is pretrained on a custom video-EEG dataset"
+        },
+        "notes": "{\"chars\": 76138, \"error\": null, \"pages\": 24, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8231;max_tokens=8000",
+        "one_liner": "A paradigm that enhances end-to-end autonomous driving planning by using contrastive learning between visual features and a pretrained EEG foundation model to capture human driving cognition.",
+        "open_source": {
+          "code_url": "https://github.com/AIR-DISCOVER/E-cubed-AD",
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "method",
+        "published_date": "2025-11-03",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [
+            "contrastive"
+          ],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [],
+          "topology": []
+        },
+        "title": "Embodied Cognition Augmented End2End Autonomous Driving",
+        "unique_contribution": "First work to integrate human driving cognition via a pretrained EEG foundation model to improve end-to-end autonomous driving planning.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "Embodied Cognition Augmented End2End Autonomous Driving",
+      "triage": {
+        "confidence": 0.9,
+        "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
+        "reasons": [
+          "Uses a 'general EEG large model' as a core component for comparative learning",
+          "Integrates human driving cognition via EEG data to enhance autonomous driving planning",
+          "Frames the approach as leveraging a large-scale pretrained model for brain activity"
+        ]
+      }
+    },
+    {
+      "arxiv_id": "2601.06028v1",
+      "arxiv_id_base": "2601.06028",
+      "authors": [
+        "Mohammadreza Behboodi",
+        "Eli Kinney-Lang",
+        "Ali Etemad",
+        "Adam Kirton",
+        "Hatem Abou-Zeid"
+      ],
+      "categories": [
+        "cs.HC",
+        "cs.LG"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2601.06028v1",
+        "pdf": "https://arxiv.org/pdf/2601.06028v1"
+      },
+      "modalities": [
+        "eeg"
+      ],
+      "published_date": "2025-11-04",
+      "summary": {
+        "arxiv_id_base": "2601.06028",
+        "categories": [
+          "cs.HC",
+          "cs.LG"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "Fast-Stim",
+            "Group-Mod"
+          ],
+          "eeg_hours": null,
+          "subjects": 29.0
+        },
+        "detailed_summary": "The paper proposes using a frozen EEG foundation model (FM) pre-trained on diverse adult EEG data to eliminate the need for lengthy subject-specific calibration in code-modulated Visual Evoked Potential (c-VEP) BCIs. By training only a lightweight classification head on data from other subjects, the authors create a plug-and-play system. Evaluation on the Fast-Stim and Group-Mod datasets demonstrates that the calibration-free approach can be competitive with full calibration, and limited calibration (using only 20% of data) can nearly match full-calibration performance.",
+        "evaluation": {
+          "benchmarks": [
+            "Fast-Stim",
+            "Group-Mod"
+          ],
+          "headline_results": [
+            "Calibration-free accuracy of 71.8% on Fast-Stim (excluding outlier).",
+            "Limited calibration (20% data) achieved 92% accuracy on Group-Mod."
+          ],
+          "tasks": [
+            "c-VEP code classification"
+          ]
+        },
+        "key_points": [
+          "Application of EEG foundation models: Uses a frozen FM encoder to remove the need for subject-specific calibration in c-VEP BCIs.",
+          "Calibration-free performance: Achieved ~71.8% accuracy on two datasets without any subject-specific training data.",
+          "Limited calibration efficiency: Using only 20% of calibration data (approx. 43s) yielded 92% accuracy on the Group-Mod dataset."
+        ],
+        "limitations": [
+          "Calibration-free performance is lower than full calibration on some datasets.",
+          "Presence of outlier subjects significantly affects mean accuracy.",
+          "Performance depends on the quality and diversity of the pre-training data of the FM."
+        ],
+        "method": {
+          "architecture": "Frozen EEG foundation model encoder with a lightweight classification head.",
+          "finetuning": "Training only the classification head using either other-subject data (calibration-free) or a small subset of subject-specific data (limited calibration).",
+          "objective": "Classification of c-VEP codes.",
+          "pretraining": "Pre-trained on large-scale adult EEG datasets from other BCI paradigms."
+        },
+        "notes": "{\"chars\": 39657, \"error\": null, \"pages\": 8, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8226;max_tokens=8000",
+        "one_liner": "Uses a pre-trained EEG foundation model as a frozen encoder to enable calibration-free or limited-calibration c-VEP BCIs.",
+        "open_source": {
+          "code_url": null,
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "application",
+        "published_date": "2025-11-04",
+        "tags": {
+          "backbone": [],
+          "objective": [],
+          "paper_type": [
+            "post-training"
+          ],
+          "tokenization": [],
+          "topology": []
+        },
+        "title": "Leveraging Foundation Models for Calibration-Free c-VEP BCIs",
+        "unique_contribution": "First demonstration of using a foundation model to enable calibration-free c-VEP BCIs while maintaining competitive accuracy.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "Leveraging Foundation Models for Calibration-Free c-VEP BCIs",
+      "triage": {
+        "confidence": 0.9,
+        "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
+        "reasons": [
+          "The paper explicitly uses a Foundation Model (FM) to eliminate calibration in c-VEP BCIs",
+          "The approach involves training a classification head on data from other subjects, indicating transfer of a pretrained representation",
+          "The model is evaluated on EEG-based c-VEP datasets across multiple subjects"
+        ]
+      }
+    },
+    {
       "arxiv_id": "2511.13733v1",
       "arxiv_id_base": "2511.13733",
       "authors": [
@@ -21,6 +348,9 @@
         "abs": "http://arxiv.org/abs/2511.13733v1",
         "pdf": "https://arxiv.org/pdf/2511.13733v1"
       },
+      "modalities": [
+        "eeg"
+      ],
       "published_date": "2025-11-05",
       "summary": {
         "arxiv_id_base": "2511.13733",
@@ -127,130 +457,20 @@
       "summary_failed_reason": null,
       "title": "THD-BAR: Topology Hierarchical Derived Brain Autoregressive Modeling for EEG Generic Representations",
       "triage": {
-        "confidence": 0.95,
+        "confidence": 1.0,
         "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
         "reasons": [
-          "proposes large-scale pre-trained EEG model",
-          "introduces novel autoregressive framework for EEG generic representations",
-          "demonstrates extensive validation on multiple downstream tasks"
+          "Proposes a large-scale pre-trained model (THD-BAR) for learning universal EEG representations",
+          "Utilizes large-scale pre-training on 17 datasets for generic representations",
+          "Evaluates generalization across 10 downstream datasets and 5 distinct tasks"
         ]
       }
     },
     {
-      "arxiv_id": "2511.05863v2",
-      "arxiv_id_base": "2511.05863",
-      "authors": [
-        "Yuning Chen",
-        "Sha Zhao",
-        "Shijian Li",
-        "Gang Pan"
-      ],
-      "categories": [
-        "cs.LG",
-        "cs.AI"
-      ],
-      "links": {
-        "abs": "http://arxiv.org/abs/2511.05863v2",
-        "pdf": "https://arxiv.org/pdf/2511.05863v2"
-      },
-      "published_date": "2025-11-08",
-      "summary": {
-        "arxiv_id_base": "2511.05863",
-        "categories": [
-          "cs.LG",
-          "cs.AI"
-        ],
-        "data_scale": {
-          "channels": null,
-          "datasets": [
-            "DEAP",
-            "SEED",
-            "SEED-IV",
-            "MAHNOB-HCI",
-            "AMIGOS",
-            "MPED",
-            "BP4D",
-            "KMU-IEMOCAP"
-          ],
-          "eeg_hours": null,
-          "subjects": 293.0
-        },
-        "detailed_summary": "EMOD addresses the challenge of generalizing EEG-based emotion recognition across heterogeneous datasets by proposing a unified pretraining framework. The key innovation is projecting diverse emotion labels (discrete and continuous) into a shared Valence-Arousal space and using soft-weighted supervised contrastive learning to encourage emotionally similar samples to cluster in the latent space. To handle varying EEG formats, EMOD employs a flexible backbone with a Triple-Domain Encoder (temporal, spectral, spatial) followed by a Spatial-Temporal Transformer. The model is pretrained on 8 public EEG datasets and evaluated on 3 benchmark datasets, achieving state-of-the-art performance while using significantly fewer parameters than existing foundation models.",
-        "evaluation": {
-          "benchmarks": [
-            "FACED",
-            "SEED-V",
-            "SEED"
-          ],
-          "headline_results": [
-            "Achieves state-of-the-art performance on three benchmark datasets with BACC, Kappa, and WF1 metrics"
-          ],
-          "tasks": [
-            "emotion recognition"
-          ]
-        },
-        "key_points": [
-          "New EEG foundation model: EMOD learns generalizable and emotion-aware representations from heterogeneous datasets using V-A guided contrastive learning.",
-          "Unified emotion representation: Projects discrete and continuous emotion labels into shared V-A space with soft-weighted contrastive loss for semantic alignment.",
-          "Flexible architecture: Triple-Domain Encoder with Spatial-Temporal Transformer captures temporal, spectral, and spatial features across diverse EEG formats."
-        ],
-        "limitations": [
-          "Requires V-A mapping for datasets with discrete emotion labels",
-          "Performance depends on quality of V-A space construction",
-          "Limited to emotion recognition tasks, not general EEG applications",
-          "Pretraining requires multiple heterogeneous datasets",
-          "May not generalize to EEG datasets with very different acquisition protocols"
-        ],
-        "method": {
-          "architecture": "Triple-Domain Encoder (temporal, spectral, spatial) + Spatial-Temporal Transformer with relative temporal encoding",
-          "finetuning": "Fine-tuned on specific emotion recognition tasks with task-specific heads",
-          "objective": "V-A guided soft-weighted supervised contrastive learning",
-          "pretraining": "Pretrained on 8 public EEG datasets with diverse emotion annotation schemes"
-        },
-        "notes": "{\"chars\": 44515, \"error\": null, \"pages\": 9, \"tool\": \"pypdf\"};input_mode=fulltext;prompt_tokens=12675",
-        "one_liner": "EMOD is a unified EEG emotion representation framework that leverages V-A guided contrastive learning to achieve state-of-the-art performance across heterogeneous datasets.",
-        "open_source": {
-          "code_url": "https://github.com/cyn4396/EMOD",
-          "license": null,
-          "weights_url": null
-        },
-        "paper_type": "new_model",
-        "published_date": "2025-11-08",
-        "tags": {
-          "backbone": [
-            "transformer"
-          ],
-          "objective": [
-            "contrastive"
-          ],
-          "paper_type": [
-            "new-model"
-          ],
-          "tokenization": [
-            "time-patch"
-          ],
-          "topology": [
-            "channel-flexible"
-          ]
-        },
-        "title": "EMOD: A Unified EEG Emotion Representation Framework Leveraging V-A Guided Contrastive Learning",
-        "unique_contribution": "EMOD is the first framework to unify heterogeneous EEG emotion datasets through V-A guided contrastive learning, enabling semantically aligned representation learning across datasets with different annotation schemes and formats.",
-        "used_fulltext": true
-      },
-      "summary_failed_reason": null,
-      "title": "EMOD: A Unified EEG Emotion Representation Framework Leveraging V-A Guided Contrastive Learning",
-      "triage": {
-        "confidence": 0.9,
-        "decision": "accept",
-        "reasons": [
-          "proposes EMOD, a unified EEG emotion representation framework",
-          "uses V-A guided contrastive learning for transferable representations",
-          "pretrained on 8 public EEG datasets for broad generalization"
-        ]
-      }
-    },
-    {
-      "arxiv_id": "2511.08444v1",
+      "arxiv_id": "2511.08444v2",
       "arxiv_id_base": "2511.08444",
       "authors": [
         "Xiang Li",
@@ -261,9 +481,12 @@
         "cs.LG"
       ],
       "links": {
-        "abs": "http://arxiv.org/abs/2511.08444v1",
-        "pdf": "https://arxiv.org/pdf/2511.08444v1"
+        "abs": "http://arxiv.org/abs/2511.08444v2",
+        "pdf": "https://arxiv.org/pdf/2511.08444v2"
       },
+      "modalities": [
+        "eeg"
+      ],
       "published_date": "2025-11-11",
       "summary": {
         "arxiv_id_base": "2511.08444",
@@ -347,17 +570,20 @@
       "summary_failed_reason": null,
       "title": "One Model for All: Universal Pre-training for EEG based Emotion Recognition across Heterogeneous Datasets and Paradigms",
       "triage": {
-        "confidence": 0.95,
+        "confidence": 0.9,
         "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
         "reasons": [
-          "proposes universal pre-training framework for EEG",
-          "explicitly frames as foundation-model-style pretraining",
-          "demonstrates cross-dataset transfer and broad applicability"
+          "Proposes a 'universal pre-training framework' designed for EEG analysis across disparate datasets and paradigms",
+          "Uses self-supervised contrastive learning to create a reusable representation via a Unified Channel Schema",
+          "Demonstrates cross-dataset transfer to unseen datasets, aligning with FM goals of broad transferability"
         ]
       }
     },
     {
-      "arxiv_id": "2511.08861v1",
+      "arxiv_id": "2511.08861v2",
       "arxiv_id_base": "2511.08861",
       "authors": [
         "Navid Mohammadi Foumani",
@@ -372,9 +598,12 @@
         "cs.HC"
       ],
       "links": {
-        "abs": "http://arxiv.org/abs/2511.08861v1",
-        "pdf": "https://arxiv.org/pdf/2511.08861v1"
+        "abs": "http://arxiv.org/abs/2511.08861v2",
+        "pdf": "https://arxiv.org/pdf/2511.08861v2"
       },
+      "modalities": [
+        "eeg"
+      ],
       "published_date": "2025-11-12",
       "summary": {
         "arxiv_id_base": "2511.08861",
@@ -468,14 +697,57 @@
         "used_fulltext": true
       },
       "summary_failed_reason": null,
-      "title": "EEG-X: Device-Agnostic and Noise-Robust Foundation Model for EEG",
+      "title": "EEG-X: Toward Device-Agnostic and Noise-Robust Foundation Model for EEG",
       "triage": {
         "confidence": 1.0,
         "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
         "reasons": [
-          "explicitly presents EEG-X as a foundation model for EEG",
-          "addresses key challenges in EEG (device variability, noise robustness)",
-          "introduces novel techniques for generalizable EEG representation learning"
+          "Explicitly proposes a foundation model for EEG representation learning",
+          "Uses a masking-reconstruction pretraining strategy for broad transfer across heterogeneous devices and layouts",
+          "Demonstrates cross-domain generalization across multiple downstream tasks and datasets"
+        ]
+      }
+    },
+    {
+      "arxiv_id": "2511.10848v2",
+      "arxiv_id_base": "2511.10848",
+      "authors": [
+        "Brad Shook",
+        "Abby Turner",
+        "Jieshi Chen",
+        "Michał Wiliński",
+        "Mononito Goswami",
+        "Jonathan Elmer",
+        "Artur Dubrawski"
+      ],
+      "categories": [
+        "cs.LG",
+        "cs.AI"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2511.10848v2",
+        "pdf": "https://arxiv.org/pdf/2511.10848v2"
+      },
+      "modalities": [
+        "eeg"
+      ],
+      "published_date": "2025-11-13",
+      "summary": null,
+      "summary_failed_reason": "llm_invalid_json",
+      "title": "STAMP: Spatial-Temporal Adapter with Multi-Head Pooling",
+      "triage": {
+        "confidence": 1.0,
+        "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
+        "reasons": [
+          "Introduces an adapter (STAMP) specifically to apply general time-series foundation models (TSFMs) to EEG data",
+          "Performs a comparative analysis between general TSFMs and EEG-specific foundation models (EEGFMs)",
+          "Evaluates the approach on 8 benchmark datasets of clinical EEG tasks"
         ]
       }
     },
@@ -501,6 +773,9 @@
         "abs": "http://arxiv.org/abs/2511.11940v1",
         "pdf": "https://arxiv.org/pdf/2511.11940v1"
       },
+      "modalities": [
+        "eeg"
+      ],
       "published_date": "2025-11-14",
       "summary": {
         "arxiv_id_base": "2511.11940",
@@ -590,11 +865,117 @@
       "triage": {
         "confidence": 0.9,
         "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
         "reasons": [
-          "Introduces novel SSL pretraining method (PARS) for EEG",
-          "Focuses on learning transferable EEG representations",
-          "Evaluates on label-efficient and transfer learning settings",
-          "Presents new paradigm for self-supervised EEG representation learning"
+          "Introduces a novel self-supervised pretraining task (PARS) for learning general EEG representations",
+          "Evaluates the pretrained transformer across various EEG decoding tasks in label-efficient and transfer learning settings",
+          "Focuses on learning reusable representations from unlabeled data to reduce annotation needs across clinical applications"
+        ]
+      }
+    },
+    {
+      "arxiv_id": "2511.13022v1",
+      "arxiv_id_base": "2511.13022",
+      "authors": [
+        "Eshani Patel",
+        "Yisong Yue",
+        "Geeling Chau"
+      ],
+      "categories": [
+        "cs.LG"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2511.13022v1",
+        "pdf": "https://arxiv.org/pdf/2511.13022v1"
+      },
+      "modalities": [
+        "spikes"
+      ],
+      "published_date": "2025-11-17",
+      "summary": {
+        "arxiv_id_base": "2511.13022",
+        "categories": [
+          "cs.LG"
+        ],
+        "data_scale": {
+          "channels": 1688.0,
+          "datasets": [
+            "BrainTreeBank"
+          ],
+          "eeg_hours": null,
+          "subjects": 10.0
+        },
+        "detailed_summary": "The paper addresses the sensitivity of population-level neural foundation models to preprocessing time-scales, where models pretrained on one interval length perform poorly on others. It proposes Time-scale Augmented Pretraining (TSAP), which exposes the model to a spectrum of interval lengths during pretraining to build invariance in the representation space. Using the BrainTreeBank iEEG dataset, the authors demonstrate that TSAP improves robustness and generalization across both seen and unseen time-scales for auditory-linguistic decoding tasks.",
+        "evaluation": {
+          "benchmarks": [
+            "BrainTreeBank"
+          ],
+          "headline_results": [
+            "TSAP consistently matches or exceeds optimal interval-specific baselines across various interval lengths.",
+            "Demonstrated generalization to a held-out 3-second interval."
+          ],
+          "tasks": [
+            "Word Onset classification",
+            "Sentence Onset classification"
+          ]
+        },
+        "key_points": [
+          "Introduces Time-scale Augmented Pretraining (TSAP) to ensure population-level representations are invariant to the length of input time-series windows.",
+          "Augments pretraining by sampling recording segments of varying lengths (1, 2, 4, and 5 seconds) to map different scales of the same signal to similar embeddings.",
+          "TSAP matches or outperforms interval-specific optimal baselines on word and sentence onset decoding tasks, including generalization to a held-out 3-second interval."
+        ],
+        "limitations": [
+          "Comparison with building invariance directly into temporal encoders was not performed.",
+          "Comparison with learning temporal and spatial components together was not performed.",
+          "Evaluation is limited to a single dataset (BrainTreeBank).",
+          "The held-out 3-second interval showed less significant improvement compared to seen intervals."
+        ],
+        "method": {
+          "architecture": "Population Transformer (PopT) using a frozen BrainBERT temporal encoder and a transformer encoder for spatial aggregation with 3D coordinate positional embeddings.",
+          "finetuning": "Linear projection of the [CLS] token for binary classification (Word Onset, Sentence Onset).",
+          "objective": "Time-scale invariance via augmented pretraining",
+          "pretraining": "Time-scale Augmented Pretraining (TSAP) using varying interval lengths (1, 2, 4, 5s)."
+        },
+        "notes": "{\"chars\": 30652, \"error\": null, \"pages\": 10, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8017;max_tokens=8000",
+        "one_liner": "A pretraining strategy called Time-scale Augmented Pretraining (TSAP) that makes population-level iEEG representations invariant to input time-scales.",
+        "open_source": {
+          "code_url": null,
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "method",
+        "published_date": "2025-11-17",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [],
+          "topology": [
+            "channel-flexible"
+          ]
+        },
+        "title": "Learning Time-Scale Invariant Population-Level Neural Representations",
+        "unique_contribution": "Introduces Time-scale Augmented Pretraining (TSAP) to build time-scale invariance in population-level neural representations, reducing sensitivity to preprocessing mismatches.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "Learning Time-Scale Invariant Population-Level Neural Representations",
+      "triage": {
+        "confidence": 1.0,
+        "decision": "accept",
+        "modalities": [
+          "spikes"
+        ],
+        "reasons": [
+          "Explicitly targets 'general-purpose foundation models for neural time series'",
+          "Introduces Time-scale Augmented Pretraining (TSAP) to improve robustness and generalization across downstream tasks",
+          "Focuses on population-level representation learning across channels to capture spatial and temporal structure"
         ]
       }
     },
@@ -614,6 +995,9 @@
         "abs": "http://arxiv.org/abs/2511.16828v1",
         "pdf": "https://arxiv.org/pdf/2511.16828v1"
       },
+      "modalities": [
+        "eeg"
+      ],
       "published_date": "2025-11-20",
       "summary": {
         "arxiv_id_base": "2511.16828",
@@ -700,17 +1084,144 @@
       "summary_failed_reason": null,
       "title": "ManifoldFormer: Geometric Deep Learning for Neural Dynamics on Riemannian Manifolds",
       "triage": {
-        "confidence": 0.95,
+        "confidence": 1.0,
         "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
         "reasons": [
-          "explicitly frames as EEG foundation model work",
-          "introduces novel geometric deep learning framework for EEG",
-          "demonstrates cross-subject generalization improvements"
+          "Explicitly positions itself as an improvement over existing EEG foundation models",
+          "Proposes a geometric deep learning framework for learning neural manifold representations",
+          "Evaluates cross-subject generalization across four public datasets",
+          "Targets the development of effective EEG foundation models"
         ]
       }
     },
     {
-      "arxiv_id": "2511.18571v1",
+      "arxiv_id": "2511.21740v5",
+      "arxiv_id_base": "2511.21740",
+      "authors": [
+        "Yizi Zhang",
+        "Linyang He",
+        "Chaofei Fan",
+        "Tingkai Liu",
+        "Han Yu",
+        "Trung Le",
+        "Jingyuan Li",
+        "Scott Linderman",
+        "Lea Duncker",
+        "Francis R Willett",
+        "Nima Mesgarani",
+        "Liam Paninski"
+      ],
+      "categories": [
+        "cs.CL",
+        "cs.AI"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2511.21740v5",
+        "pdf": "https://arxiv.org/pdf/2511.21740v5"
+      },
+      "modalities": [
+        "spikes"
+      ],
+      "published_date": "2025-11-21",
+      "summary": {
+        "arxiv_id_base": "2511.21740",
+        "categories": [
+          "cs.CL",
+          "cs.AI"
+        ],
+        "data_scale": {
+          "channels": 256.0,
+          "datasets": [
+            "Brain-to-Text '24",
+            "Brain-to-Text '25",
+            "Inner Speech Dataset"
+          ],
+          "eeg_hours": 367.0,
+          "subjects": null
+        },
+        "detailed_summary": "The paper proposes BraIn-to-Text (BIT), a framework that translates neural activity directly into sentences using a transformer encoder and an audio-LLM. Unlike traditional cascaded systems, BIT is fully differentiable and leverages a neural encoder pretrained on 367 hours of human and monkey Utah array data via masked modeling. Evaluation on the Brain-to-Text '24 and '25 benchmarks shows significant improvements in word error rate (WER), reducing it from 24.69% to 10.22% for end-to-end decoding.",
+        "evaluation": {
+          "benchmarks": [
+            "Brain-to-Text '24",
+            "Brain-to-Text '25"
+          ],
+          "headline_results": [
+            "Reduced end-to-end WER from 24.69% to 10.22%.",
+            "Achieved SOTA performance on cascaded decoding benchmarks."
+          ],
+          "tasks": [
+            "Attempted speech decoding",
+            "Imagined speech decoding"
+          ]
+        },
+        "key_points": [
+          "New spiking foundation model: BIT uses a transformer encoder pretrained on human and monkey Utah array data to decode attempted and imagined speech.",
+          "End-to-end architecture: Integrates a pretrained neural encoder with audio-LLMs and contrastive alignment, reducing WER from 24.69% to 10.22%.",
+          "Cross-task generalization: Aligns embeddings for attempted and imagined speech, enabling better performance on low-data imagined speech tasks."
+        ],
+        "limitations": [
+          "Relies on invasive Utah array recordings, limiting accessibility.",
+          "Pretraining data for monkeys is primarily from motor tasks, not speech.",
+          "Evaluation is conducted on a small number of human participants.",
+          "Performance on imagined speech still relies on transfer from attempted speech."
+        ],
+        "method": {
+          "architecture": "Transformer encoder with an audio-LLM decoder and a contrastive modality aligner.",
+          "finetuning": "Fine-tuned using LoRA on the audio-LLM decoder and contrastive alignment for specific speech decoding tasks.",
+          "objective": "Self-supervised masked modeling (MSE loss) for pretraining, CTC loss for phoneme decoding, and contrastive loss for modality alignment.",
+          "pretraining": "Pretrained on 367 hours of Utah array recordings from humans and monkeys using a masked-reconstruction objective."
+        },
+        "notes": "{\"chars\": 97643, \"error\": null, \"pages\": 26, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8068;max_tokens=8000",
+        "one_liner": "An end-to-end speech decoding framework using a cross-species pretrained transformer encoder and an audio-LLM decoder.",
+        "open_source": {
+          "code_url": "https://github.com/yzhang511/bit",
+          "license": "unknown",
+          "weights_url": null
+        },
+        "paper_type": "new_model",
+        "published_date": "2025-11-21",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [
+            "masked-reconstruction",
+            "contrastive"
+          ],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [
+            "time-patch"
+          ],
+          "topology": [
+            "channel-flexible"
+          ]
+        },
+        "title": "A cross-species neural foundation model for end-to-end speech decoding",
+        "unique_contribution": "Introduces a cross-species, cross-task pretrained neural encoder integrated with audio-LLMs for end-to-end, differentiable speech decoding.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "A cross-species neural foundation model for end-to-end speech decoding",
+      "triage": {
+        "confidence": 1.0,
+        "decision": "accept",
+        "modalities": [
+          "spikes"
+        ],
+        "reasons": [
+          "The paper introduces a 'cross-task, cross-species pretrained neural encoder' intended for broad transfer across tasks (attempted vs imagined speech).",
+          "It explicitly frames the work as a 'neural foundation model' for speech decoding.",
+          "The model is integrated with audio LLMs and leverages large, diverse neural datasets for pretraining."
+        ]
+      }
+    },
+    {
+      "arxiv_id": "2511.18571v3",
       "arxiv_id_base": "2511.18571",
       "authors": [
         "Jiazhen Hong",
@@ -721,9 +1232,12 @@
         "cs.LG"
       ],
       "links": {
-        "abs": "http://arxiv.org/abs/2511.18571v1",
-        "pdf": "https://arxiv.org/pdf/2511.18571v1"
+        "abs": "http://arxiv.org/abs/2511.18571v3",
+        "pdf": "https://arxiv.org/pdf/2511.18571v3"
       },
+      "modalities": [
+        "eeg"
+      ],
       "published_date": "2025-11-23",
       "summary": {
         "arxiv_id_base": "2511.18571",
@@ -802,14 +1316,122 @@
         "used_fulltext": true
       },
       "summary_failed_reason": null,
-      "title": "SAMBA: Toward a Long-Context EEG Foundation Model via Spatial Embedding and Differential Mamba",
+      "title": "SAMBA: Toward an EEG Foundation Model via Differential Mamba and Coordinate-Driven Spatial Embedding",
       "triage": {
-        "confidence": 0.95,
+        "confidence": 1.0,
         "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
         "reasons": [
-          "explicitly frames as EEG foundation model",
-          "proposes self-supervised learning framework for generalizable EEG representation",
-          "demonstrates scalability and robustness across diverse EEG datasets"
+          "Explicitly aims to build an 'EEG Foundation Model' for generalizable representations",
+          "Uses self-supervised learning on thirteen diverse EEG datasets to handle montage and domain variability",
+          "Focuses on scalability to long-context EEG signals via a Mamba-based architecture"
+        ]
+      }
+    },
+    {
+      "arxiv_id": "2512.07869v1",
+      "arxiv_id_base": "2512.07869",
+      "authors": [
+        "Johannes Bertram",
+        "Luciano Dyballa",
+        "T. Anderson Keller",
+        "Savik Kinger",
+        "Steven W. Zucker"
+      ],
+      "categories": [
+        "q-bio.NC",
+        "cs.AI"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2512.07869v1",
+        "pdf": "https://arxiv.org/pdf/2512.07869v1"
+      },
+      "modalities": [
+        "spikes"
+      ],
+      "published_date": "2025-11-26",
+      "summary": {
+        "arxiv_id_base": "2512.07869",
+        "categories": [
+          "q-bio.NC",
+          "cs.AI"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "MICrONS functional connectomics dataset"
+          ],
+          "eeg_hours": null,
+          "subjects": null
+        },
+        "detailed_summary": "The authors analyze the internal workings of the FNN foundation model by constructing decoding manifolds, encoding manifolds, and decoding trajectories across its encoder, recurrent, and readout modules. They find that while the recurrent module significantly improves stimulus separability, the encoder is plagued by padding artifacts and lacks biological temporal dynamics. The study demonstrates that the model achieves biological fidelity in its output through specialized feature maps in the readout rather than biologically plausible internal mechanisms.",
+        "evaluation": {
+          "benchmarks": [
+            "Biological mouse retina data",
+            "Biological mouse V1 data"
+          ],
+          "headline_results": [
+            "Recurrent module significantly increases stimulus discriminability compared to the encoder.",
+            "Model trajectories are more entangled (lower tubularity) than biological neural trajectories."
+          ],
+          "tasks": [
+            "Stimulus classification",
+            "Trajectory tubularity analysis"
+          ]
+        },
+        "key_points": [
+          "Method for analyzing neural foundation models: Probes the FNN model's internal representations using encoding/decoding manifolds and trajectories to assess biological fidelity.",
+          "Module-specific findings: The recurrent module is the primary driver of stimulus discriminability, while the encoder contains non-selective 'intensity arms' caused by padding artifacts.",
+          "Biological misalignment: Despite high output fidelity, the model's internal dynamics are more entangled and less biologically plausible than those in the mouse retina or V1."
+        ],
+        "limitations": [
+          "The encoder module contains non-selective 'intensity arms' due to padding artifacts.",
+          "Internal decoding trajectories are more entangled than biological counterparts.",
+          "The readout module relies on specialized feature maps rather than biologically plausible mechanisms.",
+          "The model's temporal dynamics in the encoder lack biological plausibility."
+        ],
+        "method": {
+          "architecture": "FNN (Foundation Neural Network) consisting of a DenseNet-style encoder, a ConvLSTM recurrent module, and a linear readout.",
+          "finetuning": "Not applicable (interpretability study).",
+          "objective": "Analysis of internal representations using PCA-based decoding manifolds, tensor factorization/diffusion map-based encoding manifolds, and tubularity metrics.",
+          "pretraining": "Pretrained on mouse visual system data (Wang et al., 2025)."
+        },
+        "notes": "{\"chars\": 70303, \"error\": null, \"pages\": 25, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8062;max_tokens=8000",
+        "one_liner": "An interpretability study of the FNN foundation model using neural encoding and decoding manifolds to compare its internal representations with the mouse visual system.",
+        "open_source": {
+          "code_url": null,
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "method",
+        "published_date": "2025-11-26",
+        "tags": {
+          "backbone": [],
+          "objective": [],
+          "paper_type": [
+            "post-training"
+          ],
+          "tokenization": [],
+          "topology": []
+        },
+        "title": "Manifolds and Modules: How Function Develops in a Neural Foundation Model",
+        "unique_contribution": "First application of combined neural decoding manifolds, encoding manifolds, and decoding trajectories to analyze the interpretability and biological alignment of a neural foundation model.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "Manifolds and Modules: How Function Develops in a Neural Foundation Model",
+      "triage": {
+        "confidence": 1.0,
+        "decision": "accept",
+        "modalities": [
+          "spikes"
+        ],
+        "reasons": [
+          "The paper explicitly analyzes a 'SOTA foundation model of neural activity'",
+          "It focuses on the interpretability and probing of what the brain FM learns (inner workings, representational structures)",
+          "The study evaluates the model's biological fidelity and neural encoding/decoding manifolds"
         ]
       }
     },
@@ -832,6 +1454,9 @@
         "abs": "http://arxiv.org/abs/2512.08959v1",
         "pdf": "https://arxiv.org/pdf/2512.08959v1"
       },
+      "modalities": [
+        "eeg"
+      ],
       "published_date": "2025-11-28",
       "summary": {
         "arxiv_id_base": "2512.08959",
@@ -923,26 +1548,68 @@
       "summary_failed_reason": null,
       "title": "EEG-Bench: A Benchmark for EEG Foundation Models in Clinical Applications",
       "triage": {
-        "confidence": 0.95,
+        "confidence": 1.0,
         "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
         "reasons": [
-          "explicitly benchmarks EEG foundation models",
-          "focuses on clinical applications with standardized evaluation",
-          "includes multiple diagnostic tasks and datasets"
+          "Introduces a unified benchmarking framework specifically for EEG-based foundation models",
+          "Evaluates foundation models across 11 diagnostic tasks and 14 datasets",
+          "Focuses on the evaluation and comparison of modern foundation models against baselines"
+        ]
+      }
+    },
+    {
+      "arxiv_id": "2511.23142v1",
+      "arxiv_id_base": "2511.23142",
+      "authors": [
+        "Ard Kastrati",
+        "Luca Lanzendörfer",
+        "Riccardo Rigoni",
+        "John Staib Matilla",
+        "Roger Wattenhofer"
+      ],
+      "categories": [
+        "cs.LG",
+        "cs.SD"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2511.23142v1",
+        "pdf": "https://arxiv.org/pdf/2511.23142v1"
+      },
+      "modalities": [
+        "eeg"
+      ],
+      "published_date": "2025-11-28",
+      "summary": null,
+      "summary_failed_reason": "llm_other:InternalServerError",
+      "title": "Adapting Neural Audio Codecs to EEG",
+      "triage": {
+        "confidence": 0.9,
+        "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
+        "reasons": [
+          "Applies a pretrained foundation model (DAC audio codec) to EEG data",
+          "Frames the work as reusing a pretrained encoder-decoder for a new modality",
+          "Evaluates the adapted model on multiple datasets (TUH Abnormal and Epilepsy)",
+          "Focuses on the transfer and adaptation of a general-purpose codec to brain recordings"
         ]
       }
     }
   ],
   "stats": {
-    "accepted": 8,
-    "candidates": 36,
-    "summarized": 8
+    "accepted": 15,
+    "candidates": 111,
+    "summarized": 13
   },
   "top_picks": [
-    "2511.08861",
     "2512.08959",
+    "2512.07869",
+    "2511.21740",
     "2511.18571",
-    "2511.16828",
-    "2511.13733"
+    "2511.16828"
   ]
 }

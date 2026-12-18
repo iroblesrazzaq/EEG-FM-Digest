@@ -895,6 +895,130 @@
       }
     },
     {
+      "architecture": {
+        "fact_sheet": null,
+        "hf_repo": null,
+        "hfviewer_url": null,
+        "skip_reason": "not_huggingface",
+        "status": "skipped"
+      },
+      "arxiv_id": "2608.13072v1",
+      "arxiv_id_base": "2608.13072",
+      "authors": [
+        "Shuailei Zhang",
+        "Muyun Jiang",
+        "Wei Zhang",
+        "Jinbo Chen",
+        "Zhiwei Guo",
+        "Yong Li",
+        "Yi Ding",
+        "Cuntai Guan"
+      ],
+      "categories": [
+        "cs.AI"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2608.13072v1",
+        "pdf": "https://arxiv.org/pdf/2608.13072v1"
+      },
+      "modalities": [
+        "eeg"
+      ],
+      "published_date": "2026-08-13",
+      "summary": {
+        "arxiv_id_base": "2608.13072",
+        "categories": [
+          "cs.AI"
+        ],
+        "data_scale": {
+          "channels": 65.0,
+          "datasets": [
+            "18 datasets"
+          ],
+          "eeg_hours": null,
+          "subjects": null
+        },
+        "detailed_summary": "EEG-PRIME proposes a two-stage framework consisting of masked pretraining with frequency-cutoff augmentation and prototype-aligned instruction tuning. It introduces a tri-level conditioning mechanism—incorporating task-semantic prompts, dataset-specific embeddings, and subject-invariance constraints—that modulates a Q-Former via Layer-wise Query Modulation (LQM). The model replaces task-specific heads with a unified prototype-based classifier using frozen text embeddings, demonstrating strong cross-subject and zero-shot transfer capabilities across 18 diverse BCI datasets.",
+        "evaluation": {
+          "benchmarks": [
+            "Cross-subject decoding",
+            "Zero-shot transfer"
+          ],
+          "headline_results": [
+            "Outperformed SOTA baselines and prior EEG-FMs in cross-subject settings across 16 datasets.",
+            "Zero-shot accuracy on held-out datasets was comparable to within-session calibration."
+          ],
+          "tasks": [
+            "Motor Imagery",
+            "Emotion Recognition",
+            "ADHD Detection",
+            "Covert Speech",
+            "Mental Workload"
+          ]
+        },
+        "key_points": [
+          "New EEG foundation model: EEG-PRIME uses a two-stage approach combining masked reconstruction pretraining with instruction tuning for multi-task BCI decoding.",
+          "Employs Layer-wise Query Modulation (LQM) to inject task and dataset conditions, alongside adversarial training with a gradient reversal layer to ensure subject-invariant representations.",
+          "Achieves competitive zero-shot transfer and cross-subject performance across 18 datasets spanning five paradigms, including motor imagery and emotion recognition."
+        ],
+        "limitations": [
+          "Dependence on the quality of frozen SBERT embeddings for task and prototype definition.",
+          "Potential sensitivity to the choice of template channels (C*=65) during unification.",
+          "Computational overhead of the Q-Former and LQM during the instruction tuning stage."
+        ],
+        "method": {
+          "architecture": "CNN-tokenizer, Transformer, Q-Former with Layer-wise Query Modulation (LQM), and a prototype-based unified head.",
+          "finetuning": "Instruction tuning with tri-level conditioning (task, dataset, subject) and adversarial training for subject invariance.",
+          "objective": "Stage 1: Masked reconstruction. Stage 2: Prototype-aligned instruction tuning using cosine similarity to frozen text embeddings.",
+          "pretraining": "Masked reconstruction with frequency-cutoff spectral augmentation."
+        },
+        "notes": "{\"chars\": 76656, \"error\": null, \"pages\": 15, \"tool\": \"pymupdf\"};input_mode=fulltext;prompt_tokens=7984",
+        "one_liner": "A two-stage EEG foundation model utilizing multi-level conditioning and prototype-aligned instruction tuning for cross-dataset multi-task decoding.",
+        "open_source": {
+          "code_url": "https://github.com/ZhangShuailei/EEG-PRIME",
+          "license": "unknown",
+          "weights_url": "https://github.com/ZhangShuailei/EEG-PRIME"
+        },
+        "paper_type": "new_model",
+        "published_date": "2026-08-13",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [
+            "masked-reconstruction"
+          ],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [
+            "time-patch"
+          ],
+          "topology": [
+            "channel-flexible"
+          ]
+        },
+        "title": "EEG-PRIME: Prototype-Aligned Representation Learning with Multi-Level Conditioning for EEG Decoding",
+        "unique_contribution": "Introduces a tri-level conditioning framework and prototype-aligned classification to enable unified, subject-invariant EEG decoding across heterogeneous label spaces without task-specific heads.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "EEG-PRIME: Prototype-Aligned Representation Learning with Multi-Level Conditioning for EEG Decoding",
+      "triage": {
+        "confidence": 1.0,
+        "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
+        "reasons": [
+          "Explicitly describes EEG-PRIME as a 'two-stage EEG foundation model'",
+          "Uses masked pretraining to learn transferable representations across diverse BCI paradigms",
+          "Demonstrates zero-shot transfer capability on held-out datasets without target-domain optimization",
+          "Evaluated across sixteen datasets covering multiple tasks including motor imagery and emotion recognition"
+        ]
+      }
+    },
+    {
       "arxiv_id": "2608.13676v1",
       "arxiv_id_base": "2608.13676",
       "authors": [
@@ -1027,7 +1151,7 @@
       ],
       "published_date": "2026-08-14",
       "summary": null,
-      "summary_failed_reason": "llm_invalid_json",
+      "summary_failed_reason": "llm_other:InternalServerError",
       "title": "Comparative Analysis of State-of-the-Art Foundation Models for Sleep Analysis Under Channel Reduction",
       "triage": {
         "confidence": 0.95,
@@ -2021,9 +2145,9 @@
     }
   ],
   "stats": {
-    "accepted": 20,
+    "accepted": 21,
     "candidates": 105,
-    "summarized": 17
+    "summarized": 18
   },
   "top_picks": [
     "2609.00282",

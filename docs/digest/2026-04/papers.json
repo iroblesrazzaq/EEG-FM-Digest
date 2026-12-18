@@ -3,6 +3,120 @@
   "month": "2026-04",
   "papers": [
     {
+      "arxiv_id": "2604.14202v1",
+      "arxiv_id_base": "2604.14202",
+      "authors": [
+        "Yihang Dong",
+        "Changhong Jing",
+        "Shuqiang Wang"
+      ],
+      "categories": [
+        "q-bio.NC",
+        "cs.AI"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2604.14202v1",
+        "pdf": "https://arxiv.org/pdf/2604.14202v1"
+      },
+      "modalities": [
+        "eeg",
+        "ieeg"
+      ],
+      "published_date": "2026-04-03",
+      "summary": {
+        "arxiv_id_base": "2604.14202",
+        "categories": [
+          "q-bio.NC",
+          "cs.AI"
+        ],
+        "data_scale": {
+          "channels": 64.0,
+          "datasets": [
+            "14 datasets"
+          ],
+          "eeg_hours": null,
+          "subjects": null
+        },
+        "detailed_summary": "The paper proposes a unified framework to bridge the gap between non-invasive scalp EEG and invasive iEEG for BCI. It integrates general-purpose representations from the LaBraM foundation model with biophysical constraints (neural mass models) and anatomical priors (geometric mode decomposition of T1-MRI). The final enhanced signals are synthesized using a conditional diffusion process, which was validated across 14 datasets and showed significant improvements in BCI decoding accuracy and neurophysiological plausibility.",
+        "evaluation": {
+          "benchmarks": [
+            "SEED",
+            "DEAP",
+            "BCI Competition IV"
+          ],
+          "headline_results": [
+            "Average F1 score improvement of 5.2% across 12 BCI datasets",
+            "High consistency with real iEEG across PSD Sim, PCC, and Cos Sim metrics"
+          ],
+          "tasks": [
+            "BCI decoding",
+            "Signal reconstruction",
+            "Physiological validity analysis"
+          ]
+        },
+        "key_points": [
+          "Method for EEG enhancement: Bridges the gap between scalp EEG and iEEG by fusing data-driven representations from a pretrained foundation model with biophysical and geometric priors.",
+          "Novel fusion architecture: Employs a conditional diffusion model guided by LaBraM embeddings, neural field equations, and Laplace-Beltrami cortical decomposition.",
+          "Concrete performance gains: Improved BCI decoding across 12 datasets by an average of 5.2% in F1 score, with enhanced signals showing focal activation in known emotion-processing brain regions."
+        ],
+        "limitations": [
+          "Scarcity of synchronized scalp EEG and iEEG paired recordings.",
+          "Limited scale and generalizability of existing pretrained EEG models.",
+          "High heterogeneity in experimental paradigms and acquisition protocols across studies.",
+          "Presence of significant electromyographic, ocular, and environmental noise.",
+          "Neurodynamical constraints are only incorporated at the mesoscale (mean-field modeling).",
+          "Lack of integration of microscale single-neuron dynamics and macroscale inter-regional network coupling."
+        ],
+        "method": {
+          "architecture": "Diffusion model (U-Net) conditioned on a Transformer-based fusion module that integrates LaBraM embeddings, MLP-compressed neural dynamics, and geometric mode decomposition features.",
+          "finetuning": "End-to-end training of the diffusion model and fusion layers using paired scalp EEG and iEEG recordings.",
+          "objective": "Variational ELBO for diffusion, supplemented by weighted negative Pearson correlation, MSE, and L2 regularization losses.",
+          "pretraining": "Utilizes LaBraM, a large foundation model pretrained on massive-scale unpaired EEG data, as a frozen representation extractor."
+        },
+        "notes": "{\"chars\": 84355, \"error\": null, \"pages\": null, \"tool\": \"cached\"};input_mode=fulltext;prompt_tokens=23126",
+        "one_liner": "A framework that enhances scalp EEG to iEEG-like fidelity by fusing pretrained EEG representations, neurodynamical constraints, and MRI-derived geometric priors via a diffusion model.",
+        "open_source": {
+          "code_url": null,
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "method",
+        "published_date": "2026-04-03",
+        "tags": {
+          "backbone": [
+            "transformer",
+            "diffusion"
+          ],
+          "objective": [],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [],
+          "topology": [
+            "fixed-montage"
+          ]
+        },
+        "title": "Bridging scalp and intracranial EEG in BCI via pretrained neural representations and geometric constraint embedding",
+        "unique_contribution": "Integrates pretrained EEG foundation model representations with explicit neurodynamical and cortical geometric constraints within a diffusion-based generative framework to synthesize high-fidelity iEEG-like signals from scalp EEG.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "Bridging scalp and intracranial EEG in BCI via pretrained neural representations and geometric constraint embedding",
+      "triage": {
+        "confidence": 0.9,
+        "decision": "accept",
+        "modalities": [
+          "eeg",
+          "ieeg"
+        ],
+        "reasons": [
+          "Uses general-purpose neural representations extracted by a pre-trained large EEG model",
+          "Focuses on bridging scalp EEG and iEEG via pretrained representations",
+          "Integrates a foundation-model style EEG encoder to enhance signal fidelity"
+        ]
+      }
+    },
+    {
       "arxiv_id": "2604.04958v3",
       "arxiv_id_base": "2604.04958",
       "authors": [
@@ -339,6 +453,124 @@
       }
     },
     {
+      "arxiv_id": "2604.04297v1",
+      "arxiv_id_base": "2604.04297",
+      "authors": [
+        "Marija Zelic",
+        "Anna Tegon",
+        "Yawei Li",
+        "Thorir Mar Ingolfsson",
+        "Luca Benini"
+      ],
+      "categories": [
+        "cs.AI"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2604.04297v1",
+        "pdf": "https://arxiv.org/pdf/2604.04297v1"
+      },
+      "modalities": [
+        "eeg"
+      ],
+      "published_date": "2026-04-05",
+      "summary": {
+        "arxiv_id_base": "2604.04297",
+        "categories": [
+          "cs.AI"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "TUEG",
+            "Siena",
+            "MIMIC-IV",
+            "CODE-15%",
+            "PulseDB"
+          ],
+          "eeg_hours": 40000.0,
+          "subjects": 415414.0
+        },
+        "detailed_summary": "PanLUNA proposes a single-encoder architecture that extends a channel-unification mechanism to fuse EEG, ECG, and PPG signals using sensor-type embeddings and cross-attention. Unlike late-fusion models, it treats multimodal channels as a unified query set, enabling inherent robustness to missing modalities and a significantly smaller memory footprint. The model is pretrained on approximately 40,000 hours of heterogeneous biosignal data and demonstrates state-of-the-art performance on multimodal sleep staging and competitive results on EEG abnormal detection.",
+        "evaluation": {
+          "benchmarks": [
+            "TUAB",
+            "HMC",
+            "PTB-XL",
+            "CSN"
+          ],
+          "headline_results": [
+            "81.21% balanced accuracy on TUAB",
+            "0.7416 balanced accuracy on HMC",
+            "INT8 quantization recovers ≥96% performance"
+          ],
+          "tasks": [
+            "EEG abnormal detection",
+            "Multimodal sleep staging",
+            "Cardiac classification"
+          ]
+        },
+        "key_points": [
+          "New EEG foundation model: A compact 5.4M-parameter pan-modal FM that jointly processes EEG, ECG, and PPG signals in one shared encoder.",
+          "Achieves state-of-the-art 0.7416 balanced accuracy on HMC multimodal sleep staging and 81.21% on TUAB abnormal EEG detection.",
+          "Demonstrates edge feasibility on GAP9 RISC-V MCU with 325.6 ms latency for 12-lead ECG and 1.206 s for multimodal sleep staging."
+        ],
+        "limitations": [
+          "Performance degradation observed in morphological tasks (e.g., PTBXL-Form) under aggressive quantization.",
+          "Pretraining relies on publicly available datasets which may not cover all clinical scenarios.",
+          "The model's small parameter count (5.4M) may limit its ability to capture extremely complex cross-modal interactions compared to larger models."
+        ],
+        "method": {
+          "architecture": "Single shared encoder using a Channel-Modality Unification module with cross-attention and sensor-type embeddings, followed by a patch-wise temporal Transformer with Rotary Positional Embeddings.",
+          "finetuning": "Full fine-tuning (FF), Frozen Encoder (FE), and LoRA.",
+          "objective": "Self-supervised pretraining via masked signal patch reconstruction.",
+          "pretraining": "Pretrained on ~40,000 hours of heterogeneous biosignal data."
+        },
+        "notes": "{\"chars\": 30837, \"error\": null, \"pages\": null, \"tool\": \"cached\"};input_mode=fulltext;prompt_tokens=9159",
+        "one_liner": "A compact 5.4M-parameter pan-modal foundation model that unifies EEG, ECG, and PPG processing within a single shared encoder for efficient edge deployment.",
+        "open_source": {
+          "code_url": null,
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "new_model",
+        "published_date": "2026-04-05",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [
+            "masked-reconstruction"
+          ],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [
+            "time-patch"
+          ],
+          "topology": [
+            "channel-flexible"
+          ]
+        },
+        "title": "PanLUNA: An Efficient and Robust Query-Unified Multimodal Model for Edge Biosignal Intelligence",
+        "unique_contribution": "Extends channel-unification to a pan-modal framework using sensor-type embeddings to enable efficient cross-modal early fusion within a single shared encoder.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "PanLUNA: An Efficient and Robust Query-Unified Multimodal Model for Edge Biosignal Intelligence",
+      "triage": {
+        "confidence": 1.0,
+        "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
+        "reasons": [
+          "Presents PanLUNA, explicitly described as a pan-modal foundation model (FM) for biosignals",
+          "Jointly processes EEG, ECG, and PPG within a single shared encoder",
+          "Designed for broad representation learning across multiple modalities and robust to missing modalities"
+        ]
+      }
+    },
+    {
       "arxiv_id": "2604.08537v1",
       "arxiv_id_base": "2604.08537",
       "authors": [
@@ -456,6 +688,13 @@
       }
     },
     {
+      "architecture": {
+        "fact_sheet": null,
+        "hf_repo": null,
+        "hfviewer_url": null,
+        "skip_reason": "not_huggingface",
+        "status": "skipped"
+      },
       "arxiv_id": "2604.12683v2",
       "arxiv_id_base": "2604.12683",
       "authors": [
@@ -478,8 +717,95 @@
         "fmri"
       ],
       "published_date": "2026-04-14",
-      "summary": null,
-      "summary_failed_reason": "llm_invalid_json",
+      "summary": {
+        "arxiv_id_base": "2604.12683",
+        "categories": [
+          "cs.CV",
+          "q-bio.NC"
+        ],
+        "data_scale": {
+          "channels": 1000.0,
+          "datasets": [
+            "HCP",
+            "ABIDE-AGE",
+            "SALD",
+            "PPMI",
+            "ADHD",
+            "NKI-EDU",
+            "NKI-AGE"
+          ],
+          "eeg_hours": null,
+          "subjects": null
+        },
+        "detailed_summary": "Brain-DiT proposes a Diffusion Transformer (DiT) pretrained on nearly 350k fMRI sessions spanning resting, task, naturalistic, disease, and sleep states. It differs from prior work by integrating clinical and demographic metadata as conditioning signals and utilizing the denoising trajectory for multi-scale feature aggregation. The model demonstrates superior performance on 7 downstream classification and regression tasks compared to MAE and JEPA-based baselines.",
+        "evaluation": {
+          "benchmarks": [
+            "HCP",
+            "ABIDE-AGE",
+            "SALD",
+            "PPMI",
+            "ADHD",
+            "NKI-EDU",
+            "NKI-AGE"
+          ],
+          "headline_results": [
+            "Outperforms BrainLM, Brain-JEPA, and BrainMass on 7 downstream tasks",
+            "Synthetic functional connectivity (FC) matches empirical FC"
+          ],
+          "tasks": [
+            "ID classification",
+            "OOD classification",
+            "Age prediction",
+            "Disease diagnosis"
+          ]
+        },
+        "key_points": [
+          "New fMRI foundation model: Brain-DiT uses a metadata-conditioned Diffusion Transformer pretrained on 349,898 sessions across 24 diverse datasets.",
+          "Novel generative pretraining: Employs a v-prediction diffusion objective and AdaLN-Zero metadata conditioning to learn representations that generalize across multiple brain states.",
+          "Multi-scale aggregation: Extracts features across different diffusion timesteps and layers, showing that global semantics and local structures are differentially useful for downstream tasks."
+        ],
+        "limitations": [
+          "Scaling efficiency for longer sequences",
+          "Scaling efficiency for higher-resolution inputs",
+          "Limited diversity of available metadata",
+          "Limited coverage of all possible brain states"
+        ],
+        "method": {
+          "architecture": "Diffusion Transformer (DiT) with 16 layers, 8 heads, and dmodel=1024.",
+          "finetuning": "Multi-scale feature aggregation using a query-based aggregator module for downstream task adaptation.",
+          "objective": "v-prediction diffusion objective.",
+          "pretraining": "Metadata-conditioned pretraining using AdaLN-Zero on 349,898 fMRI sessions across 24 datasets."
+        },
+        "notes": "{\"chars\": 26464, \"error\": null, \"pages\": 11, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8084;max_tokens=8000",
+        "one_liner": "A universal fMRI foundation model using metadata-conditioned diffusion pretraining across diverse brain states.",
+        "open_source": {
+          "code_url": "available",
+          "license": "unknown",
+          "weights_url": "available"
+        },
+        "paper_type": "new_model",
+        "published_date": "2026-04-14",
+        "tags": {
+          "backbone": [
+            "transformer",
+            "diffusion"
+          ],
+          "objective": [],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [
+            "time-patch"
+          ],
+          "topology": [
+            "topology-agnostic"
+          ]
+        },
+        "title": "Brain-DiT: A Universal Multi-state fMRI Foundation Model with Metadata-Conditioned Pretraining",
+        "unique_contribution": "Introduces a multi-state fMRI foundation model that uses metadata-conditioned diffusion pretraining to disentangle intrinsic neural dynamics from population variability.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
       "title": "Brain-DiT: A Universal Multi-state fMRI Foundation Model with Metadata-Conditioned Pretraining",
       "triage": {
         "confidence": 1.0,
@@ -518,8 +844,80 @@
         "fmri"
       ],
       "published_date": "2026-04-15",
-      "summary": null,
-      "summary_failed_reason": "llm_invalid_json",
+      "summary": {
+        "arxiv_id_base": "2604.14441",
+        "categories": [
+          "eess.SP"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "FBIRN",
+            "ADHD-200",
+            "ABIDE I"
+          ],
+          "eeg_hours": null,
+          "subjects": null
+        },
+        "detailed_summary": "The paper evaluates embeddings from two fMRI foundation models, BrainLM and SwiFT, across multi-site datasets including FBIRN, ADHD-200, and ABIDE I. The authors demonstrate that these embeddings encode substantial batch-related variability (site effects) that can overshadow diagnosis-related information, potentially leading to shortcut learning in downstream tasks. The study further shows that while harmonization techniques like ComBat can reduce these effects, they do not necessarily enhance the clinically relevant signals, and that BrainLM and SwiFT capture distinct biological features (regional activity vs. regional interactions).",
+        "evaluation": {
+          "benchmarks": [
+            "FBIRN",
+            "ADHD-200",
+            "ABIDE I"
+          ],
+          "headline_results": [
+            "Batch effects dominate clinical signals in raw embeddings",
+            "BrainLM captures regional activity better; SwiFT captures interactions better",
+            "Harmonization reduces batch effects but does not necessarily improve biological signal"
+          ],
+          "tasks": [
+            "Regional activity decoding (ALFF)",
+            "Functional connectivity decoding (FNC)"
+          ]
+        },
+        "key_points": [
+          "Benchmark for fMRI foundation model embeddings: systematically analyzes BrainLM and SwiFT across multi-site datasets to quantify the impact of batch effects.",
+          "Reveals that site-specific variability often dominates clinical signals in the embedding space, risking the use of non-biological shortcuts for downstream prediction.",
+          "Identifies architectural differences in representation, where BrainLM emphasizes fine-grained regional activity while SwiFT captures inter-regional interactions."
+        ],
+        "limitations": [
+          "Only evaluates two specific foundation models (BrainLM and SwiFT)",
+          "Limited to fMRI modality",
+          "Harmonization techniques used (ComBat) may not be exhaustive",
+          "Does not propose a new architecture to solve the batch effect problem"
+        ],
+        "method": {
+          "architecture": "Evaluation of Transformer-based embeddings from BrainLM and SwiFT",
+          "finetuning": "Linear decoding and ComBat harmonization",
+          "objective": "Analysis of embedding variance and decoding of biological signals",
+          "pretraining": "Existing pretraining of BrainLM and SwiFT"
+        },
+        "notes": "{\"chars\": 77605, \"error\": null, \"pages\": 20, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8055;max_tokens=8000",
+        "one_liner": "A systematic evaluation of fMRI foundation model embeddings revealing that batch effects often dominate biologically relevant signals.",
+        "open_source": {
+          "code_url": null,
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "benchmark",
+        "published_date": "2026-04-15",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [],
+          "paper_type": [
+            "benchmark"
+          ],
+          "tokenization": [],
+          "topology": []
+        },
+        "title": "Batch Effects In Brain Foundation Model Embeddings",
+        "unique_contribution": "Demonstrates that embeddings from fMRI foundation models encode significant site-specific batch effects that can dominate clinical diagnostic information.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
       "title": "Batch Effects In Brain Foundation Model Embeddings",
       "triage": {
         "confidence": 1.0,
@@ -906,7 +1304,7 @@
       ],
       "published_date": "2026-04-23",
       "summary": null,
-      "summary_failed_reason": "llm_invalid_json",
+      "summary_failed_reason": "llm_other:InternalServerError",
       "title": "Foundation models for discovering robust biomarkers of neurological disorders from dynamic functional connectivity",
       "triage": {
         "confidence": 1.0,
@@ -1042,6 +1440,115 @@
           "Evaluates five pretrained EEG foundation models (5M-157M parameters)",
           "Focuses on channel adaptation for scaling and pooling data across heterogeneous montages",
           "Benchmarks these models across five downstream tasks and different training regimes"
+        ]
+      }
+    },
+    {
+      "arxiv_id": "2604.23865v3",
+      "arxiv_id_base": "2604.23865",
+      "authors": [
+        "Niels Leif Bracher",
+        "Xavier Intes",
+        "Stefan T. Radev"
+      ],
+      "categories": [
+        "cs.LG",
+        "cs.AI",
+        "stat.ML"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2604.23865v3",
+        "pdf": "https://arxiv.org/pdf/2604.23865v3"
+      },
+      "modalities": [
+        "fmri"
+      ],
+      "published_date": "2026-04-26",
+      "summary": {
+        "arxiv_id_base": "2604.23865",
+        "categories": [
+          "cs.LG",
+          "cs.AI",
+          "stat.ML"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "TRIBEv2 synthetic data",
+            "AP news",
+            "Financial Times",
+            "The Guardian",
+            "Reuters"
+          ],
+          "eeg_hours": null,
+          "subjects": null
+        },
+        "detailed_summary": "The paper proposes a method to invert brain foundation models, specifically using TRIBEv2, to decode stimulus properties from synthetic neural responses. By pairing the emulator with LLMs that generate stimuli based on linguistic parameters (e.g., valence, arousal), the authors use simulation-based inference (SBI) to learn a probabilistic mapping from brain maps back to these parameters. Results demonstrate that synthetic encodings preserve stimulus information and that LLMs can serve as controllable generators for in silico neuroscience experiments.",
+        "evaluation": {
+          "benchmarks": [
+            "Synthetic parameter recovery",
+            "Real-world news headline decoding"
+          ],
+          "headline_results": [
+            "Successful recovery of valence and arousal from synthetic brain maps",
+            "Demonstrated ability to decode linguistic properties from real-world news headlines using the learned SBI model"
+          ],
+          "tasks": [
+            "Recovery of linguistic parameters (valence, arousal, dominance, subjectivity, certainty, formality)"
+          ]
+        },
+        "key_points": [
+          "Method for inverting fMRI foundation models: uses simulation-based inference (SBI) to decode stimulus properties from synthetic brain activity generated by TRIBEv2.",
+          "Integrates LLMs as controllable stimulus generators to create synthetic datasets conditioned on linguistic parameters like valence and arousal.",
+          "Shows that synthetic neural encodings preserve sufficient information to recover latent stimulus dimensions, validated on both synthetic and real-world news headlines."
+        ],
+        "limitations": [
+          "Recovery of the 'dominance' parameter is noisier and less stable than others.",
+          "Calibration of the posterior recovery is approximate and not perfectly uniform.",
+          "Potential for generator-specific dependencies and biases introduced by the LLMs.",
+          "Use of marker-based prompts and verbal score bins may introduce regime-like structures in the data.",
+          "The study is a proof-of-concept and may not generalize to all stimulus types."
+        ],
+        "method": {
+          "architecture": "Simulation-Based Inference (SBI) paired with TRIBEv2 and LLM-based stimulus generation",
+          "finetuning": "SBI training on synthetic pairs of parameters and brain maps",
+          "objective": "Posterior estimation of stimulus parameters from synthetic brain maps",
+          "pretraining": "TRIBEv2 foundation model"
+        },
+        "notes": "{\"chars\": 70675, \"error\": null, \"pages\": 13, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8048;max_tokens=8000",
+        "one_liner": "A framework using simulation-based inference to recover stimulus properties from synthetic brain activity generated by a foundation model.",
+        "open_source": {
+          "code_url": "https://github.com/stefanradev93/brain-inversion",
+          "license": "unknown",
+          "weights_url": null
+        },
+        "paper_type": "method",
+        "published_date": "2026-04-26",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [],
+          "paper_type": [],
+          "tokenization": [],
+          "topology": []
+        },
+        "title": "Inverting Foundation Models of Brain Function with Simulation-Based Inference",
+        "unique_contribution": "Demonstrates the feasibility of recovering latent stimulus properties from synthetic brain activity generated by a foundation model using simulation-based inference.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "Inverting Foundation Models of Brain Function with Simulation-Based Inference",
+      "triage": {
+        "confidence": 0.9,
+        "decision": "accept",
+        "modalities": [
+          "fmri"
+        ],
+        "reasons": [
+          "The paper explicitly discusses inverting 'Foundation models of brain function' and uses a brain emulator (TRIBEv2) as a core component.",
+          "The study focuses on decoding stimulus properties from synthetic brain activity generated by a brain foundation model.",
+          "The methodology involves pairing a brain emulator with LLMs to explore inverse design with foundation brain models."
         ]
       }
     },
@@ -1489,9 +1996,9 @@
     }
   ],
   "stats": {
-    "accepted": 15,
+    "accepted": 18,
     "candidates": 89,
-    "summarized": 12
+    "summarized": 17
   },
   "top_picks": [
     "2605.00857",

@@ -128,7 +128,7 @@
       "href": "digest/2026-08/index.html",
       "json_path": "digest/2026-08/papers.json",
       "modality_counts": {
-        "eeg": 14,
+        "eeg": 15,
         "fmri": 3,
         "fnirs": 0,
         "ieeg": 0,
@@ -137,11 +137,11 @@
       },
       "month": "2026-08",
       "month_label": "August 2026",
-      "month_rev": "651b8ea2489abaa0",
+      "month_rev": "c64ecfa2be6394bd",
       "stats": {
-        "accepted": 20,
+        "accepted": 21,
         "candidates": 105,
-        "summarized": 17
+        "summarized": 18
       }
     },
     {
@@ -197,11 +197,11 @@
       },
       "month": "2026-06",
       "month_label": "June 2026",
-      "month_rev": "9c7a2c8ea94c9cbe",
+      "month_rev": "0818d738da76b849",
       "stats": {
         "accepted": 22,
         "candidates": 119,
-        "summarized": 18
+        "summarized": 19
       }
     },
     {
@@ -229,11 +229,11 @@
       },
       "month": "2026-05",
       "month_label": "May 2026",
-      "month_rev": "bea2925a8183bc8d",
+      "month_rev": "c633139d58f56022",
       "stats": {
         "accepted": 38,
         "candidates": 166,
-        "summarized": 34
+        "summarized": 35
       }
     },
     {
@@ -250,20 +250,20 @@
       "href": "digest/2026-04/index.html",
       "json_path": "digest/2026-04/papers.json",
       "modality_counts": {
-        "eeg": 6,
-        "fmri": 5,
+        "eeg": 8,
+        "fmri": 6,
         "fnirs": 0,
-        "ieeg": 0,
+        "ieeg": 1,
         "meg": 1,
         "spikes": 3
       },
       "month": "2026-04",
       "month_label": "April 2026",
-      "month_rev": "4c28d5c272812007",
+      "month_rev": "dfdcc889594606bb",
       "stats": {
-        "accepted": 15,
+        "accepted": 18,
         "candidates": 89,
-        "summarized": 12
+        "summarized": 17
       }
     },
     {
@@ -281,7 +281,7 @@
       "json_path": "digest/2026-03/papers.json",
       "modality_counts": {
         "eeg": 7,
-        "fmri": 2,
+        "fmri": 3,
         "fnirs": 0,
         "ieeg": 1,
         "meg": 1,
@@ -289,11 +289,11 @@
       },
       "month": "2026-03",
       "month_label": "March 2026",
-      "month_rev": "bf29f13d7bd34807",
+      "month_rev": "ae157c001092ca24",
       "stats": {
-        "accepted": 10,
+        "accepted": 11,
         "candidates": 94,
-        "summarized": 7
+        "summarized": 10
       }
     },
     {
@@ -310,51 +310,59 @@
       "href": "digest/2026-02/index.html",
       "json_path": "digest/2026-02/papers.json",
       "modality_counts": {
-        "eeg": 12,
-        "fmri": 2,
+        "eeg": 14,
+        "fmri": 4,
         "fnirs": 0,
         "ieeg": 2,
-        "meg": 3,
+        "meg": 4,
         "spikes": 0
       },
       "month": "2026-02",
       "month_label": "February 2026",
-      "month_rev": "5b00129c2d8723a2",
+      "month_rev": "a11f01447566411d",
       "stats": {
-        "accepted": 16,
+        "accepted": 19,
         "candidates": 96,
-        "summarized": 10
-      }
-    },
-    {
-      "empty_state": "has_papers",
-      "featured": null,
-      "href": "digest/2026-01/index.html",
-      "json_path": "digest/2026-01/papers.json",
-      "modality_counts": {
-        "eeg": 6,
-        "fmri": 0,
-        "fnirs": 0,
-        "ieeg": 0,
-        "meg": 0,
-        "spikes": 0
-      },
-      "month": "2026-01",
-      "month_label": "January 2026",
-      "month_rev": "6f7f857bb8c63c4b",
-      "stats": {
-        "accepted": 6,
-        "candidates": 22,
-        "summarized": 6
+        "summarized": 17
       }
     },
     {
       "empty_state": "has_papers",
       "featured": {
-        "abs_url": "http://arxiv.org/abs/2512.19097v2",
-        "arxiv_id_base": "2512.19097",
+        "abs_url": "http://arxiv.org/abs/2601.17883v3",
+        "arxiv_id_base": "2601.17883",
         "modalities": [
           "eeg"
+        ],
+        "one_liner": "Comprehensive benchmark of 12 open-source EEG foundation models across 13 datasets spanning 9 BCI paradigms.",
+        "title": "EEG Foundation Models: Progresses, Benchmarking, and Open Problems"
+      },
+      "href": "digest/2026-01/index.html",
+      "json_path": "digest/2026-01/papers.json",
+      "modality_counts": {
+        "eeg": 7,
+        "fmri": 2,
+        "fnirs": 0,
+        "ieeg": 0,
+        "meg": 2,
+        "spikes": 3
+      },
+      "month": "2026-01",
+      "month_label": "January 2026",
+      "month_rev": "f5f45b0d2d3372ca",
+      "stats": {
+        "accepted": 12,
+        "candidates": 93,
+        "summarized": 7
+      }
+    },
+    {
+      "empty_state": "has_papers",
+      "featured": {
+        "abs_url": "http://arxiv.org/abs/2512.19097v3",
+        "arxiv_id_base": "2512.19097",
+        "modalities": [
+          "ieeg"
         ],
         "one_liner": "DIVER-1 is a family of EEG/iEEG foundation models trained on 59.3k hours of diverse electrophysiological data, achieving state-of-the-art performance across established benchmarks.",
         "title": "DIVER-1 : Deep Integration of Vast Electrophysiological Recordings at Scale"
@@ -362,20 +370,20 @@
       "href": "digest/2025-12/index.html",
       "json_path": "digest/2025-12/papers.json",
       "modality_counts": {
-        "eeg": 3,
-        "fmri": 0,
+        "eeg": 2,
+        "fmri": 2,
         "fnirs": 0,
-        "ieeg": 0,
+        "ieeg": 4,
         "meg": 0,
-        "spikes": 0
+        "spikes": 1
       },
       "month": "2025-12",
       "month_label": "December 2025",
-      "month_rev": "1be5af070d2b5c95",
+      "month_rev": "0b2c9c74174008ed",
       "stats": {
-        "accepted": 3,
-        "candidates": 15,
-        "summarized": 3
+        "accepted": 9,
+        "candidates": 86,
+        "summarized": 6
       }
     },
     {
@@ -392,20 +400,20 @@
       "href": "digest/2025-11/index.html",
       "json_path": "digest/2025-11/papers.json",
       "modality_counts": {
-        "eeg": 8,
-        "fmri": 0,
+        "eeg": 11,
+        "fmri": 1,
         "fnirs": 0,
         "ieeg": 0,
         "meg": 0,
-        "spikes": 0
+        "spikes": 3
       },
       "month": "2025-11",
       "month_label": "November 2025",
-      "month_rev": "6005f0812c9c63da",
+      "month_rev": "053567b10c04d816",
       "stats": {
-        "accepted": 8,
-        "candidates": 36,
-        "summarized": 8
+        "accepted": 15,
+        "candidates": 111,
+        "summarized": 13
       }
     },
     {

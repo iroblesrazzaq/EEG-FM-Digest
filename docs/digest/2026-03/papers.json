@@ -21,8 +21,88 @@
         "fmri"
       ],
       "published_date": "2026-03-01",
-      "summary": null,
-      "summary_failed_reason": "llm_invalid_json",
+      "summary": {
+        "arxiv_id_base": "2603.01135",
+        "categories": [
+          "cs.AI"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "HBN",
+            "HCP",
+            "QTIM",
+            "GSP",
+            "ABIDE",
+            "ADHD",
+            "MDD"
+          ],
+          "eeg_hours": null,
+          "subjects": 10033.0
+        },
+        "detailed_summary": "FCN-LLM proposes a multi-scale encoder that extracts ROI, subnetwork, and whole-brain features from resting-state fMRI connectivity matrices and projects them into an LLM's semantic space. Unlike previous FCN foundation models that rely on task-specific classifiers, this approach uses multi-paradigm instruction tuning (predictive, judgment, and comparative tasks) across 19 subject attributes. The model is trained in two stages—initial alignment and joint refinement—demonstrating superior zero-shot generalization on unseen datasets compared to supervised and existing foundation models.",
+        "evaluation": {
+          "benchmarks": [
+            "Cross-dataset zero-shot evaluation"
+          ],
+          "headline_results": [
+            "Outperforms supervised and existing foundation models in zero-shot generalization across 19 attributes."
+          ],
+          "tasks": [
+            "Zero-shot attribute prediction",
+            "Demographic classification",
+            "Phenotype identification",
+            "Psychiatric condition detection"
+          ]
+        },
+        "key_points": [
+          "New fMRI foundation model: FCN-LLM aligns functional connectivity networks with LLMs using a multi-scale encoder and instruction tuning.",
+          "Employs a two-stage learning strategy (alignment then joint refinement) across 19 subject attributes using predictive, judgment, and comparative paradigms.",
+          "Achieves state-of-the-art zero-shot generalization on unseen datasets, outperforming conventional supervised and FCN foundation models."
+        ],
+        "limitations": [
+          "Slightly lower performance than supervised models on in-domain test sets.",
+          "Reliance on synthesized instruction-answer pairs for training.",
+          "Potential noise introduced by sliding-window data augmentation in Stage I.",
+          "Dependence on the quality of the underlying pre-trained LLM."
+        ],
+        "method": {
+          "architecture": "Multi-scale FCN encoder (ROI, subnetwork, GCN-based whole-brain) projected via MLP into a pre-trained LLM.",
+          "finetuning": "Stage II: Refinement phase where both the LLM and encoder are jointly tuned on original FCN data.",
+          "objective": "Multi-task instruction tuning using predictive, judgment, and comparative paradigms.",
+          "pretraining": "Stage I: Alignment phase where the LLM is frozen and the encoder is trained on augmented FCN data."
+        },
+        "notes": "{\"chars\": 68194, \"error\": null, \"pages\": 21, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8064;max_tokens=8000",
+        "one_liner": "A framework that aligns fMRI-derived functional connectivity networks with LLMs via multi-scale encoding and multi-task instruction tuning for zero-shot brain attribute prediction.",
+        "open_source": {
+          "code_url": null,
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "new_model",
+        "published_date": "2026-03-01",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [
+            "autoregressive"
+          ],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [
+            "latent-tokens"
+          ],
+          "topology": [
+            "fixed-montage"
+          ]
+        },
+        "title": "FCN-LLM: Empower LLM for Brain Functional Connectivity Network Understanding via Graph-level Multi-task Instruction Tuning",
+        "unique_contribution": "Introduces a paradigm for aligning brain functional connectivity networks with LLMs through multi-scale graph encoding and multi-task instruction tuning to enable zero-shot understanding of brain networks.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
       "title": "FCN-LLM: Empower LLM for Brain Functional Connectivity Network Understanding via Graph-level Multi-task Instruction Tuning",
       "triage": {
         "confidence": 0.9,
@@ -57,8 +137,86 @@
         "spikes"
       ],
       "published_date": "2026-03-04",
-      "summary": null,
-      "summary_failed_reason": "llm_other:InternalServerError",
+      "summary": {
+        "arxiv_id_base": "2603.13321",
+        "categories": [
+          "eess.AS",
+          "cs.SD"
+        ],
+        "data_scale": {
+          "channels": 256.0,
+          "datasets": [
+            "Card et al.",
+            "Willett et al.",
+            "Kunz et al."
+          ],
+          "eeg_hours": null,
+          "subjects": 3.0
+        },
+        "detailed_summary": "The paper proposes BrainWhisperer, which leverages the phonetic and linguistic priors of the Whisper ASR model to decode speech from microelectrode array (MEA) recordings. It introduces windowed self-attention for articulatory continuity and hierarchical low-rank projections to handle session-to-session non-stationarity. Evaluated on the Card et al. dataset, the model achieves a state-of-the-art end-to-end word error rate (WER) of 8.7% and demonstrates improved performance through cross-dataset training.",
+        "evaluation": {
+          "benchmarks": [
+            "Card et al. dataset",
+            "Brain-to-Text '25 competition"
+          ],
+          "headline_results": [
+            "Achieved 8.7% E2E Word Error Rate (WER)",
+            "Outperformed RNN-based baselines in E2E decoding"
+          ],
+          "tasks": [
+            "End-to-end speech decoding",
+            "Cross-dataset generalization"
+          ]
+        },
+        "key_points": [
+          "New spiking foundation model: Adapts the Whisper ASR architecture to decode intracortical MEA recordings into text.",
+          "Hybrid objective: Combines CTC loss for phoneme prediction and cross-entropy loss for word generation, utilizing LoRA for decoder fine-tuning.",
+          "Strong generalization: Achieves a record 8.7% E2E WER and shows that cross-dataset training improves performance on individual datasets without fine-tuning."
+        ],
+        "limitations": [
+          "Relies on high-resolution MEA recordings which are invasive.",
+          "Requires user cooperation for successful decoding.",
+          "Performance still slightly behind the best phoneme-based decoders with heavy rescoring.",
+          "Small total number of subjects compared to traditional ASR datasets."
+        ],
+        "method": {
+          "architecture": "Modified Whisper architecture with a convolutional neural embedder, hierarchical low-rank projections, windowed self-attention in early encoder layers, and a dual-head output (CTC for phonemes, LoRA-tuned decoder for text).",
+          "finetuning": "Fine-tuned on neural MEA data using a two-phase training step to optimize both CTC and CE heads.",
+          "objective": "Hybrid loss combining Connectionist Temporal Classification (CTC) and Cross-Entropy (CE).",
+          "pretraining": "Pretrained on large-scale ASR data via the original Whisper model."
+        },
+        "notes": "{\"chars\": 19939, \"error\": null, \"pages\": 5, \"tool\": \"pymupdf\"};input_mode=fulltext;prompt_tokens=6614",
+        "one_liner": "A neural speech decoder that adapts the pretrained Whisper ASR model to decode continuous speech from intracortical MEA recordings.",
+        "open_source": {
+          "code_url": null,
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "new_model",
+        "published_date": "2026-03-04",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [
+            "discrete-code-prediction",
+            "autoregressive"
+          ],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [
+            "latent-tokens"
+          ],
+          "topology": [
+            "channel-flexible"
+          ]
+        },
+        "title": "BrainWhisperer: Leveraging Large-Scale ASR Models for Neural Speech Decoding",
+        "unique_contribution": "Integrates a large-scale pretrained ASR model with neural data using a hybrid CTC/cross-entropy objective and domain-specific projections to enable cross-subject generalization.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
       "title": "BrainWhisperer: Leveraging Large-Scale ASR Models for Neural Speech Decoding",
       "triage": {
         "confidence": 0.9,
@@ -702,6 +860,117 @@
       }
     },
     {
+      "arxiv_id": "2603.20348v1",
+      "arxiv_id_base": "2603.20348",
+      "authors": [
+        "Jiaxing Xu",
+        "Jingying Ma",
+        "Xin Lin",
+        "Yuxiao Liu",
+        "Kai He",
+        "Qika Lin",
+        "Yiping Ke",
+        "Yang Li",
+        "Dinggang Shen",
+        "Mengling Feng"
+      ],
+      "categories": [
+        "cs.CV"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2603.20348v1",
+        "pdf": "https://arxiv.org/pdf/2603.20348v1"
+      },
+      "modalities": [
+        "fmri"
+      ],
+      "published_date": "2026-03-20",
+      "summary": {
+        "arxiv_id_base": "2603.20348",
+        "categories": [
+          "cs.CV"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "17 fMRI datasets"
+          ],
+          "eeg_hours": null,
+          "subjects": 20000.0
+        },
+        "detailed_summary": "The paper proposes MV-BrainFM, a foundation model for brain network analysis designed to learn generalizable representations from networks constructed with arbitrary atlases. It introduces a Transformer-based architecture that incorporates anatomical distance information to guide inter-regional interactions and an unsupervised cross-view consistency learning strategy to align representations from multiple atlases of the same subject. The model was pretrained on 17 fMRI datasets encompassing over 20,000 subjects, demonstrating superior performance over 14 existing foundation models and task-specific baselines.",
+        "evaluation": {
+          "benchmarks": [
+            "Single-atlas settings",
+            "Multi-atlas settings"
+          ],
+          "headline_results": [
+            "Outperformed 14 existing foundation models and task-specific baselines"
+          ],
+          "tasks": [
+            "Neurological disorder identification"
+          ]
+        },
+        "key_points": [
+          "New fMRI foundation model: MV-BrainFM learns scalable brain network representations across arbitrary atlases using a unified multi-view pretraining paradigm.",
+          "Integrates anatomical distance priors into a Transformer backbone and employs cross-view consistency learning to align heterogeneous network views in a shared latent space.",
+          "Pretrained on >20k subjects from 17 datasets, consistently outperforming 14 existing brain network foundation models and task-specific baselines."
+        ],
+        "limitations": [
+          "Reliance on the availability of multiple atlases for the same subjects to fully leverage cross-view consistency.",
+          "Computational overhead associated with processing multiple views during the pretraining phase.",
+          "Potential sensitivity to the quality and alignment of the anatomical distance priors used."
+        ],
+        "method": {
+          "architecture": "Transformer-based architecture incorporating anatomical distance priors",
+          "finetuning": "Task-specific finetuning for neurological disorder identification",
+          "objective": "Unsupervised cross-view consistency learning",
+          "pretraining": "Unified multi-view pretraining paradigm across 17 datasets"
+        },
+        "notes": "{\"chars\": 87561, \"error\": null, \"pages\": 16, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8233;max_tokens=8000",
+        "one_liner": "A multi-view fMRI foundation model that learns atlas-agnostic brain network representations using cross-view consistency and anatomical priors.",
+        "open_source": {
+          "code_url": "https://github.com/AngusMonroe/MV-BrainFM",
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "new_model",
+        "published_date": "2026-03-20",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [
+            "contrastive"
+          ],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [],
+          "topology": [
+            "topology-agnostic"
+          ]
+        },
+        "title": "Toward a Multi-View Brain Network Foundation Model: Cross-View Consistency Learning Across Arbitrary Atlases",
+        "unique_contribution": "Introduces a multi-view pretraining framework that aligns brain network representations across arbitrary atlases using cross-view consistency learning and anatomical distance priors.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "Toward a Multi-View Brain Network Foundation Model: Cross-View Consistency Learning Across Arbitrary Atlases",
+      "triage": {
+        "confidence": 1.0,
+        "decision": "accept",
+        "modalities": [
+          "fmri"
+        ],
+        "reasons": [
+          "Proposes MV-BrainFM, a foundation model designed to learn generalizable and scalable representations from brain networks",
+          "Uses a multi-view pretraining paradigm across 17 fMRI datasets with over 20K subjects",
+          "Explicitly aims for broad transfer across arbitrary atlases and multiple datasets"
+        ]
+      }
+    },
+    {
       "arxiv_id": "2603.28122v1",
       "arxiv_id_base": "2603.28122",
       "authors": [
@@ -945,15 +1214,15 @@
     }
   ],
   "stats": {
-    "accepted": 10,
+    "accepted": 11,
     "candidates": 94,
-    "summarized": 7
+    "summarized": 10
   },
   "top_picks": [
     "2603.29176",
     "2603.26716",
+    "2603.20348",
     "2603.19100",
-    "2603.16739",
-    "2603.16281"
+    "2603.16739"
   ]
 }

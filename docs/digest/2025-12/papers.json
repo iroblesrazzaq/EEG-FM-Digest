@@ -3,6 +3,311 @@
   "month": "2025-12",
   "papers": [
     {
+      "arxiv_id": "2512.01199v1",
+      "arxiv_id_base": "2512.01199",
+      "authors": [
+        "Vinam Arora",
+        "Divyansha Lachi",
+        "Ian J. Knight",
+        "Mehdi Azabou",
+        "Blake Richards",
+        "Cole L. Hurwitz",
+        "Josh Siegle",
+        "Eva L. Dyer"
+      ],
+      "categories": [
+        "cs.LG",
+        "q-bio.NC"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2512.01199v1",
+        "pdf": "https://arxiv.org/pdf/2512.01199v1"
+      },
+      "modalities": [
+        "spikes"
+      ],
+      "published_date": "2025-12-01",
+      "summary": {
+        "arxiv_id_base": "2512.01199",
+        "categories": [
+          "cs.LG",
+          "q-bio.NC"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "Allen VC Neuropixels",
+            "Steinmetz",
+            "IBL",
+            "Bugeon"
+          ],
+          "eeg_hours": null,
+          "subjects": null
+        },
+        "detailed_summary": "NuCLR is a self-supervised framework designed to learn representations of neural activity that capture neuron identity by integrating population context. It employs a spatiotemporal transformer that processes activity as patched-token sequences and uses a contrastive objective to align representations of the same neuron across different temporal views. The model achieves state-of-the-art performance in decoding cell type and brain region across multiple electrophysiology and calcium imaging datasets, demonstrating strong zero-shot generalization to unseen animals.",
+        "evaluation": {
+          "benchmarks": [
+            "Transductive",
+            "Transductive zero-shot",
+            "Inductive zero-shot"
+          ],
+          "headline_results": [
+            "Achieved state-of-the-art performance in cell type and brain region decoding.",
+            "Strong zero-shot generalization to unseen animals.",
+            "Label-efficient: 12.5% of labels outperformed baselines."
+          ],
+          "tasks": [
+            "Cell type decoding",
+            "Brain region decoding"
+          ]
+        },
+        "key_points": [
+          "New spiking and calcium imaging foundation model: NuCLR learns neuron-level representations using a spatiotemporal transformer and a contrastive objective.",
+          "Achieves state-of-the-art cell type and brain region decoding with strong zero-shot generalization to unseen animals.",
+          "Provides the first systematic scaling analysis showing that increasing the number of animals in pretraining improves neuron identity decoding."
+        ],
+        "limitations": [
+          "Relies on the availability of large-scale unlabeled datasets for effective scaling.",
+          "Evaluation is primarily focused on linear decoding rather than complex downstream behavioral tasks.",
+          "Performance may vary depending on the quality of neuron sorting and segmentation in the input data."
+        ],
+        "method": {
+          "architecture": "Permutation-equivariant spatiotemporal transformer with temporal transformer blocks and spatial attention layers.",
+          "finetuning": "Linear decoding for cell type and brain region identification.",
+          "objective": "Sample-wise contrastive loss pulling together representations of the same neuron across two different temporal views of the same population.",
+          "pretraining": "Self-supervised contrastive learning on unlabeled neural population activity across multiple animals."
+        },
+        "notes": "{\"chars\": 78242, \"error\": null, \"pages\": 23, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8185;max_tokens=8000",
+        "one_liner": "A self-supervised framework that learns neuron-level representations by contrasting a neuron's activity against its population context to decode cell type and brain region.",
+        "open_source": {
+          "code_url": "https://github.com/nerdslab/nuclr",
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "new_model",
+        "published_date": "2025-12-01",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [
+            "contrastive"
+          ],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [
+            "time-patch"
+          ],
+          "topology": [
+            "topology-agnostic"
+          ]
+        },
+        "title": "Know Thyself by Knowing Others: Learning Neuron Identity from Population Context",
+        "unique_contribution": "Introduces a permutation-equivariant spatiotemporal transformer and contrastive objective to learn neuron-level representations that generalize across animals for identity decoding.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "Know Thyself by Knowing Others: Learning Neuron Identity from Population Context",
+      "triage": {
+        "confidence": 1.0,
+        "decision": "accept",
+        "modalities": [
+          "spikes"
+        ],
+        "reasons": [
+          "Introduces NuCLR, a self-supervised framework for general-purpose representations of neural activity",
+          "Demonstrates strong zero-shot generalization to unseen animals across multiple datasets",
+          "Includes a systematic scaling analysis showing that increasing pretraining data (number of animals) improves performance",
+          "Uses electrophysiology and calcium imaging data"
+        ]
+      }
+    },
+    {
+      "arxiv_id": "2512.13717v1",
+      "arxiv_id_base": "2512.13717",
+      "authors": [
+        "Ekaterina Sysoykova",
+        "Bernhard Anzengruber-Tanase",
+        "Michael Haslgrubler",
+        "Philipp Seidl",
+        "Alois Ferscha"
+      ],
+      "categories": [
+        "cs.LG",
+        "cs.AI"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2512.13717v1",
+        "pdf": "https://arxiv.org/pdf/2512.13717v1"
+      },
+      "modalities": [
+        "eeg"
+      ],
+      "published_date": "2025-12-09",
+      "summary": {
+        "arxiv_id_base": "2512.13717",
+        "categories": [
+          "cs.LG",
+          "cs.AI"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "TUH Event Corpus"
+          ],
+          "eeg_hours": null,
+          "subjects": 200.0
+        },
+        "detailed_summary": "The paper proposes a Federated Few-Shot Learning (FFSL) framework designed for personalized seizure detection under strict privacy and data scarcity constraints. The method first fine-tunes a pretrained Biosignal Transformer (BIOT) across simulated decentralized hospital sites to learn global representations, followed by a few-shot personalization stage that adapts the classifier to individual patients using only five labeled EEG segments. Evaluation on the TUH Event Corpus shows that while federated fine-tuning slightly underperforms centralized training, the subsequent few-shot personalization significantly boosts patient-specific performance, achieving an average balanced accuracy of 0.77.",
+        "evaluation": {
+          "benchmarks": [
+            "TUH Event Corpus"
+          ],
+          "headline_results": [
+            "Federated fine-tuning (Stage 1) achieved balanced accuracy of 0.43.",
+            "FFSL personalization (Stage 2) reached an average balanced accuracy of 0.77, Cohen's kappa of 0.62, and weighted F1 of 0.73."
+          ],
+          "tasks": [
+            "Epileptic seizure detection"
+          ]
+        },
+        "key_points": [
+          "Method for EEG foundation model adaptation: A two-stage federated few-shot learning (FFSL) framework for personalized seizure detection.",
+          "Utilizes a pretrained Biosignal Transformer (BIOT) as a backbone, fine-tuning it via Federated Averaging (FedAvg) to learn global representations without sharing raw data.",
+          "Achieves an average balanced accuracy of 0.77 for patient-specific detection using only 5 labeled samples per patient."
+        ],
+        "limitations": [
+          "Simulated hospital sites rather than real-world decentralized deployment.",
+          "Performance of the federated global model is lower than the centralized baseline.",
+          "Evaluation limited to a single dataset (TUH Event Corpus).",
+          "Few-shot support set is small (5 samples), which may not capture all seizure variability for some patients."
+        ],
+        "method": {
+          "architecture": "Pretrained Biosignal Transformer (BIOT) encoder with a lightweight ELU+linear classifier.",
+          "finetuning": "Two-stage process: 1) Federated fine-tuning of the full model using FedAvg across 4 simulated sites; 2) Federated few-shot personalization of the classifier using weighted local-global parameter interpolation.",
+          "objective": "Supervised classification of six EEG event classes.",
+          "pretraining": "BIOT was pretrained on 5 million EEG samples."
+        },
+        "notes": "{\"chars\": 43359, \"error\": null, \"pages\": 12, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8067;max_tokens=8000",
+        "one_liner": "A two-stage federated few-shot learning framework for personalized EEG seizure detection using a pretrained biosignal transformer.",
+        "open_source": {
+          "code_url": null,
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "method",
+        "published_date": "2025-12-09",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [],
+          "paper_type": [
+            "post-training"
+          ],
+          "tokenization": [
+            "time-patch"
+          ],
+          "topology": [
+            "fixed-montage"
+          ]
+        },
+        "title": "Federated Few-Shot Learning for Epileptic Seizure Detection Under Privacy Constraints",
+        "unique_contribution": "Combines federated learning for privacy-preserving global representation learning with few-shot personalization to adapt seizure detection to individual patients with minimal labeled data.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "Federated Few-Shot Learning for Epileptic Seizure Detection Under Privacy Constraints",
+      "triage": {
+        "confidence": 0.9,
+        "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
+        "reasons": [
+          "uses a pretrained biosignal transformer (BIOT) as a base model",
+          "focuses on fine-tuning and adaptation of a pretrained model for personalized tasks",
+          "utilizes EEG recordings as the primary data source"
+        ]
+      }
+    },
+    {
+      "arxiv_id": "2512.11582v2",
+      "arxiv_id_base": "2512.11582",
+      "authors": [
+        "Sam Gijsen",
+        "Marc-Andre Schulz",
+        "Kerstin Ritter"
+      ],
+      "categories": [
+        "cs.LG",
+        "cs.CV",
+        "q-bio.NC"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2512.11582v2",
+        "pdf": "https://arxiv.org/pdf/2512.11582v2"
+      },
+      "modalities": [
+        "fmri"
+      ],
+      "published_date": "2025-12-12",
+      "summary": null,
+      "summary_failed_reason": "llm_invalid_json",
+      "title": "Brain-Semantoks: Learning Semantic Tokens of Brain Dynamics with a Self-Distilled Foundation Model",
+      "triage": {
+        "confidence": 1.0,
+        "decision": "accept",
+        "modalities": [
+          "fmri"
+        ],
+        "reasons": [
+          "The paper explicitly introduces a 'self-distilled foundation model' for fMRI time series.",
+          "It uses a self-supervised framework to learn abstract representations intended for broad reuse across downstream tasks.",
+          "The authors provide scaling analyses showing that more unlabeled data improves out-of-distribution performance."
+        ]
+      }
+    },
+    {
+      "arxiv_id": "2512.12135v1",
+      "arxiv_id_base": "2512.12135",
+      "authors": [
+        "Lucine L. Oganesian",
+        "Saba Hashemi",
+        "Maryam M. Shanechi"
+      ],
+      "categories": [
+        "cs.LG",
+        "cs.AI",
+        "q-bio.NC"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2512.12135v1",
+        "pdf": "https://arxiv.org/pdf/2512.12135v1"
+      },
+      "modalities": [
+        "ieeg"
+      ],
+      "published_date": "2025-12-13",
+      "summary": null,
+      "summary_failed_reason": "llm_other:InternalServerError",
+      "title": "BaRISTA: Brain Scale Informed Spatiotemporal Representation of Human Intracranial Neural Activity",
+      "triage": {
+        "confidence": 1.0,
+        "decision": "accept",
+        "modalities": [
+          "ieeg"
+        ],
+        "reasons": [
+          "Explicitly proposes a spatiotemporal transformer model for neurofoundation models of intracranial recordings",
+          "Uses a self-supervised masked latent reconstruction task for pretraining",
+          "Evaluates the model on publicly available multiregional iEEG data to enhance downstream decoding",
+          "Focuses on generalizable representations across spatial scales for brain network patterns"
+        ]
+      }
+    },
+    {
       "arxiv_id": "2512.12210v2",
       "arxiv_id_base": "2512.12210",
       "authors": [
@@ -22,6 +327,9 @@
         "abs": "http://arxiv.org/abs/2512.12210v2",
         "pdf": "https://arxiv.org/pdf/2512.12210v2"
       },
+      "modalities": [
+        "eeg"
+      ],
       "published_date": "2025-12-13",
       "summary": {
         "arxiv_id_base": "2512.12210",
@@ -101,81 +409,90 @@
       "summary_failed_reason": null,
       "title": "EEG-DLite: Dataset Distillation for Efficient Large EEG Model Training",
       "triage": {
-        "confidence": 0.95,
+        "confidence": 1.0,
         "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
         "reasons": [
-          "explicitly targets EEG foundation model training efficiency",
-          "introduces data distillation framework for EEG-FM pre-training",
-          "demonstrates performance gains with reduced dataset size"
+          "The paper explicitly targets the training of 'large-scale EEG foundation models'",
+          "It proposes a data distillation framework specifically for 'efficient pre-training' of these models",
+          "The goal is to curate a subset of data that retains diversity essential for 'effective foundation model training'"
         ]
       }
     },
     {
-      "arxiv_id": "2512.15250v1",
-      "arxiv_id_base": "2512.15250",
+      "arxiv_id": "2512.15830v1",
+      "arxiv_id_base": "2512.15830",
       "authors": [
-        "Youssef Ghallab",
-        "Omar Iraqy",
-        "Mohamed Kandil",
-        "Mohamed Ashraf",
-        "Saadeldine Eletter",
-        "Morougue Ghazal",
-        "Ayman Khalafallah",
-        "Nagwa El-Makky"
+        "Linnea Evanson",
+        "Mingfang Zhang",
+        "Hubert Banville",
+        "Saarang Panchavati",
+        "Pierre Bourdillon",
+        "Jean-Rémi King"
       ],
       "categories": [
-        "cs.LG",
-        "cs.AI"
+        "cs.SD",
+        "cs.CL",
+        "q-bio.NC"
       ],
       "links": {
-        "abs": "http://arxiv.org/abs/2512.15250v1",
-        "pdf": "https://arxiv.org/pdf/2512.15250v1"
+        "abs": "http://arxiv.org/abs/2512.15830v1",
+        "pdf": "https://arxiv.org/pdf/2512.15830v1"
       },
+      "modalities": [
+        "ieeg"
+      ],
       "published_date": "2025-12-17",
       "summary": {
-        "arxiv_id_base": "2512.15250",
+        "arxiv_id_base": "2512.15830",
         "categories": [
-          "cs.LG",
-          "cs.AI"
+          "cs.SD",
+          "cs.CL",
+          "q-bio.NC"
         ],
         "data_scale": {
-          "channels": 16.0,
+          "channels": null,
           "datasets": [
-            "DREAMER"
+            "Clinical iEEG and ambient audio recordings"
           ],
-          "eeg_hours": null,
-          "subjects": 23.0
+          "eeg_hours": 357.0,
+          "subjects": 3.0
         },
-        "detailed_summary": "This paper proposes a multi-modal physiological signal analysis framework that leverages foundation models for both ECG and EEG. The authors adapt the CBraMod architecture for large-scale self-supervised ECG pretraining using a dual-masking strategy to capture intra- and inter-lead dependencies, while utilizing a pre-trained CBraMod encoder for EEG. These modality-specific encoders are then fused via simple embedding concatenation, allowing the classification head to learn cross-modal interactions. Evaluated on emotion recognition using the DREAMER dataset, the approach achieves near state-of-the-art performance across valence, arousal, and dominance dimensions, demonstrating that carefully designed physiological encoders with straightforward fusion can substantially improve downstream performance despite limited multi-modal supervision.",
+        "detailed_summary": "The paper proposes a supervised pretraining framework that aligns week-long intracranial EEG (iEEG) recordings with audio embeddings from wav2vec 2.0 using a contrastive CLIP-like objective. This approach leverages large-scale, uncontrolled clinical data to improve the decoding of speech in controlled experimental tasks, showing that performance gains scale log-linearly with the amount of pretraining data. Evidence from three patients demonstrates that pretraining followed by finetuning significantly outperforms models trained only on task-specific data.",
         "evaluation": {
           "benchmarks": [
-            "DREAMER dataset"
+            "The Little Prince audiobook dataset"
           ],
           "headline_results": [
-            "Near state-of-the-art AUC and F1 scores across valence, arousal, and dominance tasks"
+            "Pretraining + finetuning significantly outperforms baseline (task-only training)",
+            "Performance scales log-linearly with pretraining data size",
+            "wav2vec 2.0 features outperform melspectrograms"
           ],
           "tasks": [
-            "emotion recognition"
+            "Speech decoding (audiobook retrieval)"
           ]
         },
         "key_points": [
-          "New multi-modal physiological signal analysis framework combining pre-trained CBraMod EEG encoder with self-supervised ECG pretraining using dual-masking strategy.",
-          "Simple embedding concatenation fusion of modality-specific representations achieves near state-of-the-art emotion recognition performance on DREAMER dataset across valence, arousal, and dominance tasks.",
-          "Demonstrates effectiveness of foundation model approaches for label-efficient physiological signal analysis with limited multi-modal supervision."
+          "New iEEG foundation model: A contrastive learning framework that leverages week-long clinical recordings to pretrain representations for speech decoding.",
+          "Demonstrates log-linear scaling of downstream task performance as the volume of pretraining data increases.",
+          "Shows that supervised pretraining on ambient audio outperforms self-supervised pretraining for this task."
         ],
         "limitations": [
-          "Fusion strategy relies on simple embedding concatenation which may not fully exploit fine-grained temporal or cross-modal dependencies",
-          "Evaluation limited to emotion recognition task, leaving generalization to broader physiological applications and diverse populations open",
-          "Potential for more advanced fusion mechanisms and synthetic data augmentation to further improve performance"
+          "Small subject sample size (n=3).",
+          "Poor zero-shot generalization due to distribution shift between ambient and clean audio.",
+          "Dependence on high-quality audio recordings from clinical monitoring systems.",
+          "Neural signal drift across days complicates global representation learning."
         ],
         "method": {
-          "architecture": "CBraMod transformer with 12 layers and 8 attention heads",
-          "finetuning": "Simple embedding concatenation fusion followed by classification head with feed-forward network",
-          "objective": "Dual-masking self-supervised pretraining (patch and channel masking) with reconstruction loss",
-          "pretraining": "Large-scale ECG pretraining using dual-masking strategy; EEG uses pre-trained CBraMod encoder"
+          "architecture": "Deep convolutional brain module with Bahdanau attention",
+          "finetuning": "Finetuning on controlled audiobook decoding tasks",
+          "objective": "Supervised contrastive learning (CLIP-style) aligning iEEG with wav2vec 2.0 audio embeddings",
+          "pretraining": "Supervised pretraining on week-long ambient iEEG/audio recordings"
         },
-        "notes": "manual_resummary_prompt_update_arcee;input_mode=fulltext;prompt_tokens=6626",
-        "one_liner": "New EEG foundation model approach combining pre-trained CBraMod encoder with self-supervised ECG pretraining and simple concatenation fusion for emotion recognition.",
+        "notes": "{\"chars\": 54827, \"error\": null, \"pages\": 21, \"tool\": \"pymupdf\"};input_mode=fulltext;prompt_tokens=7948",
+        "one_liner": "A framework for scaling iEEG speech decoding by using supervised contrastive pretraining on week-long clinical recordings.",
         "open_source": {
           "code_url": null,
           "license": null,
@@ -184,11 +501,9 @@
         "paper_type": "new_model",
         "published_date": "2025-12-17",
         "tags": {
-          "backbone": [
-            "transformer"
-          ],
+          "backbone": [],
           "objective": [
-            "masked-reconstruction"
+            "contrastive"
           ],
           "paper_type": [
             "new-model"
@@ -200,25 +515,34 @@
             "channel-flexible"
           ]
         },
-        "title": "Leveraging Foundational Models and Simple Fusion for Multi-modal Physiological Signal Analysis",
-        "unique_contribution": "Introduces a dual-masking strategy for self-supervised ECG pretraining and demonstrates that simple embedding concatenation of pre-trained modality-specific encoders achieves near state-of-the-art emotion recognition performance.",
+        "title": "From Minutes to Days: Scaling Intracranial Speech Decoding with Supervised Pretraining",
+        "unique_contribution": "Introduces a scalable supervised pretraining approach using week-long clinical iEEG and ambient audio to enhance downstream speech decoding performance.",
         "used_fulltext": true
       },
       "summary_failed_reason": null,
-      "title": "Leveraging Foundational Models and Simple Fusion for Multi-modal Physiological Signal Analysis",
+      "title": "From Minutes to Days: Scaling Intracranial Speech Decoding with Supervised Pretraining",
       "triage": {
         "confidence": 0.9,
         "decision": "accept",
+        "modalities": [
+          "ieeg"
+        ],
         "reasons": [
-          "EEG is central modality alongside ECG",
-          "Uses pre-trained CBraMod encoder for EEG foundational representation",
-          "Focuses on foundational model approaches for physiological signals",
-          "Demonstrates label-efficient downstream learning with EEG-FM"
+          "Uses intracranial recordings as the primary data source",
+          "Employs supervised pretraining on a large-scale dataset (week-long recordings) to create representations that outperform task-specific models",
+          "Explicitly discusses scaling laws and the ability to generalize across real-life and controlled task settings"
         ]
       }
     },
     {
-      "arxiv_id": "2512.19097v2",
+      "architecture": {
+        "fact_sheet": null,
+        "hf_repo": null,
+        "hfviewer_url": null,
+        "skip_reason": "not_huggingface",
+        "status": "skipped"
+      },
+      "arxiv_id": "2512.19097v3",
       "arxiv_id_base": "2512.19097",
       "authors": [
         "Danny Dongyeop Han",
@@ -240,9 +564,12 @@
         "cs.AI"
       ],
       "links": {
-        "abs": "http://arxiv.org/abs/2512.19097v2",
-        "pdf": "https://arxiv.org/pdf/2512.19097v2"
+        "abs": "http://arxiv.org/abs/2512.19097v3",
+        "pdf": "https://arxiv.org/pdf/2512.19097v3"
       },
+      "modalities": [
+        "ieeg"
+      ],
       "published_date": "2025-12-22",
       "summary": {
         "arxiv_id_base": "2512.19097",
@@ -325,26 +652,194 @@
         "used_fulltext": true
       },
       "summary_failed_reason": null,
-      "title": "DIVER-1 : Deep Integration of Vast Electrophysiological Recordings at Scale",
+      "title": "DIVER-1: Scaling Intracranial EEG Foundation Models for Transferable Representations",
       "triage": {
-        "confidence": 0.95,
+        "confidence": 1.0,
         "decision": "accept",
+        "modalities": [
+          "ieeg"
+        ],
         "reasons": [
-          "Presents DIVER-1, a family of foundation models for EEG/iEEG",
-          "Trained on largest diverse corpus (59.3k hours, 1.6M channel-hours)",
-          "Achieves state-of-the-art performance across established benchmarks"
+          "Explicitly introduces DIVER-1 as a self-supervised iEEG foundation model",
+          "Pretrained on a large-scale corpus of 5,310 hours of ECoG and SEEG",
+          "Evaluated on held-out benchmarks for transferable representations (Neuroprobe and MAYO)",
+          "Includes a compute-aware scaling study for self-supervised iEEG pretraining"
+        ]
+      }
+    },
+    {
+      "arxiv_id": "2512.19123v1",
+      "arxiv_id_base": "2512.19123",
+      "authors": [
+        "Francesco Carzaniga",
+        "Michael Hersche",
+        "Kaspar Schindler",
+        "Abbas Rahimi"
+      ],
+      "categories": [
+        "cs.LG"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2512.19123v1",
+        "pdf": "https://arxiv.org/pdf/2512.19123v1"
+      },
+      "modalities": [
+        "ieeg"
+      ],
+      "published_date": "2025-12-22",
+      "summary": null,
+      "summary_failed_reason": "llm_invalid_json",
+      "title": "A Composable Channel-Adaptive Architecture for Seizure Classification",
+      "triage": {
+        "confidence": 0.9,
+        "decision": "accept",
+        "modalities": [
+          "ieeg"
+        ],
+        "reasons": [
+          "Uses intracranial EEG (iEEG) as the primary data source",
+          "Explicitly describes pre-training on a large corpus of recordings from multiple heterogeneous subjects",
+          "Focuses on a reusable architecture that is personalized to new subjects via fine-tuning",
+          "Designed for broad transfer across heterogeneous recording setups (channel-adaptive)"
+        ]
+      }
+    },
+    {
+      "arxiv_id": "2512.21881v4",
+      "arxiv_id_base": "2512.21881",
+      "authors": [
+        "Mo Wang",
+        "Junfeng Xia",
+        "Wenhao Ye",
+        "Enyu Liu",
+        "Kaining Peng",
+        "Jianfeng Feng",
+        "Quanying Liu",
+        "Hongkai Wen"
+      ],
+      "categories": [
+        "cs.CV",
+        "q-bio.NC"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2512.21881v4",
+        "pdf": "https://arxiv.org/pdf/2512.21881v4"
+      },
+      "modalities": [
+        "fmri"
+      ],
+      "published_date": "2025-12-26",
+      "summary": {
+        "arxiv_id_base": "2512.21881",
+        "categories": [
+          "cs.CV",
+          "q-bio.NC"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "HCP",
+            "CHCP",
+            "AOMIC",
+            "ABCD"
+          ],
+          "eeg_hours": null,
+          "subjects": 4129.0
+        },
+        "detailed_summary": "SLIM-Brain proposes a two-stage global-to-local paradigm to overcome the computational bottlenecks of voxel-level fMRI analysis. It employs a lightweight global encoder to rank temporal windows via mutual masked reconstruction, routing only the most representative windows to a 4D Hiera-JEPA encoder. This approach preserves fine-grained spatial fidelity while pruning approximately 70% of non-brain units, achieving state-of-the-art performance on external benchmarks with significantly lower data and compute requirements.",
+        "evaluation": {
+          "benchmarks": [
+            "ADHD-200",
+            "ADNI",
+            "PPMI",
+            "ABIDE",
+            "NKI"
+          ],
+          "headline_results": [
+            "Outperforms BrainNetCNN, BrainGNN, BrainLM, BrainMass, Brain-JEPA, NeuroSTORM, and SwiFT across all five benchmarks.",
+            "Reduces GPU memory usage to 30% of Swin-based models."
+          ],
+          "tasks": [
+            "ADHD diagnosis",
+            "MCI classification",
+            "Disease classification",
+            "Age prediction",
+            "Educational-stratum classification"
+          ]
+        },
+        "key_points": [
+          "New fMRI foundation model: SLIM-Brain uses adaptive sparse routing to enable efficient voxel-level representation learning without relying on fixed brain atlases.",
+          "Method novelty: Combines a lightweight MAE-based temporal extractor for window selection with a 4D Hiera-JEPA encoder that prunes background voxels.",
+          "Strong evidence: Outperforms existing fMRI models across five external benchmarks using only 4,129 pre-training sessions."
+        ],
+        "limitations": [
+          "The routing score based on reconstruction error may not perfectly align with downstream task importance.",
+          "Performance is sensitive to the selection of the budget k for representative windows.",
+          "Requires a brain mask for pruning background units."
+        ],
+        "method": {
+          "architecture": "Two-stage: Global ViT temporal extractor followed by a 4D Hiera-JEPA (Hierarchical Joint Embedding Predictive Architecture) encoder.",
+          "finetuning": "Linear probing and full fine-tuning on downstream clinical tasks.",
+          "objective": "Mutual masked reconstruction for global routing and latent-space prediction (JEPA) for local encoding.",
+          "pretraining": "Pre-trained on 4,129 fMRI sessions using a combination of MAE and JEPA objectives."
+        },
+        "notes": "{\"chars\": 45428, \"error\": null, \"pages\": 13, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8168;max_tokens=8000",
+        "one_liner": "An atlas-free fMRI foundation model using adaptive sparse routing to selectively process representative temporal windows and foreground voxels.",
+        "open_source": {
+          "code_url": null,
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "new_model",
+        "published_date": "2025-12-26",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [
+            "masked-reconstruction"
+          ],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [
+            "time-patch"
+          ],
+          "topology": [
+            "topology-agnostic"
+          ]
+        },
+        "title": "SLIM-Brain: Adaptive Sparse Routing for Voxel-Level fMRI Foundation Models",
+        "unique_contribution": "Introduces a global-to-local adaptive routing mechanism that selectively applies expensive voxel-level computation only to the most representative temporal windows of an fMRI recording.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "SLIM-Brain: Adaptive Sparse Routing for Voxel-Level fMRI Foundation Models",
+      "triage": {
+        "confidence": 1.0,
+        "decision": "accept",
+        "modalities": [
+          "fmri"
+        ],
+        "reasons": [
+          "Explicitly introduces SLIM-Brain as an atlas-free foundation model for fMRI",
+          "Uses a two-stage adaptive design for learning fine-grained voxel-level representations",
+          "Evaluates the model across external public benchmarks for diverse tasks",
+          "Focuses on pre-training efficiency and scalability for voxel-level fMRI data"
         ]
       }
     }
   ],
   "stats": {
-    "accepted": 3,
-    "candidates": 15,
-    "summarized": 3
+    "accepted": 9,
+    "candidates": 86,
+    "summarized": 6
   },
   "top_picks": [
+    "2512.21881",
     "2512.19097",
     "2512.12210",
-    "2512.15250"
+    "2512.01199",
+    "2512.15830"
   ]
 }
