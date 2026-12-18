@@ -254,8 +254,67 @@
         "meg"
       ],
       "published_date": "2026-09-03",
-      "summary": null,
-      "summary_failed_reason": "llm_other:InternalServerError",
+      "summary": {
+        "arxiv_id_base": "2609.04461",
+        "categories": [
+          "q-bio.NC",
+          "cs.AI"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [],
+          "eeg_hours": null,
+          "subjects": null
+        },
+        "detailed_summary": "The paper provides a didactic overview of the design considerations necessary for building MEG foundation models, covering tokenization, sensor-geometry encoding, and self-supervised objectives. It identifies the current state of the field as early-stage compared to EEG and fMRI, highlighting a few existing efforts like MEG-GPT. The authors propose a strategic roadmap focusing on native MEG pretraining, adaptation of EEG models, and multi-modal integration to advance the field.",
+        "evaluation": {
+          "benchmarks": [],
+          "headline_results": [],
+          "tasks": []
+        },
+        "key_points": [
+          "Survey and roadmap for MEG foundation models: outlines the transition from task-specific pipelines to reusable, pretrained representations for magnetic brain signals.",
+          "Analyzes key design dimensions including sensor- versus source-space representations, tokenization strategies, and the potential for transferring knowledge from EEG or generic time-series models.",
+          "Calls for coordinated infrastructure, specifically diverse reusable datasets and rigorous cross-site evaluation benchmarks."
+        ],
+        "limitations": [
+          "Does not present a new model or empirical results.",
+          "Relies on the current state of other modalities as proxies for MEG potential.",
+          "Identifies a lack of existing large-scale, reusable MEG datasets as a primary bottleneck."
+        ],
+        "method": {
+          "architecture": "Discusses Transformer-based backbones",
+          "finetuning": "Discusses downstream task adaptation",
+          "objective": "Discusses self-supervised masked reconstruction",
+          "pretraining": "Proposes native MEG pretraining and EEG adaptation"
+        },
+        "notes": "{\"chars\": 77158, \"error\": null, \"pages\": 13, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8121;max_tokens=8000",
+        "one_liner": "A comprehensive perspective and roadmap for developing foundation models for magnetoencephalography (MEG).",
+        "open_source": {
+          "code_url": null,
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "survey",
+        "published_date": "2026-09-03",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [
+            "masked-reconstruction"
+          ],
+          "paper_type": [
+            "survey"
+          ],
+          "tokenization": [],
+          "topology": []
+        },
+        "title": "A Roadmap for MEG Foundation Models",
+        "unique_contribution": "Establishes a structured framework and roadmap for the development of MEG foundation models, detailing critical design choices and infrastructure needs.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
       "title": "A Roadmap for MEG Foundation Models",
       "triage": {
         "confidence": 1.0,
@@ -894,6 +953,237 @@
       }
     },
     {
+      "arxiv_id": "2609.13507v1",
+      "arxiv_id_base": "2609.13507",
+      "authors": [
+        "Ben Tang",
+        "Zachary Spalding",
+        "Gregory B. Cogan"
+      ],
+      "categories": [
+        "cs.LG",
+        "q-bio.NC"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2609.13507v1",
+        "pdf": "https://arxiv.org/pdf/2609.13507v1"
+      },
+      "modalities": [
+        "ieeg"
+      ],
+      "published_date": "2026-09-11",
+      "summary": {
+        "arxiv_id_base": "2609.13507",
+        "categories": [
+          "cs.LG",
+          "q-bio.NC"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "Brain Treebank"
+          ],
+          "eeg_hours": 27.9,
+          "subjects": 7.0
+        },
+        "detailed_summary": "The paper proposes MAPA, a masked autoencoder designed for intracranial EEG (iEEG) that addresses the challenge of heterogeneous electrode placement across subjects. It introduces a novel combination of anatomical region embeddings and relative positional encodings (RoPE) within a ViT-based architecture to capture shared spatial properties of the brain. Evaluation on the Neuroprobe benchmark demonstrates state-of-the-art performance across within-session, cross-session, and cross-subject regimes, significantly reducing the labeled data required for new subjects.",
+        "evaluation": {
+          "benchmarks": [
+            "Neuroprobe"
+          ],
+          "headline_results": [
+            "SOTA performance in within-session, cross-session, and cross-subject regimes",
+            "21x reduction in labeled data required for cross-subject transfer"
+          ],
+          "tasks": [
+            "Audio decoding",
+            "Language decoding",
+            "Vision decoding"
+          ]
+        },
+        "key_points": [
+          "New EEG foundation model: MAPA uses a masked autoencoder architecture with anatomical and relative positional encodings to learn transferable iEEG representations.",
+          "Achieves state-of-the-art results on the Neuroprobe benchmark across all evaluation regimes, including cross-subject transfer.",
+          "Demonstrates extreme sample efficiency, requiring ~21x fewer labeled trials (164 vs 3,500) to reach baseline accuracy in cross-subject decoding."
+        ],
+        "limitations": [
+          "Pretraining data is limited to 7 subjects from a single dataset.",
+          "Relies on the availability of anatomical region labels from a standard brain atlas.",
+          "Evaluation is primarily focused on the Neuroprobe benchmark.",
+          "The encoder is kept frozen during downstream evaluation."
+        ],
+        "method": {
+          "architecture": "ViT-Small encoder and a smaller ViT decoder",
+          "finetuning": "Linear probing with a frozen encoder on downstream tasks",
+          "objective": "Masked reconstruction of frequency bins using MSE loss",
+          "pretraining": "Pretrained on 27.9 hours of iEEG data using anatomical region embeddings and rotary position embeddings (RoPE)"
+        },
+        "notes": "{\"chars\": 51405, \"error\": null, \"pages\": 15, \"tool\": \"pymupdf\"};input_mode=fulltext;prompt_tokens=7909",
+        "one_liner": "MAPA is a masked autoencoder for iEEG that uses anatomical and relative positional encodings to enable cross-subject transfer and high sample efficiency.",
+        "open_source": {
+          "code_url": "https://github.com/bentang18/MAPA",
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "new_model",
+        "published_date": "2026-09-11",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [
+            "masked-reconstruction"
+          ],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [
+            "time-patch"
+          ],
+          "topology": [
+            "channel-flexible"
+          ]
+        },
+        "title": "Pretraining for Sample-Efficient Neural Interfaces",
+        "unique_contribution": "Introduces a masked autoencoder for iEEG that combines anatomical region embeddings and relative positional encodings to learn subject-agnostic neural representations.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "Pretraining for Sample-Efficient Neural Interfaces",
+      "triage": {
+        "confidence": 1.0,
+        "decision": "accept",
+        "modalities": [
+          "ieeg"
+        ],
+        "reasons": [
+          "Proposes a masked autoencoder (MAPA) for self-supervised pretraining on unlabeled iEEG recordings",
+          "Explicitly aims to learn general neural representations that transfer to unseen subjects and across various tasks",
+          "Demonstrates significant sample efficiency gains in cross-subject regimes using a linear probe on pretrained features"
+        ]
+      }
+    },
+    {
+      "arxiv_id": "2609.13717v3",
+      "arxiv_id_base": "2609.13717",
+      "authors": [
+        "Arvasu Kulkarni",
+        "Aditya Ray Mishra",
+        "Jeet Bandhu Lahiri",
+        "Mahir Jain",
+        "Parshva Runwal",
+        "Raj Singh Bani",
+        "Lakshya Saini",
+        "Siddharth Panwar",
+        "Sandeep Singh"
+      ],
+      "categories": [
+        "cs.AI",
+        "cs.LG"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2609.13717v3",
+        "pdf": "https://arxiv.org/pdf/2609.13717v3"
+      },
+      "modalities": [
+        "eeg"
+      ],
+      "published_date": "2026-09-12",
+      "summary": {
+        "arxiv_id_base": "2609.13717",
+        "categories": [
+          "cs.AI",
+          "cs.LG"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [],
+          "eeg_hours": null,
+          "subjects": null
+        },
+        "detailed_summary": "The paper proposes MANAS-2, which combines a Raw-Band Hybrid (RBH) masked autoencoder with Constrained Reconstruction (ConRec), a regularizer that penalizes RMS-energy jumps in the reconstructed temporal signal. Unlike typical MAEs that focus solely on pointwise error, ConRec biases the encoder toward capturing oscillatory-envelope information. Evaluation across seven held-out datasets shows significant improvements in spectral power recovery and downstream knowledge-transfer tasks compared to existing EEG foundation models.",
+        "evaluation": {
+          "benchmarks": [
+            "ADFTD",
+            "BCIC-2a",
+            "HMC",
+            "Motor",
+            "Siena",
+            "Workload",
+            "MIMUL-11"
+          ],
+          "headline_results": [
+            "Increased six-band spectral power recovery R^2 from 0.860 to 0.906",
+            "Outperformed REVE, BIOT, and LaBraM on most downstream transfer tasks"
+          ],
+          "tasks": [
+            "Spectral power recovery",
+            "Band-energy dynamics",
+            "Downstream transfer learning"
+          ]
+        },
+        "key_points": [
+          "New EEG foundation model: MANAS-2 utilizes a Raw-Band Hybrid architecture and a novel ConRec regularizer to enhance spectral representation.",
+          "Method novelty: ConRec improves latent organization by penalizing RMS-energy jumps in the temporal decoder output, independent of explicit spectral targets.",
+          "Strong evidence: Outperforms leading models on most downstream transfer tasks and increases six-band spectral power recovery from R^2=0.860 to 0.906."
+        ],
+        "limitations": [
+          "The effect of ConRec on the aperiodic exponent was minimal, suggesting it primarily targets oscillatory-envelope information.",
+          "The paper does not provide the specific scale of the pretraining corpus used for MANAS-2.",
+          "Downstream evaluation was performed using frozen representations, leaving the potential gains of full fine-tuning unexplored."
+        ],
+        "method": {
+          "architecture": "Transformer-based masked autoencoder using a Raw-Band Hybrid (RBH) architecture with a shared encoder and separate temporal and spectral decoders.",
+          "finetuning": "Frozen representation learning with linear ridge probes (LP-AVG) for downstream tasks.",
+          "objective": "Joint temporal reconstruction, spectral band target prediction (6 bands), and the ConRec RMS-energy regularizer.",
+          "pretraining": "Masked autoencoding on EEG data using temporal-patch tokenization."
+        },
+        "notes": "{\"chars\": 58342, \"error\": null, \"pages\": 17, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8005;max_tokens=8000",
+        "one_liner": "An EEG foundation model that uses a physics-motivated RMS-energy constraint on reconstructed waveforms to improve the spectral organization and transferability of latent representations.",
+        "open_source": {
+          "code_url": null,
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "new_model",
+        "published_date": "2026-09-12",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [
+            "masked-reconstruction"
+          ],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [
+            "time-patch"
+          ],
+          "topology": [
+            "channel-flexible"
+          ]
+        },
+        "title": "MANAS-2: Constrained Reconstruction for EEG Foundation Models",
+        "unique_contribution": "Introduces Constrained Reconstruction (ConRec), a physics-motivated temporal regularizer that shapes the encoder's latent space by imposing local energy constraints on the reconstructed waveform.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "MANAS-2: Constrained Reconstruction for EEG Foundation Models",
+      "triage": {
+        "confidence": 1.0,
+        "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
+        "reasons": [
+          "The paper explicitly introduces MANAS-2 as a new EEG foundation model.",
+          "It uses a masked autoencoder for pretraining to create a reusable latent representation.",
+          "The model is evaluated on seven held-out EEG datasets for downstream knowledge-transfer tasks."
+        ]
+      }
+    },
+    {
       "arxiv_id": "2609.15687v1",
       "arxiv_id_base": "2609.15687",
       "authors": [
@@ -993,6 +1283,119 @@
           "Focuses on interpreting and analyzing existing EEG foundation models (BIOT, LaBraM, EEGMamba)",
           "Proposes a unified attribution framework for interpreting brain-FM behavior across spatial, temporal, and frequency dimensions",
           "Evaluates the reliability and physiological plausibility of representations learned by EEG FMs"
+        ]
+      }
+    },
+    {
+      "arxiv_id": "2609.15740v1",
+      "arxiv_id_base": "2609.15740",
+      "authors": [
+        "Mingzhi Chen",
+        "Yiyu Gui",
+        "Guibo Luo",
+        "Yuchao Yang"
+      ],
+      "categories": [
+        "cs.LG",
+        "cs.AI"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2609.15740v1",
+        "pdf": "https://arxiv.org/pdf/2609.15740v1"
+      },
+      "modalities": [
+        "eeg"
+      ],
+      "published_date": "2026-09-14",
+      "summary": {
+        "arxiv_id_base": "2609.15740",
+        "categories": [
+          "cs.LG",
+          "cs.AI"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "20 datasets"
+          ],
+          "eeg_hours": 70000.0,
+          "subjects": 11000.0
+        },
+        "detailed_summary": "The paper proposes METIS, a foundation model that utilizes a unified language-signal alignment framework to treat brain signal analysis as a question-answering task. Unlike prior pre-trained models that focus on low-level signal reconstruction, METIS incorporates high-level semantic information from clinical annotations via a universal signal encoder, multimodal attention, and a Mixture-of-Experts (MoE) module. Evaluation across 17 datasets demonstrates that METIS matches or exceeds supervised models in zero-shot settings and shows significant gains in few-shot and cross-dataset transfer.",
+        "evaluation": {
+          "benchmarks": [
+            "12 zero-shot datasets"
+          ],
+          "headline_results": [
+            "Outperformed leading generalist model by >20.9% average accuracy in zero-shot settings",
+            "Few-shot AUROC advantage >16.0%",
+            "Cross-dataset transfer AUROC advantage 15.9%"
+          ],
+          "tasks": [
+            "Zero-shot analysis",
+            "Few-shot learning",
+            "Cross-dataset transfer"
+          ]
+        },
+        "key_points": [
+          "New EEG foundation model: METIS aligns brain signals with language to perform zero-shot and multi-task analysis without task-specific retraining.",
+          "Architecture features a universal signal encoder, multimodal attention, and a Mixture-of-Experts (MoE) module to handle heterogeneous signal characteristics.",
+          "Demonstrates strong generalization, outperforming generalist models by 20.9% in zero-shot accuracy and showing substantial AUROC gains in few-shot settings."
+        ],
+        "limitations": [
+          "Dependence on the quality and availability of clinical annotations for the instruction corpus.",
+          "Potential challenges in scaling to modalities not covered in the 20 datasets.",
+          "Computational overhead associated with the MoE architecture during inference."
+        ],
+        "method": {
+          "architecture": "Universal signal encoder, multimodal attention mechanism, and a Mixture-of-Experts (MoE) module.",
+          "finetuning": "Designed for zero-shot, few-shot, and cross-dataset transfer without extensive task-specific fine-tuning.",
+          "objective": "Language-signal alignment formulated as a question-answering task.",
+          "pretraining": "Pretrained on a large-scale brain-signal instruction corpus."
+        },
+        "notes": "{\"chars\": 122601, \"error\": null, \"pages\": 38, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8083;max_tokens=8000",
+        "one_liner": "METIS is a multimodal foundation model that aligns brain signals with natural language to enable zero-shot and multi-task analysis across diverse EEG and iEEG datasets.",
+        "open_source": {
+          "code_url": "https://github.com/mingzhi-c/metis-brain-signal-foundation-model",
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "new_model",
+        "published_date": "2026-09-14",
+        "tags": {
+          "backbone": [
+            "transformer",
+            "moe"
+          ],
+          "objective": [
+            "autoregressive"
+          ],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [
+            "latent-tokens"
+          ],
+          "topology": [
+            "channel-flexible"
+          ]
+        },
+        "title": "A Language-Guided Multimodal Foundation Model for Zero-Shot and Multi-Task Brain Signal Analysis",
+        "unique_contribution": "Introduces a language-guided alignment framework that enables zero-shot brain signal analysis by formulating diagnostic tasks as natural language question-answering.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "A Language-Guided Multimodal Foundation Model for Zero-Shot and Multi-Task Brain Signal Analysis",
+      "triage": {
+        "confidence": 1.0,
+        "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
+        "reasons": [
+          "Introduces METIS, a multimodal foundation model for zero-shot and multi-task brain signal analysis",
+          "Pretrained on a massive, diverse corpus of over 70,000 hours of recordings from 20 datasets",
+          "Demonstrates broad transferability via zero-shot evaluation, few-shot settings, and cross-dataset transfer"
         ]
       }
     },
@@ -1349,6 +1752,113 @@
           "Demonstrates improvement when replacing blocks in three existing EEG foundation models",
           "Evaluates performance across eight diverse datasets including clinical, sleep, motor, and emotion tasks",
           "Frames the contribution as a reusable architectural component for brain-data models"
+        ]
+      }
+    },
+    {
+      "arxiv_id": "2609.20595v2",
+      "arxiv_id_base": "2609.20595",
+      "authors": [
+        "Thomas J Stoll",
+        "Ross K Maddox"
+      ],
+      "categories": [
+        "eess.AS",
+        "eess.SP",
+        "q-bio.NC"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2609.20595v2",
+        "pdf": "https://arxiv.org/pdf/2609.20595v2"
+      },
+      "modalities": [
+        "eeg"
+      ],
+      "published_date": "2026-09-17",
+      "summary": {
+        "arxiv_id_base": "2609.20595",
+        "categories": [
+          "eess.AS",
+          "eess.SP",
+          "q-bio.NC"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "Internal auditory EEG dataset"
+          ],
+          "eeg_hours": 250.0,
+          "subjects": 92.0
+        },
+        "detailed_summary": "The paper proposes a causal encoder-decoder model trained to map raw binaural acoustic waveforms directly to continuous EEG. Unlike previous models that target specific auditory stages, this foundation model is trained on diverse stimuli (speech, music, tonebursts) to capture physiology across the entire auditory pathway. Evaluation on pABR, speech TRFs, and BIC demonstrates that the model reproduces established human response morphologies and stimulus-dependent effects without task-specific fine-tuning.",
+        "evaluation": {
+          "benchmarks": [
+            "Human grand average waveforms",
+            "Subject-level correlation distributions"
+          ],
+          "headline_results": [
+            "Predicted waveforms closely resembled human grand averages across multiple auditory paradigms.",
+            "Correlations between predicted and actual EEG fell within the range of human subject-level distributions."
+          ],
+          "tasks": [
+            "pABR prediction",
+            "Speech TRF estimation",
+            "ABR-BIC prediction"
+          ]
+        },
+        "key_points": [
+          "New EEG foundation model: a causal WaveNet-based encoder-decoder that transforms binaural audio into high-sample-rate EEG.",
+          "Captures both subcortical and cortical responses, reproducing established effects in pABR, speech TRFs, and binaural interaction components.",
+          "Trained on 250 hours of data from 92 subjects using a log-STFT loss to ensure high-frequency accuracy."
+        ],
+        "limitations": [
+          "Potential overestimation of neural adaptation or efferent activation effects.",
+          "Limited validation of BIC waveforms due to lack of available grand average data.",
+          "Training corpus lacks diversity in age and hearing ability.",
+          "Subject-specific conditioning effects were not fully analyzed."
+        ],
+        "method": {
+          "architecture": "Causal WaveNet encoder with a 24-band filterbank, 16-component latent bottleneck, and montage-specific spatial weights.",
+          "finetuning": "None; evaluated in a zero-shot manner using subject-specific conditioning.",
+          "objective": "Log-STFT prediction loss to emphasize higher frequency components of the EEG signal.",
+          "pretraining": "Trained on a large-scale corpus of binaural audio and corresponding EEG recordings."
+        },
+        "notes": "{\"chars\": 22130, \"error\": null, \"pages\": 5, \"tool\": \"pymupdf\"};input_mode=fulltext;prompt_tokens=6962",
+        "one_liner": "A causal neural network foundation model that predicts high-sample-rate human EEG from binaural audio across subcortical and cortical timescales.",
+        "open_source": {
+          "code_url": null,
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "new_model",
+        "published_date": "2026-09-17",
+        "tags": {
+          "backbone": [],
+          "objective": [],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [],
+          "topology": [
+            "channel-flexible"
+          ]
+        },
+        "title": "A Deep Neural Network for Predicting Continuous Human EEG Across the Auditory Pathway in Response to Sound",
+        "unique_contribution": "Develops a single audio-to-EEG foundation model capable of predicting auditory electrophysiology across diverse experimental paradigms and neural timescales.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "A Deep Neural Network for Predicting Continuous Human EEG Across the Auditory Pathway in Response to Sound",
+      "triage": {
+        "confidence": 0.95,
+        "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
+        "reasons": [
+          "The paper explicitly describes the model as a 'foundation model of human auditory electrophysiology'.",
+          "The model is trained on a large-scale dataset (250 hours of EEG from 92 subjects) with varied stimuli and montages.",
+          "The model is intended to be a reusable representation capable of capturing auditory physiology across different paradigms and timescales."
         ]
       }
     },
@@ -1995,7 +2505,7 @@
       ],
       "published_date": "2026-09-23",
       "summary": null,
-      "summary_failed_reason": "llm_other:InternalServerError",
+      "summary_failed_reason": "llm_invalid_json",
       "title": "Brain-to-Language Decoding: Paradigms, Signals, Methods, Evaluation, Practical Use and Beyond",
       "triage": {
         "confidence": 0.9,
@@ -2030,7 +2540,7 @@
       ],
       "published_date": "2026-09-24",
       "summary": null,
-      "summary_failed_reason": "llm_other:InternalServerError",
+      "summary_failed_reason": "llm_invalid_json",
       "title": "Coordinate-conditioned detector-atom network for montage-agnostic EEG channel completion: zero-shot transfer and a regime map",
       "triage": {
         "confidence": 0.9,
@@ -3007,8 +3517,81 @@
         "fmri"
       ],
       "published_date": "2026-09-28",
-      "summary": null,
-      "summary_failed_reason": "llm_invalid_json",
+      "summary": {
+        "arxiv_id_base": "2609.34167",
+        "categories": [
+          "cs.CV"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "HCP-Task",
+            "NSD",
+            "Resting-state datasets"
+          ],
+          "eeg_hours": null,
+          "subjects": null
+        },
+        "detailed_summary": "The paper introduces FReD, a framework that extracts fMRI representations using a frozen Deep Compression AutoEncoder (DCAE) pre-trained exclusively on natural images. By utilizing task-specific readouts—linear probes for trait prediction and a shallow Transformer for state prediction—FReD demonstrates that frozen vision-based features can be competitive with or superior to fMRI-specific foundation models. Evaluation across multiple resting-state and task-fMRI datasets shows that FReD outperforms linear probes of fMRI foundation models and matches the strongest fully fine-tuned models.",
+        "evaluation": {
+          "benchmarks": [
+            "HCP-Task",
+            "NSD"
+          ],
+          "headline_results": [
+            "Outperforms linear probes of fMRI foundation models on trait prediction.",
+            "Matches the performance of the strongest fMRI foundation models on state prediction."
+          ],
+          "tasks": [
+            "Trait prediction",
+            "State prediction"
+          ]
+        },
+        "key_points": [
+          "New fMRI representation method: FReD utilizes a frozen natural-image autoencoder (DCAE) to extract features without any fMRI-specific pre-training.",
+          "Competitive performance: Outperforms linear probes of fMRI foundation models on trait prediction and matches the strongest models on task-fMRI state decoding.",
+          "Efficiency: The state-prediction readout uses a shallow Transformer with 40% fewer parameters than previous vision-based fMRI baselines like TABLeT."
+        ],
+        "limitations": [
+          "Relies on a pre-existing natural-image autoencoder (DCAE) whose internal properties are not the primary focus.",
+          "Performance on state prediction is comparable to, rather than significantly better than, the strongest fMRI foundation models.",
+          "Requires specific normalization schemes (global and coordinate-frame) to achieve optimal performance."
+        ],
+        "method": {
+          "architecture": "Frozen Deep Compression AutoEncoder (DCAE) with a linear probe for trait prediction and a shallow 4-layer Transformer for state prediction.",
+          "finetuning": "Only the task-specific readout heads are trained; the DCAE backbone remains frozen.",
+          "objective": "Downstream prediction of individual traits and brain states.",
+          "pretraining": "DCAE was pre-trained on natural images (not fMRI data)."
+        },
+        "notes": "{\"chars\": 82393, \"error\": null, \"pages\": 21, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8194;max_tokens=8000",
+        "one_liner": "FReD leverages a frozen natural-image autoencoder to derive fMRI representations that match or exceed the performance of fMRI-specific foundation models.",
+        "open_source": {
+          "code_url": null,
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "method",
+        "published_date": "2026-09-28",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [],
+          "paper_type": [
+            "benchmark"
+          ],
+          "tokenization": [
+            "latent-tokens"
+          ],
+          "topology": [
+            "topology-agnostic"
+          ]
+        },
+        "title": "Natural Image Autoencoder-Based fMRI Representations for Trait and State Prediction",
+        "unique_contribution": "Demonstrates that frozen natural-image representations can match or outperform fMRI-specific foundation models on trait and state prediction tasks.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
       "title": "Natural Image Autoencoder-Based fMRI Representations for Trait and State Prediction",
       "triage": {
         "confidence": 0.9,
@@ -3724,7 +4307,7 @@
       ],
       "published_date": "2026-09-29",
       "summary": null,
-      "summary_failed_reason": "llm_other:InternalServerError",
+      "summary_failed_reason": "llm_invalid_json",
       "title": "Best Practices in EEG Analysis: Preprocessing, Modeling, and Machine Learning",
       "triage": {
         "confidence": 0.9,
@@ -3854,6 +4437,13 @@
       }
     },
     {
+      "architecture": {
+        "fact_sheet": null,
+        "hf_repo": null,
+        "hfviewer_url": null,
+        "skip_reason": "not_huggingface",
+        "status": "skipped"
+      },
       "arxiv_id": "2611.06934v1",
       "arxiv_id_base": "2611.06934",
       "authors": [
@@ -3873,8 +4463,75 @@
         "fmri"
       ],
       "published_date": "2026-09-29",
-      "summary": null,
-      "summary_failed_reason": "llm_invalid_json",
+      "summary": {
+        "arxiv_id_base": "2611.06934",
+        "categories": [
+          "q-bio.NC",
+          "cs.AI",
+          "cs.LG"
+        ],
+        "data_scale": {
+          "channels": 400.0,
+          "datasets": [
+            "Schaefer-400 atlas FC matrices"
+          ],
+          "eeg_hours": null,
+          "subjects": 7700.0
+        },
+        "detailed_summary": "BrainPFN is a transformer-based model meta-trained on a domain-specific prior derived from approximately 7,700 real functional connectivity (FC) matrices to predict behavioral phenotypes from fMRI. Unlike conventional brain foundation models that require per-target fine-tuning or linear probing, BrainPFN performs amortized inference by processing a labeled context and a query sample in one forward pass. Evaluation across four independent cohorts shows it significantly outperforms Kernel Ridge Regression and other large-scale foundation models in the small-sample regime (N ≤ 20).",
+        "evaluation": {
+          "benchmarks": [
+            "4 independent cohorts",
+            "85 real-signal behavioral targets"
+          ],
+          "headline_results": [
+            "Outperforms KRR and other foundation models (Brain-JEPA, Brain-Mass) in the low-data regime (N ≤ 20)"
+          ],
+          "tasks": [
+            "Brain-behavior regression"
+          ]
+        },
+        "key_points": [
+          "New fMRI foundation model: BrainPFN uses a Prior-data Fitted Network to predict behavioral scores from functional connectivity matrices via a single forward pass.",
+          "Meta-training approach: The model is trained on one billion synthetic samples generated from a prior of 7.7k real FC matrices, removing the need for per-cohort refitting.",
+          "Small-sample performance: Consistently outperforms Kernel Ridge Regression and larger foundation models when labeled data is scarce (N ≤ 20)."
+        ],
+        "limitations": [
+          "Performance advantage over KRR is most pronounced in the small-sample regime and may diminish as sample size increases.",
+          "Relies on functional connectivity matrices rather than raw fMRI time-series data.",
+          "The meta-training prior is limited by the diversity of the available open-source FC matrices."
+        ],
+        "method": {
+          "architecture": "Transformer",
+          "finetuning": "None (performs inference in a single forward pass using a labeled context)",
+          "objective": "Prior-averaged negative log-likelihood (NLL) for amortized Bayesian inference",
+          "pretraining": "Meta-trained on 1 billion synthetic regression tasks sampled from a prior of 7.7k real fMRI functional connectivity matrices"
+        },
+        "notes": "{\"chars\": 176132, \"error\": null, \"pages\": 81, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8213;max_tokens=8000",
+        "one_liner": "A Prior-data Fitted Network (PFN) for fMRI-based behavior prediction that enables amortized Bayesian inference in a single forward pass without per-cohort refitting.",
+        "open_source": {
+          "code_url": "unknown",
+          "license": "unknown",
+          "weights_url": "unknown"
+        },
+        "paper_type": "new_model",
+        "published_date": "2026-09-29",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [],
+          "topology": []
+        },
+        "title": "BrainPFN: Amortized Brain-Behaviour Prediction via Prior-Data Fitted Networks",
+        "unique_contribution": "Introduces a brain-behavior foundation model that replaces per-dataset optimization with amortized Bayesian inference via meta-training on a real-data-grounded synthetic prior.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
       "title": "BrainPFN: Amortized Brain-Behaviour Prediction via Prior-Data Fitted Networks",
       "triage": {
         "confidence": 1.0,
@@ -4046,8 +4703,90 @@
         "eeg"
       ],
       "published_date": "2026-09-29",
-      "summary": null,
-      "summary_failed_reason": "llm_other:InternalServerError",
+      "summary": {
+        "arxiv_id_base": "2612.19056",
+        "categories": [
+          "eess.SP",
+          "cs.AI",
+          "cs.LG"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "CPSC-2021",
+            "VitalDB",
+            "MC-MED",
+            "CHB-MIT"
+          ],
+          "eeg_hours": null,
+          "subjects": null
+        },
+        "detailed_summary": "BioLT is a streaming framework designed to handle the inherent discontinuities and infinite length of clinical biosignals such as EEG, ECG, and PPG. It introduces a discontinuity-aware encoding that explicitly inputs inter-window elapsed time and a compressed memory bank supervised by cumulative summary statistics to maintain linear computational complexity. The framework was evaluated across 21 settings using four datasets (CPSC-2021, VitalDB, MC-MED, and CHB-MIT) for detection and forecasting, demonstrating consistent gains over snapshot-level foundation model embeddings.",
+        "evaluation": {
+          "benchmarks": [
+            "CPSC-2021",
+            "VitalDB",
+            "MC-MED",
+            "CHB-MIT"
+          ],
+          "headline_results": [
+            "Highest detection AUROC in 15/21 settings",
+            "Highest 20-min forecasting AUROC in 13/21 settings"
+          ],
+          "tasks": [
+            "Arrhythmia detection",
+            "Sepsis detection",
+            "Seizure detection",
+            "Forecasting"
+          ]
+        },
+        "key_points": [
+          "New biosignal foundation model framework: BioLT converts window-level feature extractors or pretrained models into streaming decoders for long-context modeling.",
+          "Addresses streaming challenges using discontinuity-aware encoding for signal gaps and a fixed-size compressed memory bank for linear-time inference.",
+          "Demonstrated superior performance in seizure, arrhythmia, and sepsis detection and forecasting across 21 dataset-feature settings."
+        ],
+        "limitations": [
+          "Performance is dependent on the quality of the underlying window-level feature extractor or foundation model.",
+          "The fixed-size compressed memory bank may lose fine-grained historical details over very long sequences.",
+          "Evaluation is limited to a specific set of clinical detection and forecasting tasks."
+        ],
+        "method": {
+          "architecture": "Decoder-only Transformer with a compressed memory bank",
+          "finetuning": "Supervised training using cumulative summary statistics for memory bank",
+          "objective": "Causal trajectory prediction/classification",
+          "pretraining": "Not specified"
+        },
+        "notes": "{\"chars\": 50568, \"error\": null, \"pages\": 12, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8108;max_tokens=8000",
+        "one_liner": "A streaming decoder-only framework that transforms window-level biosignal features or foundation model embeddings into long-context causal trajectories for real-time prediction.",
+        "open_source": {
+          "code_url": null,
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "new_model",
+        "published_date": "2026-09-29",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [
+            "autoregressive"
+          ],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [
+            "latent-tokens"
+          ],
+          "topology": [
+            "topology-agnostic"
+          ]
+        },
+        "title": "BioLT: Streaming Biosignal Modeling",
+        "unique_contribution": "Introduces a streaming framework that handles biosignal discontinuities via explicit time-gap encoding and manages long-range context using a compressed memory bank supervised by summary statistics.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
       "title": "BioLT: Streaming Biosignal Modeling",
       "triage": {
         "confidence": 0.9,
@@ -4313,15 +5052,15 @@
     }
   ],
   "stats": {
-    "accepted": 44,
+    "accepted": 48,
     "candidates": 157,
-    "summarized": 34
+    "summarized": 42
   },
   "top_picks": [
     "2611.09928",
+    "2611.06934",
     "2610.00746",
     "2609.38587",
-    "2609.37642",
-    "2609.36288"
+    "2609.37642"
   ]
 }

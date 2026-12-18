@@ -76,11 +76,11 @@
       },
       "month": "2026-10",
       "month_label": "October 2026",
-      "month_rev": "7555b99c095c3393",
+      "month_rev": "8c7dbb2908508aec",
       "stats": {
         "accepted": 33,
         "candidates": 162,
-        "summarized": 28
+        "summarized": 30
       }
     },
     {
@@ -98,20 +98,20 @@
       "href": "digest/2026-09/index.html",
       "json_path": "digest/2026-09/papers.json",
       "modality_counts": {
-        "eeg": 28,
+        "eeg": 31,
         "fmri": 7,
         "fnirs": 0,
-        "ieeg": 5,
+        "ieeg": 6,
         "meg": 3,
         "spikes": 5
       },
       "month": "2026-09",
       "month_label": "September 2026",
-      "month_rev": "b412279cd019c8d8",
+      "month_rev": "0310b2bc044b722d",
       "stats": {
-        "accepted": 44,
+        "accepted": 48,
         "candidates": 157,
-        "summarized": 34
+        "summarized": 42
       }
     },
     {
@@ -137,11 +137,11 @@
       },
       "month": "2026-08",
       "month_label": "August 2026",
-      "month_rev": "5d719bb794ed564e",
+      "month_rev": "8174e9a973804929",
       "stats": {
         "accepted": 19,
         "candidates": 105,
-        "summarized": 10
+        "summarized": 13
       }
     },
     {
@@ -158,26 +158,26 @@
       "href": "digest/2026-07/index.html",
       "json_path": "digest/2026-07/papers.json",
       "modality_counts": {
-        "eeg": 13,
-        "fmri": 1,
+        "eeg": 18,
+        "fmri": 2,
         "fnirs": 0,
-        "ieeg": 0,
+        "ieeg": 1,
         "meg": 0,
-        "spikes": 1
+        "spikes": 2
       },
       "month": "2026-07",
       "month_label": "July 2026",
-      "month_rev": "30204befeb4e3f51",
+      "month_rev": "ec498ded6bc7b961",
       "stats": {
-        "accepted": 15,
+        "accepted": 22,
         "candidates": 128,
-        "summarized": 14
+        "summarized": 21
       }
     },
     {
       "empty_state": "has_papers",
       "featured": {
-        "abs_url": "http://arxiv.org/abs/2606.20812v1",
+        "abs_url": "http://arxiv.org/abs/2606.20812v2",
         "arxiv_id_base": "2606.20812",
         "modalities": [
           "eeg"
@@ -188,19 +188,19 @@
       "href": "digest/2026-06/index.html",
       "json_path": "digest/2026-06/papers.json",
       "modality_counts": {
-        "eeg": 13,
-        "fmri": 0,
+        "eeg": 11,
+        "fmri": 3,
         "fnirs": 0,
-        "ieeg": 0,
+        "ieeg": 1,
         "meg": 0,
-        "spikes": 0
+        "spikes": 3
       },
       "month": "2026-06",
       "month_label": "June 2026",
-      "month_rev": "437df25718890504",
+      "month_rev": "f9251c2e94c46b23",
       "stats": {
-        "accepted": 13,
-        "candidates": 28,
+        "accepted": 17,
+        "candidates": 119,
         "summarized": 13
       }
     },
@@ -210,7 +210,9 @@
         "abs_url": "http://arxiv.org/abs/2605.08495v1",
         "arxiv_id_base": "2605.08495",
         "modalities": [
-          "eeg"
+          "eeg",
+          "meg",
+          "fmri"
         ],
         "one_liner": "A unified, open-source framework for benchmarking NeuroAI models across various brain recording modalities, starting with a large-scale EEG benchmark.",
         "title": "NeuralBench: A Unifying Framework to Benchmark NeuroAI Models"
@@ -218,20 +220,20 @@
       "href": "digest/2026-05/index.html",
       "json_path": "digest/2026-05/papers.json",
       "modality_counts": {
-        "eeg": 24,
-        "fmri": 0,
+        "eeg": 29,
+        "fmri": 8,
         "fnirs": 0,
-        "ieeg": 0,
-        "meg": 0,
-        "spikes": 0
+        "ieeg": 2,
+        "meg": 3,
+        "spikes": 2
       },
       "month": "2026-05",
       "month_label": "May 2026",
-      "month_rev": "cd42acb71dbb28ae",
+      "month_rev": "bb000beff83d7486",
       "stats": {
-        "accepted": 24,
-        "candidates": 52,
-        "summarized": 24
+        "accepted": 35,
+        "candidates": 166,
+        "summarized": 33
       }
     },
     {

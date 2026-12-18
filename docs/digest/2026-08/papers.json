@@ -517,7 +517,7 @@
       ],
       "published_date": "2026-08-10",
       "summary": null,
-      "summary_failed_reason": "llm_other:InternalServerError",
+      "summary_failed_reason": "llm_invalid_json",
       "title": "Site Is Decodable Before Pretraining: Negative Controls for Probing Frozen Brain-MRI Foundation Models",
       "triage": {
         "confidence": 0.9,
@@ -815,7 +815,7 @@
       ],
       "published_date": "2026-08-22",
       "summary": null,
-      "summary_failed_reason": "llm_other:InternalServerError",
+      "summary_failed_reason": "llm_invalid_json",
       "title": "Retrieval-Augmented Visual Prompting: Guiding Foundation Models in Two-Photon Imaging",
       "triage": {
         "confidence": 0.9,
@@ -1293,8 +1293,72 @@
         "meg"
       ],
       "published_date": "2026-08-25",
-      "summary": null,
-      "summary_failed_reason": "llm_invalid_json",
+      "summary": {
+        "arxiv_id_base": "2608.25204",
+        "categories": [
+          "cs.LG",
+          "cs.CL"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "LibriBrain100"
+          ],
+          "eeg_hours": 100.0,
+          "subjects": 33.0
+        },
+        "detailed_summary": "The paper introduces LibriBrain100, an MEG dataset containing over 100 hours of recordings of subjects listening to naturalistic speech, including a record-breaking 80 hours from a single subject. It expands the original LibriBrain by adding diverse phonetic and semantic stimuli (TIMIT, MOCHA-TIMIT, and podcasts) and data from 32 additional subjects to study cross-subject generalization. The authors demonstrate the dataset's utility via a word-classification benchmark, showing that scaling within-subject data improves performance and that supervised finetuning of pre-trained models can mitigate limited per-subject data.",
+        "evaluation": {
+          "benchmarks": [
+            "LibriBrain100 benchmark"
+          ],
+          "headline_results": [
+            "Achieved state-of-the-art performance in neural speech decoding using the MEG-XL model."
+          ],
+          "tasks": [
+            "Word-classification"
+          ]
+        },
+        "key_points": [
+          "Benchmark for MEG foundation models: LibriBrain100 provides over 100 hours of MEG data for speech decoding, featuring a record 80 hours from one subject and short recordings from 32 others.",
+          "Diverse stimuli: Includes Sherlock Holmes, TIMIT, MOCHA-TIMIT, and podcast narratives to cover the acoustic-semantic axis.",
+          "Evidence of scalability: Demonstrates SOTA word-classification performance and shows that supervised finetuning of pre-trained models enables data-efficient cross-subject generalization."
+        ],
+        "limitations": [
+          "Still relies heavily on a single subject for the majority of the data (80/100 hours).",
+          "Cross-subject data is relatively short (~40 minutes per subject).",
+          "Focuses on speech listening (passive) rather than speech production (active).",
+          "Evaluation is limited to word-classification as a proxy for brain-to-text decoding."
+        ],
+        "method": {
+          "architecture": "MEG-XL (baseline)",
+          "finetuning": "Supervised finetuning for cross-subject generalization",
+          "objective": "Word-classification",
+          "pretraining": "Pre-trained on large-scale MEG data"
+        },
+        "notes": "{\"chars\": 102654, \"error\": null, \"pages\": 32, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8205;max_tokens=8000",
+        "one_liner": "A large-scale MEG dataset and benchmark for neural speech decoding featuring both deep within-subject and broad multi-subject recordings.",
+        "open_source": {
+          "code_url": "https://github.com/libribrain/libribrain100",
+          "license": "unknown",
+          "weights_url": null
+        },
+        "paper_type": "benchmark",
+        "published_date": "2026-08-25",
+        "tags": {
+          "backbone": [],
+          "objective": [],
+          "paper_type": [
+            "benchmark"
+          ],
+          "tokenization": [],
+          "topology": []
+        },
+        "title": "LibriBrain100: One Hundred Hours of Broad and Deep MEG Data for Neural Speech Decoding at Scale",
+        "unique_contribution": "Introduces the largest within-subject MEG dataset for speech decoding to date, combining extreme depth (80 hours) with multi-subject breadth to enable standardized benchmarking of neural speech decoding.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
       "title": "LibriBrain100: One Hundred Hours of Broad and Deep MEG Data for Neural Speech Decoding at Scale",
       "triage": {
         "confidence": 0.9,
@@ -1447,8 +1511,76 @@
         "eeg"
       ],
       "published_date": "2026-08-31",
-      "summary": null,
-      "summary_failed_reason": "llm_other:InternalServerError",
+      "summary": {
+        "arxiv_id_base": "2608.30369",
+        "categories": [
+          "cs.AI",
+          "cs.HC"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "SpaceShooter XR Dataset"
+          ],
+          "eeg_hours": null,
+          "subjects": null
+        },
+        "detailed_summary": "The paper proposes OLIVE, a framework that adapts a frozen vision-language model (VLM) to provide real-time assistance in high-stakes operational vigilance tasks. Unlike prior test-time adaptation, OLIVE fuses explicit behavioral signals with implicit fixation-locked EEG to estimate item relevance and source reliability without manual labels. Evidence from three user studies in an XR game shows that OLIVE improves target throughput and reconverges significantly faster than behavior-only agents during silent target shifts.",
+        "evaluation": {
+          "benchmarks": [
+            "SpaceShooter XR Game"
+          ],
+          "headline_results": [
+            "Convergence rate of 96.8% in 28.3s",
+            "Target throughput increase of +0.031 kills/s (p=.003)",
+            "Reconvergence 14.7s faster than behavior-only agents"
+          ],
+          "tasks": [
+            "Operational Vigilance (OV)",
+            "Target Detection"
+          ]
+        },
+        "key_points": [
+          "New EEG-based adaptation method: OLIVE fuses behavioral and physiological evidence to personalize a frozen VLM for real-time human performance augmentation.",
+          "Demonstrates that combining EEG and behavior allows an agent to reconverge 1.27x faster than behavior-only systems when task targets change silently.",
+          "Achieves a significant increase in target throughput in live XR deployments, independent of the user's baseline skill."
+        ],
+        "limitations": [
+          "Requires a participant-specific EEG decoder trained during a calibration phase.",
+          "Performance is tested in a surrogate XR game, which may not fully capture all complexities of real-world OV tasks.",
+          "The VLM remains frozen, limiting the depth of adaptation to prompt-level or inference-level adjustments."
+        ],
+        "method": {
+          "architecture": "Frozen VLM with an online Expectation-Maximization (EM) adaptation layer",
+          "finetuning": "Test-time adaptation via EM to update beliefs and VLM prompts",
+          "objective": "Online latent inference of item target-states",
+          "pretraining": "VLM is frozen; EEG decoder is trained offline on a calibration phase"
+        },
+        "notes": "{\"chars\": 152922, \"error\": null, \"pages\": 30, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8088;max_tokens=8000",
+        "one_liner": "A framework for real-time adaptation of frozen vision-language models using fused behavioral and fixation-locked EEG evidence to augment human performance in XR.",
+        "open_source": {
+          "code_url": "https://github.com/brain-fm/olive",
+          "license": "unknown",
+          "weights_url": null
+        },
+        "paper_type": "method",
+        "published_date": "2026-08-31",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [],
+          "paper_type": [
+            "post-training"
+          ],
+          "tokenization": [],
+          "topology": []
+        },
+        "title": "Augmenting Human Performance with an XR Agent Learning from Online Behavior and BCI Evidence",
+        "unique_contribution": "Introduces OLIVE, an online latent-inference framework that jointly estimates the reliability of sparse behavioral and noisy EEG signals to adapt a frozen VLM's inference during task execution.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
       "title": "Augmenting Human Performance with an XR Agent Learning from Online Behavior and BCI Evidence",
       "triage": {
         "confidence": 0.9,
@@ -1483,8 +1615,76 @@
         "eeg"
       ],
       "published_date": "2026-08-31",
-      "summary": null,
-      "summary_failed_reason": "llm_other:InternalServerError",
+      "summary": {
+        "arxiv_id_base": "2609.00282",
+        "categories": [
+          "cs.CE",
+          "cs.LG"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "EEGMMIDB",
+            "UET175"
+          ],
+          "eeg_hours": null,
+          "subjects": 30.0
+        },
+        "detailed_summary": "The paper investigates whether parameter-efficient fine-tuning via LoRA can overcome the domain shift between healthy and pathological EEG for binary motor imagery decoding. The authors compare three pretrained models (LaBraM-base, REVE-base, and REVE-large) using frozen-backbone head-only baselines and LoRA adaptation on the EEGMMIDB and UET175 datasets. Results demonstrate that while zero-shot transfer from healthy to stroke EEG fails, LoRA enables significant performance gains, particularly for REVE-base, although subject-level robustness remains highly variable.",
+        "evaluation": {
+          "benchmarks": [
+            "EEGMMIDB",
+            "UET175"
+          ],
+          "headline_results": [
+            "REVE-base with LoRA achieved 0.847 accuracy on stroke data",
+            "Zero-shot transfer accuracy was 0.464 (near chance)"
+          ],
+          "tasks": [
+            "Binary motor imagery decoding (left vs right hand)"
+          ]
+        },
+        "key_points": [
+          "Method for adapting EEG foundation models: Uses Low-Rank Adaptation (LoRA) to transfer pretrained models (LaBraM, REVE) to stroke-patient motor imagery decoding.",
+          "Evidence of domain shift: Zero-shot transfer from healthy to stroke EEG performed near chance, while LoRA adaptation achieved up to 0.847 accuracy on the UET175 stroke dataset.",
+          "Subject-level variability: Even the best configuration (REVE-base LoRA) showed a wide range of subject-wise accuracy (0.586 to 1.000), highlighting the need for individual assessment."
+        ],
+        "limitations": [
+          "High inter-subject variability in stroke patients, with some individuals remaining low-performing.",
+          "Zero-shot transfer from healthy to stroke populations is ineffective.",
+          "Increased model capacity (REVE-large vs REVE-base) did not necessarily improve adaptation to the stroke domain."
+        ],
+        "method": {
+          "architecture": "LaBraM-base, REVE-base, REVE-large",
+          "finetuning": "Low-Rank Adaptation (LoRA) and frozen-backbone head-only fine-tuning",
+          "objective": "Binary motor imagery classification",
+          "pretraining": "Pretrained on healthy EEG cohorts"
+        },
+        "notes": "{\"chars\": 74091, \"error\": null, \"pages\": 14, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8185;max_tokens=8000",
+        "one_liner": "Evaluates the use of Low-Rank Adaptation (LoRA) to transfer pretrained EEG foundation models from healthy cohorts to stroke patients for motor imagery decoding.",
+        "open_source": {
+          "code_url": null,
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "method",
+        "published_date": "2026-08-31",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [],
+          "paper_type": [
+            "post-training"
+          ],
+          "tokenization": [],
+          "topology": []
+        },
+        "title": "Lightweight Adaptation of EEG Foundation Models for Stroke Motor Imagery Decoding: Domain Shift and Subject-Level Robustness",
+        "unique_contribution": "Demonstrates that Low-Rank Adaptation (LoRA) is necessary and effective for adapting EEG foundation models to stroke-patient motor imagery decoding, where zero-shot transfer from healthy data is ineffective.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
       "title": "Lightweight Adaptation of EEG Foundation Models for Stroke Motor Imagery Decoding: Domain Shift and Subject-Level Robustness",
       "triage": {
         "confidence": 1.0,
@@ -1503,13 +1703,13 @@
   "stats": {
     "accepted": 19,
     "candidates": 105,
-    "summarized": 10
+    "summarized": 13
   },
   "top_picks": [
+    "2609.00282",
     "2608.27719",
     "2608.24727",
     "2608.24597",
-    "2608.24377",
-    "2608.13676"
+    "2608.24377"
   ]
 }

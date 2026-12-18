@@ -147,7 +147,7 @@
       ],
       "published_date": "2026-10-02",
       "summary": null,
-      "summary_failed_reason": "llm_invalid_json",
+      "summary_failed_reason": "llm_other:InternalServerError",
       "title": "NeuroLens: Learning Latent Embeddings of Neural Semantics from Chronic Recordings",
       "triage": {
         "confidence": 0.95,
@@ -180,8 +180,88 @@
         "spikes"
       ],
       "published_date": "2026-10-02",
-      "summary": null,
-      "summary_failed_reason": "llm_invalid_json",
+      "summary": {
+        "arxiv_id_base": "2610.03001",
+        "categories": [
+          "cs.LG"
+        ],
+        "data_scale": {
+          "channels": 128.0,
+          "datasets": [
+            "IBL",
+            "Steinmetz",
+            "Gallego",
+            "NLB"
+          ],
+          "eeg_hours": null,
+          "subjects": 124.0
+        },
+        "detailed_summary": "The paper proposes Tokenization with States (TWS), which segments neural trials into behavioral regimes using task events to create tokens based on population manifold geometry rather than neuron identity. This approach addresses the generalization failure of per-neuron foundation models when recording from different neurons across sessions. Evidence from IBL, Steinmetz, and macaque datasets demonstrates that TWS enables cross-session decoding of movement and reaction time and allows zero-shot transfer across species and recording technologies.",
+        "evaluation": {
+          "benchmarks": [
+            "IBL",
+            "Steinmetz",
+            "Gallego",
+            "NLB"
+          ],
+          "headline_results": [
+            "Outperformed POYO on cross-session movement decoding (MCC).",
+            "Achieved zero-shot transfer from mice to macaques with reach direction MCC of 0.23."
+          ],
+          "tasks": [
+            "Movement decoding",
+            "Reaction time prediction",
+            "Cross-species transfer"
+          ]
+        },
+        "key_points": [
+          "New spiking population foundation model method: TWS segments trials by behavioral events and encodes population geometry to eliminate reliance on neuron or session identities.",
+          "Demonstrates superior cross-session generalization on IBL data, decoding movement and reaction time where per-neuron models collapse.",
+          "Achieves zero-shot transfer from mice to macaques and Utah arrays using a frozen encoder and a linear probe."
+        ],
+        "limitations": [
+          "Requires precise knowledge of behavioral event times for trial segmentation.",
+          "Performance on high-level variables like choice and block remains near chance across sessions.",
+          "Assumes the existence of a shared low-dimensional manifold across different sessions and animals."
+        ],
+        "method": {
+          "architecture": "Shared neuron encoder and cross-attention mapping population activity to Grassmannian tokens (subspaces), followed by a token-mixing backbone (CNN, Transformer, or Mamba).",
+          "finetuning": "Supervised behavioral training for movement and reaction time decoding.",
+          "objective": "Self-supervised pretraining via masked state mean reconstruction and pushing consecutive state subspaces toward orthogonality.",
+          "pretraining": "Masked reconstruction of population state means and subspace orthogonality constraints."
+        },
+        "notes": "{\"chars\": 121337, \"error\": null, \"pages\": 34, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8176;max_tokens=8000",
+        "one_liner": "A session-transferable tokenizer for neural population data that uses behavioral events to define semantic tokens based on population geometry.",
+        "open_source": {
+          "code_url": null,
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "method",
+        "published_date": "2026-10-02",
+        "tags": {
+          "backbone": [
+            "transformer",
+            "mamba-ssm"
+          ],
+          "objective": [
+            "masked-reconstruction"
+          ],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [
+            "latent-tokens"
+          ],
+          "topology": [
+            "topology-agnostic"
+          ]
+        },
+        "title": "Neural Data Needs Semantic Tokenization: Behavioral Events as Boundaries of Session-Transferable Tokens",
+        "unique_contribution": "Replaces neuron-specific embeddings with behavioral-state-based population geometry tokens to enable foundation models to generalize across sessions and species.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
       "title": "Neural Data Needs Semantic Tokenization: Behavioral Events as Boundaries of Session-Transferable Tokens",
       "triage": {
         "confidence": 1.0,
@@ -1239,7 +1319,7 @@
       ],
       "published_date": "2026-10-07",
       "summary": null,
-      "summary_failed_reason": "pdf_download:InternalServerError",
+      "summary_failed_reason": "llm_invalid_json",
       "title": "Similar Predictive Fit but Different Latent Dynamics: Characterizing Learned Dynamical Structure in Personalized Models of Brain Disorders",
       "triage": {
         "confidence": 1.0,
@@ -2077,7 +2157,7 @@
       ],
       "published_date": "2026-10-13",
       "summary": null,
-      "summary_failed_reason": "llm_other:InternalServerError",
+      "summary_failed_reason": "llm_invalid_json",
       "title": "GeoNIRS: Geometry-Aware Pretraining for Heterogeneous fNIRS Representation Learning",
       "triage": {
         "confidence": 1.0,
@@ -2930,8 +3010,83 @@
         "fnirs"
       ],
       "published_date": "2026-10-26",
-      "summary": null,
-      "summary_failed_reason": "llm_invalid_json",
+      "summary": {
+        "arxiv_id_base": "2610.36159",
+        "categories": [
+          "eess.SP",
+          "q-bio.NC"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "12 public fNIRS datasets"
+          ],
+          "eeg_hours": 567.1,
+          "subjects": 268.0
+        },
+        "detailed_summary": "The paper proposes MtReNIRS, a foundation model for fNIRS that addresses the challenge of heterogeneous sensor montages by mapping them to a shared anatomical reference. It employs a masked autoencoder objective to pretrain a compact encoder on 12 public datasets, jointly encoding signal dynamics, chromophore identity, and cortical location. Evaluation on three unseen datasets demonstrates that the model achieves superior cross-subject performance and excels in few-shot within-subject calibration compared to supervised and prior pretraining baselines.",
+        "evaluation": {
+          "benchmarks": [
+            "Cognitive task dataset",
+            "Auditory task dataset",
+            "Motor task dataset"
+          ],
+          "headline_results": [
+            "Outperforms supervised baselines in cross-subject classification",
+            "Superior performance in few-shot calibration (2-8 labels per class) compared to prior pretraining methods"
+          ],
+          "tasks": [
+            "Cross-subject LOSO classification",
+            "Few-shot within-subject calibration"
+          ]
+        },
+        "key_points": [
+          "New fNIRS foundation model: MtReNIRS uses a montage-aware masked autoencoder to learn generalizable neurovascular representations.",
+          "Method novelty: Maps diverse source-detector geometries to a shared 10-05 anatomical reference and jointly encodes chromophore identity and location.",
+          "Strong evidence: Outperforms supervised baselines in cross-subject classification and state-of-the-art models in few-shot within-subject calibration across three unseen datasets."
+        ],
+        "limitations": [
+          "Dependency on the availability of precise montage information for anatomical mapping.",
+          "Potential limitations in capturing very high-frequency dynamics due to the inherent slow nature of fNIRS signals.",
+          "Evaluation is limited to three external unseen datasets."
+        ],
+        "method": {
+          "architecture": "Compact encoder (1.23 M parameters) using a masked autoencoder framework.",
+          "finetuning": "Linear probing or fine-tuning for cross-subject LOSO classification and few-shot within-subject calibration.",
+          "objective": "Masked reconstruction of 10-second HbO/HbR segments.",
+          "pretraining": "Self-supervised pretraining on 12 public datasets using montage-aware mapping to a shared 10-05 anatomical reference."
+        },
+        "notes": "{\"chars\": 47927, \"error\": null, \"pages\": 9, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8132;max_tokens=8000",
+        "one_liner": "A self-supervised fNIRS foundation model that uses montage-aware masked autoencoding to learn transferable neurovascular representations across diverse subjects and devices.",
+        "open_source": {
+          "code_url": null,
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "new_model",
+        "published_date": "2026-10-26",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [
+            "masked-reconstruction"
+          ],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [
+            "time-patch"
+          ],
+          "topology": [
+            "channel-flexible"
+          ]
+        },
+        "title": "MtReNIRS: A Self-Supervised Foundation Model for Transferable Neurovascular Representations",
+        "unique_contribution": "Introduces a montage harmonization framework that enables joint self-supervised pretraining across heterogeneous fNIRS datasets by mapping sensors to a shared anatomical reference.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
       "title": "MtReNIRS: A Self-Supervised Foundation Model for Transferable Neurovascular Representations",
       "triage": {
         "confidence": 1.0,
@@ -3381,13 +3536,13 @@
   "stats": {
     "accepted": 33,
     "candidates": 162,
-    "summarized": 28
+    "summarized": 30
   },
   "top_picks": [
     "2610.40277",
+    "2610.36159",
     "2610.35246",
     "2610.32067",
-    "2610.29367",
-    "2610.29320"
+    "2610.29367"
   ]
 }

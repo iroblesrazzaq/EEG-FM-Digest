@@ -3,6 +3,123 @@
   "month": "2026-07",
   "papers": [
     {
+      "arxiv_id": "2607.07720v2",
+      "arxiv_id_base": "2607.07720",
+      "authors": [
+        "Zhoujie Hou",
+        "Song Wang",
+        "Kexin Lou",
+        "Mo Wang",
+        "Chen Wei",
+        "Quanying Liu"
+      ],
+      "categories": [
+        "cs.LG",
+        "cs.AI"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2607.07720v2",
+        "pdf": "https://arxiv.org/pdf/2607.07720v2"
+      },
+      "modalities": [
+        "eeg"
+      ],
+      "published_date": "2026-07-04",
+      "summary": {
+        "arxiv_id_base": "2607.07720",
+        "categories": [
+          "cs.LG",
+          "cs.AI"
+        ],
+        "data_scale": {
+          "channels": 5.0,
+          "datasets": [
+            "SHHS",
+            "WSC",
+            "MESA"
+          ],
+          "eeg_hours": 100000.0,
+          "subjects": null
+        },
+        "detailed_summary": "Omni-Sleep proposes a structure-aware representation learning framework that distinguishes between intra-system consistency (within CNS/ANS) and inter-system synchronization (between CNS and ANS). Unlike prior flat-fusion models, it combines these contrastive objectives with long-horizon latent masked modeling to capture both micro-scale morphology and macro-scale sleep dynamics. Pre-trained on over 100,000 hours of multimodal PSG data, it demonstrates superior performance in sleep staging and multi-disease classification, particularly under label scarcity and missing modality conditions.",
+        "evaluation": {
+          "benchmarks": [
+            "CinC 2018",
+            "ISRUC-Sleep",
+            "SHHS1"
+          ],
+          "headline_results": [
+            "Outperforms SleepFM and SleepGPT in accuracy, F1, and AUROC across multiple datasets.",
+            "Demonstrates robustness to missing modalities and superior performance in few-shot scenarios."
+          ],
+          "tasks": [
+            "Sleep staging",
+            "Multi-disease classification"
+          ]
+        },
+        "key_points": [
+          "New EEG foundation model: Omni-Sleep utilizes a CNS/ANS physiological prior to learn structured representations from multimodal PSG signals.",
+          "Employs a hierarchical pretraining strategy combining intra- and inter-system contrastive learning with long-horizon latent prediction.",
+          "Achieves state-of-the-art results in OOD sleep staging and multi-disease classification, showing high robustness to missing sensors."
+        ],
+        "limitations": [
+          "Reliance on a predefined CNS/ANS physiological partition as a prior.",
+          "Requirement for large-scale multimodal PSG data for effective pretraining."
+        ],
+        "method": {
+          "architecture": "1D convolutional patch encoder followed by a RoFormer sequence encoder and MLP projection head.",
+          "finetuning": "Evaluated using both linear probing (frozen backbone) and full fine-tuning.",
+          "objective": "Hierarchical contrastive learning (intra-system and inter-system) combined with latent-space masked temporal modeling.",
+          "pretraining": "Two-stage process: first contrastive learning for system-level consistency, then joint contrastive and masked prediction for temporal dynamics."
+        },
+        "notes": "{\"chars\": 30337, \"error\": null, \"pages\": 12, \"tool\": \"pymupdf\"};input_mode=fulltext;prompt_tokens=7993",
+        "one_liner": "A multimodal sleep foundation model using CNS/ANS physiological priors and hierarchical contrastive learning to improve robustness and generalization.",
+        "open_source": {
+          "code_url": "https://github.com/AutoBrain-sleep/OmniSleep",
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "new_model",
+        "published_date": "2026-07-04",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [
+            "contrastive",
+            "masked-reconstruction"
+          ],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [
+            "time-patch"
+          ],
+          "topology": [
+            "channel-flexible"
+          ]
+        },
+        "title": "Omni-Sleep: A Sleep Foundation Model via Hierarchical Contrastive Learning of CNS-ANS Dynamics",
+        "unique_contribution": "Introduces a sleep foundation model that leverages the physiological partition of the central and autonomic nervous systems as a prior for hierarchical contrastive learning.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "Omni-Sleep: A Sleep Foundation Model via Hierarchical Contrastive Learning of CNS-ANS Dynamics",
+      "triage": {
+        "confidence": 1.0,
+        "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
+        "reasons": [
+          "Introduces Omni-Sleep, explicitly described as a 'sleep foundation model'",
+          "Pre-trained on a large-scale corpus of over 100,000 hours of multi-center multimodal PSG data",
+          "Demonstrates foundation model properties including cross-dataset generalization and improved label efficiency",
+          "Uses EEG as a core CNS modality for pretraining and evaluation"
+        ]
+      }
+    },
+    {
       "arxiv_id": "2607.03925v1",
       "arxiv_id_base": "2607.03925",
       "authors": [
@@ -340,6 +457,123 @@
       }
     },
     {
+      "arxiv_id": "2607.06629v3",
+      "arxiv_id_base": "2607.06629",
+      "authors": [
+        "Roy Segal",
+        "Yoni Svechinsky",
+        "Tomer Fekete"
+      ],
+      "categories": [
+        "cs.LG",
+        "q-bio.NC"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2607.06629v3",
+        "pdf": "https://arxiv.org/pdf/2607.06629v3"
+      },
+      "modalities": [
+        "eeg"
+      ],
+      "published_date": "2026-07-07",
+      "summary": {
+        "arxiv_id_base": "2607.06629",
+        "categories": [
+          "cs.LG",
+          "q-bio.NC"
+        ],
+        "data_scale": {
+          "channels": 128.0,
+          "datasets": [
+            "brain.space",
+            "Healthy Brain Network (HBN)"
+          ],
+          "eeg_hours": null,
+          "subjects": null
+        },
+        "detailed_summary": "The paper proposes STST-JEPA, a transformer-based foundation model that combines a latent-prediction objective (predicting masked tokens against an EMA-of-tokenizer target) with an auxiliary signal-reconstruction term. It introduces a Pooled Multihead Attention (PMA) block to handle heterogeneous EEG montages by collapsing the channel axis into a fixed set of tokens. Pretrained on 47,703 sessions, the model achieves state-of-the-art results on the NeuralBench x brain.space leaderboard for sex, age, and psychopathology tasks.",
+        "evaluation": {
+          "benchmarks": [
+            "NeuralBench x brain.space",
+            "Internal validation set"
+          ],
+          "headline_results": [
+            "Rank 1 in sex, age, and psychopathology on NeuralBench x brain.space",
+            "Internal age regression MAE of 3.06 years"
+          ],
+          "tasks": [
+            "Age regression",
+            "Sex classification",
+            "Psychopathology regression",
+            "Cognitive efficiency correlation"
+          ]
+        },
+        "key_points": [
+          "New EEG foundation model: STST-JEPA uses a joint latent-prediction and signal-reconstruction objective to learn representations from 47,703 heterogeneous EEG sessions.",
+          "Architecture novelty: Employs a Pooled Multihead Attention (PMA) block and coordinate embeddings to unify different electrode montages into a shared token space.",
+          "Strong evidence: Achieves rank-1 performance on the NeuralBench x brain.space leaderboard for sex, age, and psychopathology regression from a single backbone."
+        ],
+        "limitations": [
+          "Lack of controlled ablations for the joint objective components.",
+          "Internal age regression results reported as best validation rather than fixed protocol test.",
+          "Performance on age prediction drops to rank 4 when using standard 2s windows on NeuralBench.",
+          "Behavioral correlations are small in magnitude (|r| < 0.10).",
+          "No clinical validity claims made for the brain age biomarker.",
+          "Potential confounding of BAG by the mixture of resting and task paradigms in pretraining."
+        ],
+        "method": {
+          "architecture": "24-layer transformer encoder with a tokenizer using 1D convs and PMA channel pooling.",
+          "finetuning": "Downstream tasks use either a frozen attentive probe or light fine-tuning of final layers.",
+          "objective": "Joint MSE latent prediction (against an EMA tokenizer) and smooth-L1 signal reconstruction.",
+          "pretraining": "Self-supervised pretraining on 47,703 EEG sessions using a shallow-target JEPA framework."
+        },
+        "notes": "{\"chars\": 71495, \"error\": null, \"pages\": 24, \"tool\": \"pymupdf\"};input_mode=fulltext;prompt_tokens=19601",
+        "one_liner": "A self-supervised EEG foundation model using a joint latent-prediction and signal-reconstruction objective to enable robust brain-age estimation and cross-task transfer.",
+        "open_source": {
+          "code_url": null,
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "new_model",
+        "published_date": "2026-07-07",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [
+            "masked-reconstruction"
+          ],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [
+            "time-patch"
+          ],
+          "topology": [
+            "channel-flexible"
+          ]
+        },
+        "title": "STST-JEPA: Shallow-Target Spatio-Temporal Joint Embedding Prediction Architecture For EEG Self-Supervised Learning",
+        "unique_contribution": "Introduces a joint SSL objective combining shallow-target latent prediction with signal reconstruction, paired with a coordinate-aware PMA block for montage-flexible EEG tokenization.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "STST-JEPA: Shallow-Target Spatio-Temporal Joint Embedding Prediction Architecture For EEG Self-Supervised Learning",
+      "triage": {
+        "confidence": 1.0,
+        "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
+        "reasons": [
+          "Pretrained on a large-scale corpus of 47,703 EEG sessions from brain.space and HBN",
+          "Uses a self-supervised latent-prediction objective (JEPA) to learn reusable representations",
+          "Evaluated across multiple downstream tasks including age prediction, sex classification, and psychopathology regression",
+          "Explicitly frames the work in the context of EEG foundation models and benchmarks against NeuralBench"
+        ]
+      }
+    },
+    {
       "arxiv_id": "2607.09543v1",
       "arxiv_id_base": "2607.09543",
       "authors": [
@@ -464,6 +698,114 @@
       }
     },
     {
+      "arxiv_id": "2607.16292v4",
+      "arxiv_id_base": "2607.16292",
+      "authors": [
+        "Carson Rodrigues"
+      ],
+      "categories": [
+        "cs.CV",
+        "cs.AI",
+        "cs.LG"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2607.16292v4",
+        "pdf": "https://arxiv.org/pdf/2607.16292v4"
+      },
+      "modalities": [
+        "fmri"
+      ],
+      "published_date": "2026-07-12",
+      "summary": {
+        "arxiv_id_base": "2607.16292",
+        "categories": [
+          "cs.CV",
+          "cs.AI",
+          "cs.LG"
+        ],
+        "data_scale": {
+          "channels": 20484.0,
+          "datasets": [
+            "Memento10k",
+            "VideoMem"
+          ],
+          "eeg_hours": null,
+          "subjects": null
+        },
+        "detailed_summary": "The paper evaluates the utility of predicted cortical responses from the TRIBE v2 foundation model for forecasting short-video memorability across two datasets, Memento10k and VideoMem. By comparing the brain projection against the model's own V-JEPA2 visual backbone, the authors find that the superior representation is dataset-dependent, with the backbone winning on Memento10k and the brain projection winning on VideoMem. The results suggest that predicted brain features are not a domain-general prior but provide a dataset-specific signal that localizes to the ventral occipito-temporal cortex.",
+        "evaluation": {
+          "benchmarks": [
+            "Memento10k",
+            "VideoMem"
+          ],
+          "headline_results": [
+            "Memento10k: V-JEPA2 (SRCC 0.594) > TRIBE (SRCC 0.544)",
+            "VideoMem: TRIBE (SRCC 0.415) > V-JEPA2 (SRCC 0.368)"
+          ],
+          "tasks": [
+            "Video memorability forecasting",
+            "Cross-dataset transfer"
+          ]
+        },
+        "key_points": [
+          "New fMRI foundation model audit: Uses a predictions-only protocol to compare TRIBE v2's predicted cortical responses against its V-JEPA2 visual backbone for video memorability.",
+          "Dataset-dependent performance: The visual backbone performs better on Memento10k, while the brain projection performs better on VideoMem.",
+          "Neural localization: The vision-orthogonal signal provided by the brain projection localizes to the ventral occipito-temporal cortex."
+        ],
+        "limitations": [
+          "Predicted BOLD dynamics cannot resolve sub-second late memorability responses due to low sampling rate.",
+          "The advantage of brain features is small and dataset-specific rather than universal.",
+          "Source videos and memorability scores are not released by the authors.",
+          "The study relies on a single brain-encoding model (TRIBE v2)."
+        ],
+        "method": {
+          "architecture": "TRIBE v2 (V-JEPA2 visual backbone with a brain projection layer)",
+          "finetuning": "None (frozen features used as input to a RidgeCV regressor)",
+          "objective": "Ridge regression for memorability forecasting",
+          "pretraining": "TRIBE v2 pretrained to predict whole-brain fMRI from video/audio/text"
+        },
+        "notes": "{\"chars\": 37641, \"error\": null, \"pages\": 11, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8190;max_tokens=8000",
+        "one_liner": "Audits whether predicted fMRI features from TRIBE v2 provide a domain-general advantage over its visual backbone for predicting video memorability.",
+        "open_source": {
+          "code_url": "https://github.com/Brain-FM/predicted-cortex",
+          "license": "unknown",
+          "weights_url": null
+        },
+        "paper_type": "method",
+        "published_date": "2026-07-12",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [],
+          "paper_type": [
+            "benchmark"
+          ],
+          "tokenization": [],
+          "topology": [
+            "fixed-montage"
+          ]
+        },
+        "title": "Predicted Cortex Is Not a Domain-General Prior: A Matched-Control Audit of Brain-Encoding Features for Video Memorability",
+        "unique_contribution": "Demonstrates that the utility of brain-encoding foundation model features for behavioral tasks is dataset-dependent and not a domain-general prior.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "Predicted Cortex Is Not a Domain-General Prior: A Matched-Control Audit of Brain-Encoding Features for Video Memorability",
+      "triage": {
+        "confidence": 0.9,
+        "decision": "accept",
+        "modalities": [
+          "fmri"
+        ],
+        "reasons": [
+          "Evaluates the utility of brain-encoding foundation models (specifically TRIBE v2) for a behavioral task",
+          "Compares predicted fMRI responses from a brain FM against its visual backbone",
+          "Focuses on the domain-generality and transferability of brain-FM representations"
+        ]
+      }
+    },
+    {
       "arxiv_id": "2607.11578v2",
       "arxiv_id_base": "2607.11578",
       "authors": [
@@ -577,6 +919,127 @@
       }
     },
     {
+      "arxiv_id": "2607.14086v1",
+      "arxiv_id_base": "2607.14086",
+      "authors": [
+        "Ximeng Mao",
+        "Nanda H. Krishna",
+        "Avery Hee-Woon Ryoo",
+        "Matthew G. Perich",
+        "Guillaume Lajoie"
+      ],
+      "categories": [
+        "cs.LG",
+        "q-bio.NC"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2607.14086v1",
+        "pdf": "https://arxiv.org/pdf/2607.14086v1"
+      },
+      "modalities": [
+        "spikes",
+        "ieeg"
+      ],
+      "published_date": "2026-07-15",
+      "summary": {
+        "arxiv_id_base": "2607.14086",
+        "categories": [
+          "cs.LG",
+          "q-bio.NC"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "Monkey motor cortex",
+            "Allen visual coding dataset",
+            "Human ECoG speech dataset"
+          ],
+          "eeg_hours": null,
+          "subjects": null
+        },
+        "detailed_summary": "The paper proposes MOJO (Masked autOencoder-based JOint training), a framework that integrates self-supervised learning (SSL) via masked autoencoding with supervised learning (SL) for neural population decoding. Unlike prior spike-tokenizing models that relied exclusively on paired behavioral labels, MOJO applies a masked autoencoder to encoded latents to reconstruct spike rates from unlabelled data. The approach was evaluated on monkey motor cortex, mouse visual/decision tasks, and human ECoG, demonstrating superior performance in few-shot finetuning and cross-species transfer.",
+        "evaluation": {
+          "benchmarks": [
+            "Monkey motor cortex datasets",
+            "Allen Brain Institute mouse dataset",
+            "Human ECoG speech dataset"
+          ],
+          "headline_results": [
+            "Outperforms purely SL baselines in few-shot regimes",
+            "Positive transfer observed in joint monkey-mouse training",
+            "Competitive performance on human ECoG speech decoding"
+          ],
+          "tasks": [
+            "2D hand velocity decoding",
+            "Visual stimuli classification",
+            "Speech articulation decoding"
+          ]
+        },
+        "key_points": [
+          "New spiking and iEEG foundation model framework: MOJO combines masked autoencoding with supervised objectives to leverage unlabelled neural data across species and modalities.",
+          "Demonstrates significant gains in few-shot finetuning and cross-species transfer (monkey to mouse) compared to purely supervised models.",
+          "Generalizes to human ECoG speech decoding, achieving performance comparable to models designed for continuous signals."
+        ],
+        "limitations": [
+          "Requires a spike-tokenizing backbone to be effective.",
+          "Performance gains are most pronounced in label-impoverished regimes.",
+          "The root cause of optimizer-specific embedding changes is not fully understood."
+        ],
+        "method": {
+          "architecture": "Transformer (POYO) or SSM (POMAMBA/POGRU) backbones with input cross-attention for spike-tokenization.",
+          "finetuning": "Unit identification (UI) or full finetuning (FT) for downstream decoding tasks.",
+          "objective": "Joint loss combining Poisson negative log-likelihood for spike-rate reconstruction (SSL) and behavioral decoding loss (SL).",
+          "pretraining": "Joint SSL-SL pretraining on multi-session and multi-species neural data."
+        },
+        "notes": "{\"chars\": 102170, \"error\": null, \"pages\": 28, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8266;max_tokens=8000",
+        "one_liner": "MOJO is a joint SSL-SL training framework for spike-tokenizing models that leverages unlabelled neural data via masked autoencoding to improve decoding and generalizability.",
+        "open_source": {
+          "code_url": null,
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "new_model",
+        "published_date": "2026-07-15",
+        "tags": {
+          "backbone": [
+            "transformer",
+            "mamba-ssm"
+          ],
+          "objective": [
+            "masked-reconstruction"
+          ],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [
+            "discrete-tokens"
+          ],
+          "topology": [
+            "topology-agnostic"
+          ]
+        },
+        "title": "Leveraging unlabelled data for generalizable neural population decoding",
+        "unique_contribution": "Introduces a joint SSL-SL framework using masked autoencoding on latents to enable the use of unlabelled data in spike-tokenizing neural population models.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "Leveraging unlabelled data for generalizable neural population decoding",
+      "triage": {
+        "confidence": 1.0,
+        "decision": "accept",
+        "modalities": [
+          "spikes",
+          "ieeg"
+        ],
+        "reasons": [
+          "Introduces MOJO, a framework for multi-session pretraining using masked autoencoding (SSL) and supervised learning.",
+          "Evaluates on multiple spiking datasets across species (monkey motor cortex, mouse recordings) and generalizes to human ECoG.",
+          "Explicitly frames the work as a path towards more flexible and scalable training for neuro-foundation models (NFMs).",
+          "Demonstrates few-shot finetuning and transfer across tasks and species."
+        ]
+      }
+    },
+    {
       "arxiv_id": "2607.21384v1",
       "arxiv_id_base": "2607.21384",
       "authors": [
@@ -679,6 +1142,113 @@
           "Uses self-supervised pretraining techniques including masked modeling and cross-view contrastive alignment",
           "Designed as an 'adaptable EEG backbone' intended to support a range of EEG-related tasks beyond a single dataset",
           "Evaluated on generalization via fine-tuning on multiple seizure detection datasets and LOSO protocols"
+        ]
+      }
+    },
+    {
+      "arxiv_id": "2607.21402v1",
+      "arxiv_id_base": "2607.21402",
+      "authors": [
+        "Tao Zhou",
+        "Jing Han",
+        "Lingyu Shu",
+        "Zixing Zhang"
+      ],
+      "categories": [
+        "cs.AI"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2607.21402v1",
+        "pdf": "https://arxiv.org/pdf/2607.21402v1"
+      },
+      "modalities": [
+        "eeg"
+      ],
+      "published_date": "2026-07-23",
+      "summary": {
+        "arxiv_id_base": "2607.21402",
+        "categories": [
+          "cs.AI"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "12 public EEG datasets"
+          ],
+          "eeg_hours": 2400.0,
+          "subjects": null
+        },
+        "detailed_summary": "MSBraM introduces a multi-scale self-supervised framework for EEG analysis, addressing the challenge of capturing hierarchical temporal dynamics. It utilizes a multi-scale neural tokenizer with VQ-FFT reconstruction and a multi-branch Transformer architecture fused via a Bidirectional Feature Pyramid Network (BiFPN). The model is pretrained using a curriculum multi-scale masking strategy and demonstrates state-of-the-art performance across 10 downstream tasks and 12 public datasets.",
+        "evaluation": {
+          "benchmarks": [
+            "12 public EEG datasets"
+          ],
+          "headline_results": [
+            "Achieved SOTA performance on 11 out of 12 datasets",
+            "Average relative gain of 2.21% over existing baselines"
+          ],
+          "tasks": [
+            "EEG-based classification",
+            "Downstream brain-state decoding"
+          ]
+        },
+        "key_points": [
+          "New EEG foundation model: MSBraM utilizes a multi-scale architecture to learn hierarchical brain dynamics.",
+          "Multi-scale Tokenizer: Employs VQ-FFT reconstruction to discretize EEG signals at multiple temporal scales.",
+          "Curriculum Masking: Implements a dynamic masking ratio during pretraining to improve representation learning."
+        ],
+        "limitations": [
+          "Computational overhead of multi-branch architecture",
+          "Dependence on the quality of the initial VQ-FFT tokenizer"
+        ],
+        "method": {
+          "architecture": "Multi-branch TransformerEncoder with BiFPN fusion and a multi-scale VQ-VAE tokenizer.",
+          "finetuning": "Linear probing and full fine-tuning on 10 downstream EEG tasks.",
+          "objective": "Masked discrete code prediction.",
+          "pretraining": "Two-stage process: first training the multi-scale tokenizer, then pretraining the Transformer via curriculum masking."
+        },
+        "notes": "{\"chars\": 76476, \"error\": null, \"pages\": 14, \"tool\": \"pymupdf\"};input_mode=fulltext;prompt_tokens=7978",
+        "one_liner": "A multi-scale self-supervised EEG foundation model that learns hierarchical representations using a multi-scale tokenizer and curriculum masking.",
+        "open_source": {
+          "code_url": null,
+          "license": "unknown",
+          "weights_url": null
+        },
+        "paper_type": "new_model",
+        "published_date": "2026-07-23",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [
+            "discrete-code-prediction"
+          ],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [
+            "discrete-tokens"
+          ],
+          "topology": [
+            "fixed-montage"
+          ]
+        },
+        "title": "MSBraM: A Multi-scale Self-supervised Brain Foundation Model for Hierarchical EEG Dynamics Learning",
+        "unique_contribution": "Introduces a multi-scale neural tokenizer and a curriculum masking strategy to capture hierarchical EEG dynamics across different temporal resolutions.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "MSBraM: A Multi-scale Self-supervised Brain Foundation Model for Hierarchical EEG Dynamics Learning",
+      "triage": {
+        "confidence": 1.0,
+        "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
+        "reasons": [
+          "Proposes MSBraM, explicitly described as a self-supervised brain foundation model for EEG",
+          "Uses a two-stage pretraining framework (tokenizer and masked code prediction) on a large-scale corpus of 2,400 hours of EEG data",
+          "Evaluates generalization and transferability across 10 downstream tasks and 12 public datasets"
         ]
       }
     },
@@ -912,6 +1482,241 @@
           "The paper proposes a personalization API designed to work with frozen EEG encoders, including foundation models like REVE.",
           "It explicitly addresses the scaling and integration of heterogeneous frozen trunks, including a foundation encoder, for BCI applications.",
           "The central data modality is scalp EEG, used across multiple datasets."
+        ]
+      }
+    },
+    {
+      "arxiv_id": "2607.23554v1",
+      "arxiv_id_base": "2607.23554",
+      "authors": [
+        "Shuwen Yu",
+        "William P Marnane",
+        "Geraldine B. Boylan",
+        "Gordon Lightbody"
+      ],
+      "categories": [
+        "cs.LG",
+        "cs.AI",
+        "eess.SP"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2607.23554v1",
+        "pdf": "https://arxiv.org/pdf/2607.23554v1"
+      },
+      "modalities": [
+        "eeg"
+      ],
+      "published_date": "2026-07-26",
+      "summary": {
+        "arxiv_id_base": "2607.23554",
+        "categories": [
+          "cs.LG",
+          "cs.AI",
+          "eess.SP"
+        ],
+        "data_scale": {
+          "channels": 8.0,
+          "datasets": [
+            "Neonatal EEG/HRV dataset"
+          ],
+          "eeg_hours": 6030.0,
+          "subjects": 181.0
+        },
+        "detailed_summary": "The paper proposes MAEConformer, a self-supervised framework that integrates the Conformer architecture with a Masked Autoencoder (MAE) to learn representations from unlabelled EEG and HRV signals. It introduces a multi-resolution short-time Fourier transform (MR-STFT) loss to complement the reconstruction objective, enabling the model to capture both temporal and spectral characteristics across multiple scales. The model was pretrained on 6,030 hours of EEG and 4,868 hours of HRV data, demonstrating strong transferability in neonatal hypoxic-ischaemic encephalopathy (HIE) severity classification.",
+        "evaluation": {
+          "benchmarks": [
+            "Internal neonatal HIE dataset"
+          ],
+          "headline_results": [
+            "EEG binary classification AUC: 97.19%",
+            "EEG four-class classification AUC: 96.56%",
+            "HRV binary classification AUC: 82.42%"
+          ],
+          "tasks": [
+            "HIE severity classification"
+          ]
+        },
+        "key_points": [
+          "New EEG foundation model: MAEConformer uses a hybrid Conformer architecture to learn robust representations from large-scale unlabelled EEG and HRV data.",
+          "Introduces a frequency-aware MR-STFT loss to improve spectral reconstruction fidelity across multiple temporal scales.",
+          "Achieves high performance in neonatal HIE severity classification, with a test AUC of 97.19% for binary EEG-based tasks."
+        ],
+        "limitations": [
+          "Focuses specifically on neonatal HIE, which may limit generalizability to other age groups or pathologies.",
+          "Relies on 5-minute windowing of one-hour epochs, potentially missing very long-term dependencies.",
+          "Downstream evaluation is limited to HIE severity classification."
+        ],
+        "method": {
+          "architecture": "Conformer-based Masked Autoencoder (MAE) using a hybrid CNN-Transformer encoder and a lightweight decoder.",
+          "finetuning": "Linear probing and full finetuning for HIE severity classification (binary and four-class).",
+          "objective": "Combination of time-domain reconstruction loss and multi-resolution short-time Fourier transform (MR-STFT) loss.",
+          "pretraining": "Self-supervised pretraining on 6,030 hours of unlabelled EEG and 4,868 hours of unlabelled HRV recordings."
+        },
+        "notes": "{\"chars\": 96099, \"error\": null, \"pages\": 25, \"tool\": \"pymupdf\"};input_mode=fulltext;prompt_tokens=7967",
+        "one_liner": "A self-supervised MAE framework using a Conformer backbone and multi-resolution spectral loss for EEG and HRV representation learning.",
+        "open_source": {
+          "code_url": "https://github.com/syu-kylin/MAEConformer",
+          "license": "unknown",
+          "weights_url": null
+        },
+        "paper_type": "new_model",
+        "published_date": "2026-07-26",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [
+            "masked-reconstruction"
+          ],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [
+            "time-patch"
+          ],
+          "topology": [
+            "fixed-montage"
+          ]
+        },
+        "title": "Neonatal Hypoxic-ischaemic Encephalopathy Classification from the EEG and HRV Signals Using a Conformer based Masked Autoencoder",
+        "unique_contribution": "Combines a Conformer backbone with a Masked Autoencoder and a multi-resolution STFT loss to jointly capture local and global temporal-spectral features in physiological signals.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "Neonatal Hypoxic-ischaemic Encephalopathy Classification from the EEG and HRV Signals Using a Conformer based Masked Autoencoder",
+      "triage": {
+        "confidence": 0.9,
+        "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
+        "reasons": [
+          "Pretrained on large-scale unlabelled recordings (6,030h for EEG) using a Masked Autoencoder paradigm",
+          "Explicitly claims to learn representations for transfer to downstream tasks with strong transferability and data efficiency",
+          "Combines EEG and HRV modalities, with EEG being a core pretraining modality"
+        ]
+      }
+    },
+    {
+      "arxiv_id": "2607.24519v4",
+      "arxiv_id_base": "2607.24519",
+      "authors": [
+        "Marzieh Zare"
+      ],
+      "categories": [
+        "cs.LG",
+        "cs.AI",
+        "cs.NE"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2607.24519v4",
+        "pdf": "https://arxiv.org/pdf/2607.24519v4"
+      },
+      "modalities": [
+        "eeg"
+      ],
+      "published_date": "2026-07-27",
+      "summary": {
+        "arxiv_id_base": "2607.24519",
+        "categories": [
+          "cs.LG",
+          "cs.AI",
+          "cs.NE"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "CHB-MIT",
+            "TUH TUAB",
+            "ds004504",
+            "Sleep-EDF",
+            "CAUEEG"
+          ],
+          "eeg_hours": null,
+          "subjects": null
+        },
+        "detailed_summary": "This paper evaluates six EEG foundation models (LaBraM, EEGMamba, CBraMod, REVE, BENDR, and BIOT) using frozen linear probes across five clinical decoding tasks. The authors implement a rigorous stress-testing framework including targeted negative controls and cross-population evaluations on a Korean dementia dataset. The results demonstrate that while some models show marginal improvements in specific tasks like ictal detection, frozen embeddings are highly susceptible to dataset identity, often decoding the source dataset with near-perfect accuracy while failing to decode clinical pathology. In several cases, classical features or randomly initialized encoders outperformed the pretrained foundation models, highlighting significant challenges in generalizability and the risk of overfitting to dataset-specific artifacts.",
+        "evaluation": {
+          "benchmarks": [
+            "CHB-MIT",
+            "TUH TUAB",
+            "ds004504",
+            "Sleep-EDF",
+            "CAUEEG"
+          ],
+          "headline_results": [
+            "Dataset identity AUROC: 1.000",
+            "Clinical diagnosis AUROC: 0.528",
+            "REVE on Korean Dementia AUROC: 0.568 vs Classical: 0.769"
+          ],
+          "tasks": [
+            "Ictal detection",
+            "Normal vs Abnormal",
+            "AD vs Control",
+            "Sleep staging",
+            "Dementia vs HC"
+          ]
+        },
+        "key_points": [
+          "This benchmark study shows that frozen EEG-FM embeddings often capture dataset identity (AUROC 1.000) far more effectively than clinical diagnosis.",
+          "Classical features outperformed pretrained models like REVE on out-of-domain clinical tasks, such as Korean dementia detection.",
+          "The study highlights that performance gains from foundation models are highly sensitive to the evaluation unit and dataset shift."
+        ],
+        "limitations": [
+          "Evaluation was limited to frozen linear probing rather than full fine-tuning.",
+          "Results are highly dependent on the specific foundation model's original pretraining data.",
+          "The number of clinical datasets used for stress-testing is relatively small."
+        ],
+        "method": {
+          "architecture": "Linear probing on frozen embeddings of six different EEG-FMs",
+          "finetuning": "Frozen encoder with Logistic Regression head",
+          "objective": "Clinical decoding (binary classification)",
+          "pretraining": "Various (Masked reconstruction, Contrastive, etc., as per original models)"
+        },
+        "notes": "{\"chars\": 72883, \"error\": null, \"pages\": 23, \"tool\": \"pymupdf\"};input_mode=fulltext;prompt_tokens=7970",
+        "one_liner": "A systematic stress-test of six EEG foundation models across clinical tasks, revealing that dataset identity often dominates frozen representations over clinical signals.",
+        "open_source": {
+          "code_url": null,
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "benchmark",
+        "published_date": "2026-07-27",
+        "tags": {
+          "backbone": [
+            "transformer",
+            "mamba-ssm"
+          ],
+          "objective": [
+            "masked-reconstruction",
+            "contrastive"
+          ],
+          "paper_type": [
+            "benchmark"
+          ],
+          "tokenization": [
+            "time-patch"
+          ],
+          "topology": [
+            "channel-flexible"
+          ]
+        },
+        "title": "Stress-Testing EEG Foundation Models for Clinical Decoding: Dataset Identity and Targeted Negative Controls",
+        "unique_contribution": "Introduces a rigorous stress-testing framework for EEG-FMs using negative controls and cross-population tests to expose the dominance of dataset identity over clinical signals.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "A Negative-Control Protocol for Clinical EEG Foundation-Model Benchmarks: Dataset Identity and External-Cohort Stress Testing",
+      "triage": {
+        "confidence": 1.0,
+        "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
+        "reasons": [
+          "Evaluates multiple existing EEG foundation models (BIOT-bipolar16, CBraMod, REVE)",
+          "Proposes a reporting protocol and benchmark for clinical EEG foundation-model studies",
+          "Tests model generalization across different cohorts and datasets"
         ]
       }
     },
@@ -1638,15 +2443,15 @@
     }
   ],
   "stats": {
-    "accepted": 15,
+    "accepted": 22,
     "candidates": 128,
-    "summarized": 14
+    "summarized": 21
   },
   "top_picks": [
     "2608.00114",
     "2607.27913",
     "2607.27268",
     "2607.24834",
-    "2607.21384"
+    "2607.24519"
   ]
 }
