@@ -862,6 +862,114 @@
       }
     },
     {
+      "arxiv_id": "2606.23706v2",
+      "arxiv_id_base": "2606.23706",
+      "authors": [
+        "Baimam Boukar Jean Jacques",
+        "Brandone Fonya",
+        "Nchofon Tagha Ghogomu",
+        "Pauline Nyaboe",
+        "Kipngeno Koech"
+      ],
+      "categories": [
+        "eess.SP",
+        "cs.HC",
+        "cs.LG"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2606.23706v2",
+        "pdf": "https://arxiv.org/pdf/2606.23706v2"
+      },
+      "modalities": [
+        "eeg"
+      ],
+      "published_date": "2026-06-12",
+      "summary": {
+        "arxiv_id_base": "2606.23706",
+        "categories": [
+          "eess.SP",
+          "cs.HC",
+          "cs.LG"
+        ],
+        "data_scale": {
+          "channels": 128.0,
+          "datasets": [
+            "Healthy Brain Network (HBN)"
+          ],
+          "eeg_hours": null,
+          "subjects": 3000.0
+        },
+        "detailed_summary": "The paper proposes a framework for generalizable EEG decoding using the BENDR Transformer-based foundation model to predict reaction times in a zero-shot cross-subject setting. To adapt the model for regression without catastrophic forgetting, the authors introduce a three-phase progressive unfreezing strategy that sequentially trains the regression head, the transformer contextualizer, and finally the full model. Using the Healthy Brain Network dataset, the approach achieved an nRMSE of 0.9799, successfully outperforming CNN baselines that failed to beat a mean-regressor baseline.",
+        "evaluation": {
+          "benchmarks": [
+            "Healthy Brain Network (HBN) dataset"
+          ],
+          "headline_results": [
+            "BENDR achieved 0.9799 nRMSE, outperforming EEGNeX (0.9991 nRMSE)"
+          ],
+          "tasks": [
+            "Zero-shot cross-subject reaction time prediction (Contrast Change Detection task)"
+          ]
+        },
+        "key_points": [
+          "Method for EEG foundation model adaptation: utilizes a progressive unfreezing strategy to fine-tune the BENDR model for zero-shot cross-subject behavioral prediction.",
+          "Demonstrates that Transformer-based priors can break the 'mean-barrier' (nRMSE < 1.0) in cross-subject regression, where SOTA CNNs like EEGNeX fail.",
+          "Evaluated on the Healthy Brain Network dataset with over 3,000 subjects using a strictly subject-disjoint splitting protocol."
+        ],
+        "limitations": [
+          "Restricted to 5-21 year age range",
+          "Evaluated only on a single 128-channel montage",
+          "Lack of robustness testing for different hardware or lower channel counts",
+          "Not tested on non-visual behaviors such as memory, language, or motor paradigms"
+        ],
+        "method": {
+          "architecture": "BENDR (Convolutional Encoder + Transformer Contextualizer + Regression Head)",
+          "finetuning": "Three-phase progressive unfreezing (Head -> Contextualizer -> Full Model) with differential learning rates",
+          "objective": "Regression (MSE loss)",
+          "pretraining": "Self-supervised representation learning on large-scale EEG"
+        },
+        "notes": "{\"chars\": 24935, \"error\": null, \"pages\": 8, \"tool\": \"pymupdf\"};input_mode=fulltext;prompt_tokens=7542",
+        "one_liner": "A zero-shot cross-subject EEG decoding framework using a fine-tuned BENDR foundation model with a progressive unfreezing strategy to predict behavioral reaction times.",
+        "open_source": {
+          "code_url": null,
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "method",
+        "published_date": "2026-06-12",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [],
+          "paper_type": [
+            "post-training"
+          ],
+          "tokenization": [],
+          "topology": [
+            "fixed-montage"
+          ]
+        },
+        "title": "Zero-Shot Neural Priors for Generalizable Cross-Subject and Cross-Task EEG Decoding",
+        "unique_contribution": "A three-phase progressive unfreezing strategy with differential learning rates for adapting EEG foundation models to downstream regression tasks while preserving pretrained neural priors.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "Zero-Shot Neural Priors for Generalizable Cross-Subject and Cross-Task EEG Decoding",
+      "triage": {
+        "confidence": 0.9,
+        "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
+        "reasons": [
+          "explicitly benchmarks and utilizes a Transformer-based foundation model for EEG",
+          "focuses on zero-shot cross-subject and cross-task generalization",
+          "proposes a progressive unfreezing strategy for adapting the foundation model to regression tasks"
+        ]
+      }
+    },
+    {
       "arxiv_id": "2606.20673v2",
       "arxiv_id_base": "2606.20673",
       "authors": [
@@ -2460,9 +2568,9 @@
     }
   ],
   "stats": {
-    "accepted": 22,
+    "accepted": 23,
     "candidates": 119,
-    "summarized": 21
+    "summarized": 22
   },
   "top_picks": [
     "2606.30319",

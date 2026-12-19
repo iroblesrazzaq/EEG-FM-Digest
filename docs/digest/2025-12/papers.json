@@ -254,7 +254,7 @@
       ],
       "published_date": "2025-12-12",
       "summary": null,
-      "summary_failed_reason": "llm_other:InternalServerError",
+      "summary_failed_reason": "llm_invalid_json",
       "title": "Brain-Semantoks: Learning Semantic Tokens of Brain Dynamics with a Self-Distilled Foundation Model",
       "triage": {
         "confidence": 1.0,
@@ -291,7 +291,7 @@
       ],
       "published_date": "2025-12-13",
       "summary": null,
-      "summary_failed_reason": "llm_other:InternalServerError",
+      "summary_failed_reason": "llm_invalid_json",
       "title": "BaRISTA: Brain Scale Informed Spatiotemporal Representation of Human Intracranial Neural Activity",
       "triage": {
         "confidence": 1.0,

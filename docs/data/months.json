@@ -188,7 +188,7 @@
       "href": "digest/2026-06/index.html",
       "json_path": "digest/2026-06/papers.json",
       "modality_counts": {
-        "eeg": 14,
+        "eeg": 15,
         "fmri": 4,
         "fnirs": 0,
         "ieeg": 3,
@@ -197,11 +197,11 @@
       },
       "month": "2026-06",
       "month_label": "June 2026",
-      "month_rev": "9f3fc120de87fbdd",
+      "month_rev": "2ded772264c54545",
       "stats": {
-        "accepted": 22,
+        "accepted": 23,
         "candidates": 119,
-        "summarized": 21
+        "summarized": 22
       }
     },
     {
@@ -379,7 +379,7 @@
       },
       "month": "2025-12",
       "month_label": "December 2025",
-      "month_rev": "1988d2817ef57f20",
+      "month_rev": "6f1afc64405842c7",
       "stats": {
         "accepted": 11,
         "candidates": 86,
@@ -401,7 +401,7 @@
       "json_path": "digest/2025-11/papers.json",
       "modality_counts": {
         "eeg": 11,
-        "fmri": 2,
+        "fmri": 3,
         "fnirs": 0,
         "ieeg": 0,
         "meg": 0,
@@ -409,9 +409,9 @@
       },
       "month": "2025-11",
       "month_label": "November 2025",
-      "month_rev": "5062d7b6d259d239",
+      "month_rev": "39fa880d2e6eec76",
       "stats": {
-        "accepted": 16,
+        "accepted": 17,
         "candidates": 111,
         "summarized": 15
       }
@@ -435,15 +435,15 @@
         "fnirs": 0,
         "ieeg": 2,
         "meg": 3,
-        "spikes": 4
+        "spikes": 5
       },
       "month": "2025-10",
       "month_label": "October 2025",
-      "month_rev": "f321428e87d01fbf",
+      "month_rev": "29f57d28e925bac9",
       "stats": {
-        "accepted": 21,
+        "accepted": 22,
         "candidates": 132,
-        "summarized": 15
+        "summarized": 20
       }
     },
     {
@@ -493,47 +493,39 @@
         "eeg": 7,
         "fmri": 0,
         "fnirs": 0,
-        "ieeg": 0,
+        "ieeg": 1,
         "meg": 0,
         "spikes": 2
       },
       "month": "2025-08",
       "month_label": "August 2025",
-      "month_rev": "b39b85302a420147",
+      "month_rev": "2468c68d9b6d35d4",
       "stats": {
-        "accepted": 9,
+        "accepted": 10,
         "candidates": 92,
-        "summarized": 7
+        "summarized": 9
       }
     },
     {
       "empty_state": "has_papers",
-      "featured": {
-        "abs_url": "http://arxiv.org/abs/2507.11783v3",
-        "arxiv_id_base": "2507.11783",
-        "modalities": [
-          "eeg"
-        ],
-        "one_liner": "Critical review of ten early EEG foundation models, identifying key trends, research gaps, and future directions.",
-        "title": "EEG Foundation Models: A Critical Review of Current Progress and Future Directions"
-      },
+      "featured": null,
       "href": "digest/2025-07/index.html",
       "json_path": "digest/2025-07/papers.json",
       "modality_counts": {
-        "eeg": 3,
-        "fmri": 0,
+        "eeg": 5,
+        "fmri": 1,
         "fnirs": 0,
         "ieeg": 0,
         "meg": 0,
-        "spikes": 0
+        "spikes": 1
       },
       "month": "2025-07",
       "month_label": "July 2025",
-      "month_rev": "5a423be90efaa806",
+      "month_rev": "b7735d2ba600f13c",
       "stats": {
-        "accepted": 3,
-        "candidates": 20,
-        "summarized": 3
+        "accepted": 6,
+        "candidates": 98,
+        "summarized": 4
       }
     },
     {
@@ -550,20 +542,20 @@
       "href": "digest/2025-06/index.html",
       "json_path": "digest/2025-06/papers.json",
       "modality_counts": {
-        "eeg": 6,
-        "fmri": 0,
-        "fnirs": 0,
-        "ieeg": 0,
+        "eeg": 12,
+        "fmri": 4,
+        "fnirs": 1,
+        "ieeg": 2,
         "meg": 0,
-        "spikes": 0
+        "spikes": 2
       },
       "month": "2025-06",
       "month_label": "June 2025",
-      "month_rev": "7d1dcca976ab9e80",
+      "month_rev": "53ef038412516aaf",
       "stats": {
-        "accepted": 6,
-        "candidates": 25,
-        "summarized": 6
+        "accepted": 21,
+        "candidates": 102,
+        "summarized": 15
       }
     },
     {

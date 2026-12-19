@@ -1,7 +1,162 @@
 {
-  "featured_paper_id": "2507.11783",
+  "featured_paper_id": null,
   "month": "2025-07",
   "papers": [
+    {
+      "arxiv_id": "2507.01196v1",
+      "arxiv_id_base": "2507.01196",
+      "authors": [
+        "Na Lee",
+        "Konstantinos Barmpas",
+        "Yannis Panagakis",
+        "Dimitrios Adamos",
+        "Nikolaos Laskaris",
+        "Stefanos Zafeiriou"
+      ],
+      "categories": [
+        "cs.LG",
+        "cs.AI",
+        "cs.ET",
+        "cs.HC"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2507.01196v1",
+        "pdf": "https://arxiv.org/pdf/2507.01196v1"
+      },
+      "modalities": [
+        "eeg"
+      ],
+      "published_date": "2025-07-01",
+      "summary": null,
+      "summary_failed_reason": "llm_invalid_json",
+      "title": "Are Large Brainwave Foundation Models Capable Yet? Insights from Fine-tuning",
+      "triage": {
+        "confidence": 1.0,
+        "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
+        "reasons": [
+          "The paper explicitly evaluates 'Large Brainwave Foundation Models (LBMs)' through systematic fine-tuning",
+          "It focuses on the FM ecosystem by analyzing adaptation, efficiency, and parameter-efficient fine-tuning (LoRA) of brain FMs",
+          "The study uses BCI benchmark tasks including memory and sleep stage classification, which typically utilize EEG recordings"
+        ]
+      }
+    },
+    {
+      "arxiv_id": "2507.02264v1",
+      "arxiv_id_base": "2507.02264",
+      "authors": [
+        "Jacob J. Morra",
+        "Kaitlyn E. Fouke",
+        "Kexin Hang",
+        "Zichen He",
+        "Owen Traubert",
+        "Timothy W. Dunn",
+        "Eva A. Naumann"
+      ],
+      "categories": [
+        "q-bio.NC",
+        "cs.LG"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2507.02264v1",
+        "pdf": "https://arxiv.org/pdf/2507.02264v1"
+      },
+      "modalities": [
+        "spikes"
+      ],
+      "published_date": "2025-07-03",
+      "summary": {
+        "arxiv_id_base": "2507.02264",
+        "categories": [
+          "q-bio.NC",
+          "cs.LG"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "larval zebrafish calcium imaging"
+          ],
+          "eeg_hours": null,
+          "subjects": 5.0
+        },
+        "detailed_summary": "The paper proposes NLP4Neuro, a framework that leverages off-the-shelf LLMs to map sequences of brain-wide neural population activity to behavioral outputs. Unlike previous work focusing on smaller populations or untrained models, this approach tests the hypothesis that pre-training on natural language data improves neural decoding. Using calcium imaging from larval zebrafish, the authors demonstrate that a Mixture-of-Experts model (DeepSeek Coder-7b) significantly outperforms RNNs and other transformers, particularly over longer timescales.",
+        "evaluation": {
+          "benchmarks": [
+            "RMSE",
+            "Pearson's correlation coefficient (r)"
+          ],
+          "headline_results": [
+            "DeepSeek-c7b achieved the lowest RMSE and highest r across most sequence lengths."
+          ],
+          "tasks": [
+            "Decoding 6-panel tail kinematics from neural activity"
+          ]
+        },
+        "key_points": [
+          "Evaluates the use of pre-trained LLMs to map brain-wide calcium imaging activity to tail kinematics in larval zebrafish.",
+          "DeepSeek Coder-7b (MoE) outperformed LSTMs and other transformers, showing better performance as the sequence length increased.",
+          "Pre-trained weights from textual data generally improved decoding accuracy compared to training the same architectures from scratch."
+        ],
+        "limitations": [
+          "Small subject sample size (N=5 fish).",
+          "RMSE loss may not sufficiently penalize short, high-amplitude behavioral bursts.",
+          "Limited to a single model organism (larval zebrafish).",
+          "Dependence on off-the-shelf LLM architectures without domain-specific pre-training."
+        ],
+        "method": {
+          "architecture": "Comparison of RNNs (RC, LSTM) and Transformers (BERT, GPT-2, DeepSeek Coder-7b MoE).",
+          "finetuning": "Supervised fine-tuning on zebrafish calcium imaging data.",
+          "objective": "Sequence-to-sequence supervised learning using RMSE loss to predict tail kinematics.",
+          "pretraining": "Off-the-shelf LLM weights pre-trained on textual data."
+        },
+        "notes": "{\"chars\": 58863, \"error\": null, \"pages\": 17, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8154;max_tokens=8000",
+        "one_liner": "A pipeline evaluating the transfer of pre-trained large language models to decode behavior from brain-wide calcium imaging in larval zebrafish.",
+        "open_source": {
+          "code_url": null,
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "method",
+        "published_date": "2025-07-03",
+        "tags": {
+          "backbone": [
+            "transformer",
+            "moe"
+          ],
+          "objective": [
+            "autoregressive"
+          ],
+          "paper_type": [
+            "benchmark"
+          ],
+          "tokenization": [
+            "latent-tokens"
+          ],
+          "topology": [
+            "topology-agnostic"
+          ]
+        },
+        "title": "NLP4Neuro: Sequence-to-sequence learning for neural population decoding",
+        "unique_contribution": "Demonstrates that pre-trained LLMs, specifically Mixture-of-Experts architectures, can be effectively transferred to decode behavior from brain-wide neural population recordings.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "NLP4Neuro: Sequence-to-sequence learning for neural population decoding",
+      "triage": {
+        "confidence": 0.9,
+        "decision": "accept",
+        "modalities": [
+          "spikes"
+        ],
+        "reasons": [
+          "Evaluates off-the-shelf LLMs (pre-trained on text) for neural decoding, framing it as FM transfer to brain data",
+          "Uses brain-wide calcium imaging recordings as the primary data source",
+          "Compares different pre-trained LLM architectures (e.g., DeepSeek Coder-7b) for generalizability to neural population decoding"
+        ]
+      }
+    },
     {
       "arxiv_id": "2507.09882v2",
       "arxiv_id_base": "2507.09882",
@@ -24,6 +179,9 @@
         "abs": "http://arxiv.org/abs/2507.09882v2",
         "pdf": "https://arxiv.org/pdf/2507.09882v2"
       },
+      "modalities": [
+        "eeg"
+      ],
       "published_date": "2025-07-14",
       "summary": {
         "arxiv_id_base": "2507.09882",
@@ -100,134 +258,113 @@
       "summary_failed_reason": null,
       "title": "AdaBrain-Bench: Benchmarking Brain Foundation Models for Brain-Computer Interface Applications",
       "triage": {
-        "confidence": 0.95,
+        "confidence": 1.0,
         "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
         "reasons": [
-          "explicitly benchmarks brain foundation models for BCI",
-          "focuses on EEG as central modality",
-          "evaluates transfer/generalization across BCI tasks"
+          "The paper presents a benchmark specifically designed to evaluate brain foundation models (BFMs).",
+          "The focus is on assessing the generalizability and utility of public BFMs across diverse BCI tasks.",
+          "The data modality used for the benchmarked models is explicitly identified as electroencephalography (EEG)."
         ]
       }
     },
     {
-      "arxiv_id": "2507.11783v3",
-      "arxiv_id_base": "2507.11783",
+      "arxiv_id": "2507.14339v1",
+      "arxiv_id_base": "2507.14339",
       "authors": [
-        "Gayal Kuruppu",
-        "Neeraj Wagh",
-        "Vaclav Kremen",
-        "Sandipan Pati",
-        "Gregory Worrell",
-        "Yogatheesan Varatharajah"
+        "Abhishek Bhattacharjee",
+        "Jack Pilkington",
+        "Nita Farahany"
       ],
       "categories": [
-        "eess.SP",
+        "cs.CY",
         "cs.AI",
+        "cs.HC",
         "cs.LG",
-        "q-bio.NC"
+        "eess.SP"
       ],
       "links": {
-        "abs": "http://arxiv.org/abs/2507.11783v3",
-        "pdf": "https://arxiv.org/pdf/2507.11783v3"
+        "abs": "http://arxiv.org/abs/2507.14339v1",
+        "pdf": "https://arxiv.org/pdf/2507.14339v1"
       },
-      "published_date": "2025-07-15",
+      "modalities": [
+        "eeg",
+        "fmri"
+      ],
+      "published_date": "2025-07-18",
       "summary": {
-        "arxiv_id_base": "2507.11783",
+        "arxiv_id_base": "2507.14339",
         "categories": [
-          "eess.SP",
+          "cs.CY",
           "cs.AI",
+          "cs.HC",
           "cs.LG",
-          "q-bio.NC"
+          "eess.SP"
         ],
         "data_scale": {
           "channels": null,
-          "datasets": [
-            "Temple University Hospital EEG Corpus",
-            "CHB-MIT",
-            "MAYO",
-            "FNUSA",
-            "Brain TreeBank",
-            "Sleep-EDFx",
-            "SEED Series",
-            "multiple others"
-          ],
-          "eeg_hours": 878398.0,
+          "datasets": [],
+          "eeg_hours": null,
           "subjects": null
         },
-        "detailed_summary": "This paper conducts a comprehensive review of ten early EEG foundation models (EEG-FMs) developed between 2021 and 2024. The authors analyze these models across three fundamental pillars: input data representation, self-supervised modeling, and evaluation strategies. They find that most EEG-FMs adopt transformer-based architectures with masked reconstruction pretraining on multivariate time series EEG data. However, evaluations remain heterogeneous and limited, making it difficult to assess practical utility. The review identifies key research gaps including the need for standardized benchmarks, better understanding of preprocessing effects, long temporal context modeling, and trustworthy evaluation metrics. The authors propose future directions focusing on benchmark development, technical advances like privacy-preserving learning, and application development through interdisciplinary collaboration.",
+        "detailed_summary": "The paper addresses the risks of manipulation and erosion of cognitive liberty posed by agentic brain foundation models integrated with BCIs. It proposes embedding fiduciary duties—loyalty, care, and confidentiality—directly into the technical design through a guardian model architecture and governance mechanisms. The authors argue that this framework is essential to ensure that real-time neural interfaces act in the user's best interest and prevent the exploitation of subconscious neural signals.",
         "evaluation": {
-          "benchmarks": [
-            "TUAB",
-            "TUEV"
-          ],
-          "headline_results": [
-            "Heterogeneous task selection across studies",
-            "Most studies focus on in-distribution fine-tuning rather than out-of-distribution robustness"
-          ],
-          "tasks": [
-            "Downstream task performance after fine-tuning",
-            "Limited out-of-distribution evaluations",
-            "Few-shot and linear probing rarely reported"
-          ]
+          "benchmarks": [],
+          "headline_results": [],
+          "tasks": []
         },
         "key_points": [
-          "New EEG foundation model survey: Reviews ten early EEG-FMs analyzing their architecture, pretraining, and evaluation approaches.",
-          "Most models use transformer backbones with masked reconstruction pretraining on multivariate time series EEG data.",
-          "Evaluations remain heterogeneous and limited, with most studies focusing on in-distribution fine-tuning rather than out-of-distribution robustness."
+          "Method for BCI-integrated brain foundation models: Proposes a fiduciary design paradigm embedding duties of loyalty, care, and confidentiality into the system architecture.",
+          "Suggests a guardian model architecture to mitigate power asymmetries and prevent the exploitation of subconscious neural signals."
         ],
         "limitations": [
-          "Limited out-of-distribution evaluations",
-          "Heterogeneous evaluation tasks preventing direct comparison",
-          "Minimal preprocessing and artifact handling",
-          "Short temporal context (90 seconds or less)",
-          "Weak evidence for data and model scaling benefits",
-          "Limited trustworthy modeling and interpretability analyses"
+          "Lack of empirical testing or a concrete implementation of the proposed guardian architecture.",
+          "Reliance on external legal and policy frameworks to enforce fiduciary duties.",
+          "Potential tension between user-defined customization and the safety/computational constraints of brain implants."
         ],
         "method": {
-          "architecture": "Transformer-based architectures with masked reconstruction pretraining on multivariate time series EEG data; some models use spectral representations or time-frequency inputs; minimal preprocessing (bandpass filtering, resampling); positional encoding for spatial/temporal information",
-          "finetuning": "Downstream task performance after fine-tuning",
-          "objective": "Masked reconstruction pretraining",
-          "pretraining": "Multivariate time series EEG data with minimal preprocessing"
+          "architecture": "Proposed guardian model architecture",
+          "finetuning": null,
+          "objective": "Embedding fiduciary duties of loyalty, care, and confidentiality",
+          "pretraining": null
         },
-        "notes": "{\"chars\": 140462, \"error\": null, \"pages\": 35, \"tool\": \"pypdf\"};input_mode=fulltext;prompt_tokens=36919",
-        "one_liner": "Critical review of ten early EEG foundation models, identifying key trends, research gaps, and future directions.",
+        "notes": "{\"chars\": 101220, \"error\": null, \"pages\": 32, \"tool\": \"pymupdf\"};input_mode=fulltext;prompt_tokens=7992",
+        "one_liner": "Proposes a fiduciary design paradigm to embed legal and ethical duties into BCI-integrated brain foundation models to protect user autonomy.",
         "open_source": {
-          "code_url": "Some models provide code (BrainBERT, Neuro-GPT, LaBraM, NeuroLM, Brant, BIOT, FoME, BrainWave)",
+          "code_url": null,
           "license": null,
           "weights_url": null
         },
-        "paper_type": "survey",
-        "published_date": "2025-07-15",
+        "paper_type": "method",
+        "published_date": "2025-07-18",
         "tags": {
-          "backbone": [
-            "transformer"
-          ],
-          "objective": [
-            "masked-reconstruction"
-          ],
+          "backbone": [],
+          "objective": [],
           "paper_type": [
             "survey"
           ],
-          "tokenization": [
-            "time-patch"
-          ],
-          "topology": [
-            "fixed-montage"
-          ]
+          "tokenization": [],
+          "topology": []
         },
-        "title": "EEG Foundation Models: A Critical Review of Current Progress and Future Directions",
-        "unique_contribution": "Provides the first critical, holistic review of EEG foundation models that goes beyond technical components to examine data representation, evaluation rigor, and real-world translational requirements.",
+        "title": "Fiduciary AI for the Future of Brain-Technology Interactions",
+        "unique_contribution": "Proposes a technical and governance framework that treats BCI-integrated brain foundation models as fiduciaries to safeguard cognitive liberty.",
         "used_fulltext": true
       },
       "summary_failed_reason": null,
-      "title": "EEG Foundation Models: A Critical Review of Current Progress and Future Directions",
+      "title": "Fiduciary AI for the Future of Brain-Technology Interactions",
       "triage": {
         "confidence": 1.0,
         "decision": "accept",
+        "modalities": [
+          "eeg",
+          "fmri"
+        ],
         "reasons": [
-          "explicitly reviews EEG foundation models (EEG-FMs)",
-          "focuses on self-supervised EEG encoders for robust feature extraction",
-          "identifies future directions for EEG-FM development"
+          "The paper explicitly discusses 'brain foundation models' as its central subject.",
+          "It focuses on the governance, alignment, and technical design of these models.",
+          "It identifies EEG and fMRI as the primary neural signal modalities these models interpret."
         ]
       }
     },
@@ -248,6 +385,9 @@
         "abs": "http://arxiv.org/abs/2507.20254v1",
         "pdf": "https://arxiv.org/pdf/2507.20254v1"
       },
+      "modalities": [
+        "eeg"
+      ],
       "published_date": "2025-07-27",
       "summary": {
         "arxiv_id_base": "2507.20254",
@@ -336,22 +476,65 @@
       "triage": {
         "confidence": 1.0,
         "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
         "reasons": [
-          "Explicitly identifies as an 'EEG foundation model tailored for the MI paradigm'",
-          "Utilizes a hybrid pretraining strategy involving self-supervised masked token reconstruction",
-          "Demonstrates broad transferability and rapid adaptation across five public MI datasets"
+          "Explicitly describes MIRepNet as an EEG foundation model tailored for the motor imagery paradigm",
+          "Uses a hybrid pretraining strategy combining self-supervised masked token reconstruction and supervised classification",
+          "Demonstrates broad transfer/adaptation across five public datasets for downstream tasks",
+          "Includes a preprocessing pipeline designed for generalizability across different electrode configurations"
+        ]
+      }
+    },
+    {
+      "arxiv_id": "2507.21037v3",
+      "arxiv_id_base": "2507.21037",
+      "authors": [
+        "Jinzhou Wu",
+        "Baoping Tang",
+        "Qikang Li",
+        "Yi Wang",
+        "Cheng Li",
+        "Shujian Yu"
+      ],
+      "categories": [
+        "cs.LG"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2507.21037v3",
+        "pdf": "https://arxiv.org/pdf/2507.21037v3"
+      },
+      "modalities": [
+        "eeg"
+      ],
+      "published_date": "2025-07-28",
+      "summary": null,
+      "summary_failed_reason": "llm_other:InternalServerError",
+      "title": "Brain foundation model-guided source-selective domain adaptation for cross-subject EEG decoding",
+      "triage": {
+        "confidence": 1.0,
+        "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
+        "reasons": [
+          "Utilizes representations from a pretrained brain foundation model for source-target compatibility estimation",
+          "Focuses on the adaptation and application of a brain FM for cross-subject EEG decoding",
+          "Targets the specific problem of distribution shift in EEG using FM-guided retrieval"
         ]
       }
     }
   ],
   "stats": {
-    "accepted": 3,
-    "candidates": 20,
-    "summarized": 3
+    "accepted": 6,
+    "candidates": 98,
+    "summarized": 4
   },
   "top_picks": [
     "2507.20254",
-    "2507.11783",
-    "2507.09882"
+    "2507.09882",
+    "2507.14339",
+    "2507.02264"
   ]
 }

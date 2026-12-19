@@ -1,5 +1,5 @@
 {
-  "featured_paper": "2507.11783",
+  "featured_paper": null,
   "month": "2025-07",
   "sections": [
     {
@@ -10,25 +10,27 @@
     },
     {
       "paper_ids": [
-        "2507.20254"
+        "2507.02264",
+        "2507.14339"
       ],
-      "title": "new_model"
+      "title": "method"
     },
     {
       "paper_ids": [
-        "2507.11783"
+        "2507.20254"
       ],
-      "title": "survey"
+      "title": "new_model"
     }
   ],
   "stats": {
-    "accepted": 3,
-    "candidates": 20,
-    "summarized": 3
+    "accepted": 6,
+    "candidates": 98,
+    "summarized": 4
   },
   "top_picks": [
     "2507.20254",
-    "2507.11783",
-    "2507.09882"
+    "2507.09882",
+    "2507.14339",
+    "2507.02264"
   ]
 }

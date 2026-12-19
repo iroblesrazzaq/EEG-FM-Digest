@@ -21,6 +21,9 @@
         "abs": "http://arxiv.org/abs/2506.01867v1",
         "pdf": "https://arxiv.org/pdf/2506.01867v1"
       },
+      "modalities": [
+        "eeg"
+      ],
       "published_date": "2025-06-02",
       "summary": {
         "arxiv_id_base": "2506.01867",
@@ -105,10 +108,13 @@
       "triage": {
         "confidence": 1.0,
         "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
         "reasons": [
-          "Explicitly proposes a self-supervised BCI foundation model pre-training method for EEG.",
-          "Utilizes a transformer-based architecture adapted from HuBERT to learn robust neurophysiological representations.",
-          "Demonstrates broad transferability across multiple BCI tasks (P300, motor imagery) and general electrophysiological features."
+          "Introduces a new self-supervised pre-training method for EEG foundation models inspired by HuBERT",
+          "Uses label-free pre-training on vast public repositories to learn robust representations of neurophysiology",
+          "Evaluates the model's ability to support diverse tasks including standard BCI benchmarks and general electrophysiological features"
         ]
       }
     },
@@ -131,6 +137,9 @@
         "abs": "http://arxiv.org/abs/2506.06353v1",
         "pdf": "https://arxiv.org/pdf/2506.06353v1"
       },
+      "modalities": [
+        "eeg"
+      ],
       "published_date": "2025-06-02",
       "summary": {
         "arxiv_id_base": "2506.06353",
@@ -209,15 +218,168 @@
       "triage": {
         "confidence": 1.0,
         "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
         "reasons": [
-          "Provides a systematic review and structured taxonomy of LLMs for EEG",
-          "Explicitly covers LLM-inspired foundation models for EEG representation learning",
-          "Functions as an EEG-FM ecosystem paper by surveying modeling strategies and system designs"
+          "The paper is a comprehensive survey and taxonomy specifically focused on LLMs and EEG",
+          "It explicitly covers 'LLM-inspired foundation models for EEG representation learning'",
+          "It reviews modeling strategies including fine-tuning, few-shot, and zero-shot learning for EEG-based models"
         ]
       }
     },
     {
-      "arxiv_id": "2506.09110v3",
+      "arxiv_id": "2506.05320v2",
+      "arxiv_id_base": "2506.05320",
+      "authors": [
+        "Avery Hee-Woon Ryoo",
+        "Nanda H. Krishna",
+        "Ximeng Mao",
+        "Mehdi Azabou",
+        "Eva L. Dyer",
+        "Matthew G. Perich",
+        "Guillaume Lajoie"
+      ],
+      "categories": [
+        "q-bio.NC",
+        "cs.LG"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2506.05320v2",
+        "pdf": "https://arxiv.org/pdf/2506.05320v2"
+      },
+      "modalities": [
+        "spikes"
+      ],
+      "published_date": "2025-06-05",
+      "summary": null,
+      "summary_failed_reason": "llm_invalid_json",
+      "title": "Generalizable, real-time neural decoding with hybrid state-space models",
+      "triage": {
+        "confidence": 1.0,
+        "decision": "accept",
+        "modalities": [
+          "spikes"
+        ],
+        "reasons": [
+          "Uses multi-dataset pretraining to enable generalization across sessions, individuals, and tasks",
+          "Demonstrates cross-species transfer from monkey motor-cortical recordings to human handwriting tasks",
+          "Focuses on a reusable representation via a hybrid SSM architecture for neural decoding"
+        ]
+      }
+    },
+    {
+      "arxiv_id": "2506.06898v1",
+      "arxiv_id_base": "2506.06898",
+      "authors": [
+        "Reese Kneeland",
+        "Paul S. Scotti",
+        "Ghislain St-Yves",
+        "Jesse Breedlove",
+        "Kendrick Kay",
+        "Thomas Naselaris"
+      ],
+      "categories": [
+        "cs.CV",
+        "cs.LG",
+        "eess.IV",
+        "q-bio.NC"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2506.06898v1",
+        "pdf": "https://arxiv.org/pdf/2506.06898v1"
+      },
+      "modalities": [
+        "fmri"
+      ],
+      "published_date": "2025-06-07",
+      "summary": {
+        "arxiv_id_base": "2506.06898",
+        "categories": [
+          "cs.CV",
+          "cs.LG",
+          "eess.IV",
+          "q-bio.NC"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "NSD-Imagery"
+          ],
+          "eeg_hours": 40.0,
+          "subjects": null
+        },
+        "detailed_summary": "The paper introduces NSD-Imagery, an extension to the Natural Scenes Dataset (NSD) that provides fMRI activity paired with mental images. It evaluates several open-source visual decoding models (including MindEye and Brain Diffuser) to determine if models trained on seen images can generalize to internally generated mental imagery. The results show that performance on mental imagery is largely decoupled from vision reconstruction performance, with simpler linear architectures generalizing better than complex models that tend to overfit visual data.",
+        "evaluation": {
+          "benchmarks": [
+            "NSD-Imagery"
+          ],
+          "headline_results": [
+            "Linear decoding and multimodal feature decoding generalize better to imagery than complex architectures",
+            "Performance on mental imagery is decoupled from vision reconstruction performance"
+          ],
+          "tasks": [
+            "Mental imagery reconstruction",
+            "Vision-to-imagery generalization"
+          ]
+        },
+        "key_points": [
+          "Benchmark for fMRI vision decoding: Introduces NSD-Imagery to test the generalization of brain-to-image models from seen images to mental imagery.",
+          "Generalization gap: Demonstrates that high performance on vision reconstruction does not necessarily translate to improved performance for mental imagery decoding.",
+          "Architectural insight: Finds that simple linear decoding architectures generalize better to imagery than complex deep neural network backbones."
+        ],
+        "limitations": [
+          "Mental images have lower signal-to-noise ratios and spatial resolution compared to seen images",
+          "Complex architectures tend to overfit visual training data, limiting generalization to imagery",
+          "Collecting large amounts of subject-specific training data is impractical for clinical settings"
+        ],
+        "method": {
+          "architecture": "Cross-decoding framework evaluating MindEye1, MindEye2, Brain Diffuser, and iCNN",
+          "finetuning": "None (zero-shot generalization to imagery)",
+          "objective": "Reconstruct mental images from fMRI activity using models trained on seen images",
+          "pretraining": "Trained on Natural Scenes Dataset (NSD) seen images"
+        },
+        "notes": "{\"chars\": 68224, \"error\": null, \"pages\": 17, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8190;max_tokens=8000",
+        "one_liner": "A new fMRI benchmark dataset, NSD-Imagery, designed to evaluate the generalization of vision-to-image decoding models to mental imagery.",
+        "open_source": {
+          "code_url": null,
+          "license": "unknown",
+          "weights_url": null
+        },
+        "paper_type": "benchmark",
+        "published_date": "2025-06-07",
+        "tags": {
+          "backbone": [
+            "diffusion"
+          ],
+          "objective": [],
+          "paper_type": [
+            "benchmark"
+          ],
+          "tokenization": [],
+          "topology": []
+        },
+        "title": "NSD-Imagery: A benchmark dataset for extending fMRI vision decoding methods to mental imagery",
+        "unique_contribution": "Introduces NSD-Imagery, a benchmark dataset that enables the evaluation of whether fMRI models trained on seen images can generalize to the reconstruction of internally generated mental images.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "NSD-Imagery: A benchmark dataset for extending fMRI vision decoding methods to mental imagery",
+      "triage": {
+        "confidence": 0.9,
+        "decision": "accept",
+        "modalities": [
+          "fmri"
+        ],
+        "reasons": [
+          "Evaluates existing fMRI foundation models (MindEye1, MindEye2, Brain Diffuser) on a new benchmark dataset",
+          "Focuses on the generalization and cross-decoding capabilities of large-scale pretrained fMRI models",
+          "Provides a benchmark dataset (NSD-Imagery) specifically to test the robustness of brain-to-image FMs"
+        ]
+      }
+    },
+    {
+      "arxiv_id": "2506.09110v4",
       "arxiv_id_base": "2506.09110",
       "authors": [
         "Jingying Ma",
@@ -232,9 +394,12 @@
         "cs.LG"
       ],
       "links": {
-        "abs": "http://arxiv.org/abs/2506.09110v3",
-        "pdf": "https://arxiv.org/pdf/2506.09110v3"
+        "abs": "http://arxiv.org/abs/2506.09110v4",
+        "pdf": "https://arxiv.org/pdf/2506.09110v4"
       },
+      "modalities": [
+        "eeg"
+      ],
       "published_date": "2025-06-10",
       "summary": {
         "arxiv_id_base": "2506.09110",
@@ -322,15 +487,117 @@
       "triage": {
         "confidence": 1.0,
         "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
         "reasons": [
-          "Explicitly identifies CodeBrain as an EEG Foundation Model (EFM)",
-          "Pretrained on the largest public EEG corpus for broad transfer",
-          "Demonstrates generalization across eight downstream tasks and ten datasets",
-          "Includes scaling-law analysis and provides pretrained weights"
+          "The paper explicitly describes CodeBrain as an 'EEG foundation model (EFM)' designed for scalability and generalization.",
+          "It utilizes a two-stage pretraining approach on the 'largest public EEG corpus' to create reusable representations.",
+          "The model is evaluated for generalization across eight downstream tasks and ten datasets, including scaling-law analyses."
         ]
       }
     },
     {
+      "arxiv_id": "2506.11167v2",
+      "arxiv_id_base": "2506.11167",
+      "authors": [
+        "Cheng Wang",
+        "Yu Jiang",
+        "Zhihao Peng",
+        "Chenxin Li",
+        "Changbae Bang",
+        "Lin Zhao",
+        "Wanyi Fu",
+        "Jinglei Lv",
+        "Jorge Sepulcre",
+        "Carl Yang",
+        "Lifang He",
+        "Tianming Liu",
+        "Xue-Jun Kong",
+        "Quanzheng Li",
+        "Daniel S. Barron",
+        "Anqi Qiu",
+        "Randy Hirschtick",
+        "Byung-Hoon Kim",
+        "Hongbin Han",
+        "Xiang Li",
+        "Yixuan Yuan"
+      ],
+      "categories": [
+        "cs.CV",
+        "cs.LG"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2506.11167v2",
+        "pdf": "https://arxiv.org/pdf/2506.11167v2"
+      },
+      "modalities": [
+        "fmri"
+      ],
+      "published_date": "2025-06-11",
+      "summary": null,
+      "summary_failed_reason": "llm_invalid_json",
+      "title": "Towards a general-purpose foundation model for fMRI analysis",
+      "triage": {
+        "confidence": 1.0,
+        "decision": "accept",
+        "modalities": [
+          "fmri"
+        ],
+        "reasons": [
+          "Introduces NeuroSTORM, explicitly framed as a general-purpose foundation model for fMRI analysis",
+          "Pre-trained on a massive scale (28.65 million frames from over 50,000 subjects) to learn generalizable representations",
+          "Demonstrates broad transferability across five diverse downstream tasks including diagnosis and phenotype prediction"
+        ]
+      }
+    },
+    {
+      "arxiv_id": "2506.10351v4",
+      "arxiv_id_base": "2506.10351",
+      "authors": [
+        "Yanlong Chen",
+        "Mattia Orlandi",
+        "Pierangelo Maria Rapa",
+        "Simone Benatti",
+        "Luca Benini",
+        "Yawei Li"
+      ],
+      "categories": [
+        "cs.LG",
+        "cs.AI"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2506.10351v4",
+        "pdf": "https://arxiv.org/pdf/2506.10351v4"
+      },
+      "modalities": [
+        "eeg"
+      ],
+      "published_date": "2025-06-12",
+      "summary": null,
+      "summary_failed_reason": "llm_other:InternalServerError",
+      "title": "PhysioWave: A Multi-Scale Wavelet-Transformer for Physiological Signal Representation",
+      "triage": {
+        "confidence": 0.9,
+        "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
+        "reasons": [
+          "Introduces large-scale pretrained models for physiological signals",
+          "Explicitly integrates a pretrained EEG model into a unified multi-modal framework",
+          "Focuses on reusable representations for downstream tasks across different modalities"
+        ]
+      }
+    },
+    {
+      "architecture": {
+        "fact_sheet": null,
+        "hf_repo": null,
+        "hfviewer_url": null,
+        "skip_reason": "not_huggingface",
+        "status": "skipped"
+      },
       "arxiv_id": "2507.14141v1",
       "arxiv_id_base": "2507.14141",
       "authors": [
@@ -354,6 +621,9 @@
         "abs": "http://arxiv.org/abs/2507.14141v1",
         "pdf": "https://arxiv.org/pdf/2507.14141v1"
       },
+      "modalities": [
+        "eeg"
+      ],
       "published_date": "2025-06-13",
       "summary": {
         "arxiv_id_base": "2507.14141",
@@ -438,10 +708,123 @@
       "triage": {
         "confidence": 1.0,
         "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
         "reasons": [
-          "Explicitly proposes DIVER-0 as a novel EEG foundation model",
-          "Discusses pretraining data and cross-dataset generalization",
-          "Addresses specific architectural challenges for EEG-FMs such as channel permutation equivariance"
+          "Explicitly proposes 'DIVER-0', a novel EEG foundation model",
+          "Focuses on pretraining for robust generalization across diverse electrode configurations and datasets",
+          "Introduces architectural components (RoPE, STCPE) specifically for brain-FM spatio-temporal modeling"
+        ]
+      }
+    },
+    {
+      "arxiv_id": "2506.11671v2",
+      "arxiv_id_base": "2506.11671",
+      "authors": [
+        "Yifei Tang",
+        "Hongjie Jiang",
+        "Changhong Jing",
+        "Hieu Pham",
+        "Shuqiang Wang"
+      ],
+      "categories": [
+        "eess.IV",
+        "cs.CV"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2506.11671v2",
+        "pdf": "https://arxiv.org/pdf/2506.11671v2"
+      },
+      "modalities": [
+        "fmri"
+      ],
+      "published_date": "2025-06-13",
+      "summary": {
+        "arxiv_id_base": "2506.11671",
+        "categories": [
+          "eess.IV",
+          "cs.CV"
+        ],
+        "data_scale": {
+          "channels": 90.0,
+          "datasets": [
+            "ADNI"
+          ],
+          "eeg_hours": null,
+          "subjects": 462.0
+        },
+        "detailed_summary": "The paper proposes a framework for brain disease diagnosis that leverages a pre-trained self-supervised transformer model (BrainTF) combined with a novel adapter module. The adapter expands brain region representations across multiple dimensions to overcome the limitation of single-dimension feature extraction in prior foundation models. Using the ADNI dataset, the authors demonstrate superior performance in classifying Alzheimer's Disease (AD) and Mild Cognitive Impairment (MCI) compared to CNN and GNN baselines.",
+        "evaluation": {
+          "benchmarks": [
+            "BrainNetCNN",
+            "BrainGNN"
+          ],
+          "headline_results": [
+            "AD vs NC accuracy: 78.35%",
+            "MCI vs NC accuracy: 64.96%"
+          ],
+          "tasks": [
+            "AD vs NC classification",
+            "MCI vs NC classification"
+          ]
+        },
+        "key_points": [
+          "New fMRI foundation model method: Uses an adapter module to expand the dimensionality of brain region features within a pre-trained self-supervised transformer.",
+          "Achieves higher accuracy in AD vs NC (78.35%) and MCI vs NC (64.96%) classification compared to BrainNetCNN and BrainGNN.",
+          "Employs a combination of MSE and InfoNCE losses during the training of the adapter module to optimize feature representation."
+        ],
+        "limitations": [
+          "Relatively low accuracy for MCI vs NC classification due to subtle connectivity differences.",
+          "The dataset consists of only a single scan per subject.",
+          "Potential noise in capturing connectivity for less active brain regions."
+        ],
+        "method": {
+          "architecture": "Adapter module (linear projections + LeakyRelu) integrated with a pre-trained Transformer encoder (BrainTF).",
+          "finetuning": "Adapter-based fine-tuning on ADNI dataset followed by SVM classification.",
+          "objective": "Combination of Mean Squared Error (MSE) and InfoNCE loss.",
+          "pretraining": "Self-supervised learning on fMRI data from thousands of participants."
+        },
+        "notes": "{\"chars\": 30029, \"error\": null, \"pages\": 13, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8080;max_tokens=8000",
+        "one_liner": "A fine-tuned fMRI foundation model using an adapter module to expand brain region representations for improved brain disease diagnosis.",
+        "open_source": {
+          "code_url": null,
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "method",
+        "published_date": "2025-06-13",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [
+            "contrastive"
+          ],
+          "paper_type": [
+            "post-training"
+          ],
+          "tokenization": [],
+          "topology": [
+            "fixed-montage"
+          ]
+        },
+        "title": "Brain Network Analysis Based on Fine-tuned Self-supervised Model for Brain Disease Diagnosis",
+        "unique_contribution": "Introduces an adapter module to expand the dimensionality of brain region features in a pre-trained self-supervised transformer model to enhance generalizability for disease diagnosis.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "Brain Network Analysis Based on Fine-tuned Self-supervised Model for Brain Disease Diagnosis",
+      "triage": {
+        "confidence": 0.9,
+        "decision": "accept",
+        "modalities": [
+          "fmri"
+        ],
+        "reasons": [
+          "Explicitly proposes a fine-tuned foundation brain network model",
+          "Model is pre-trained on fMRI data from thousands of participants using self-supervised learning",
+          "Focuses on enhancing generalizability across dimensions for downstream brain disease diagnosis"
         ]
       }
     },
@@ -461,6 +844,9 @@
         "abs": "http://arxiv.org/abs/2506.11830v1",
         "pdf": "https://arxiv.org/pdf/2506.11830v1"
       },
+      "modalities": [
+        "eeg"
+      ],
       "published_date": "2025-06-13",
       "summary": {
         "arxiv_id_base": "2506.11830",
@@ -552,12 +938,956 @@
       "summary_failed_reason": null,
       "title": "CLEAN-MI: A Scalable and Efficient Pipeline for Constructing High-Quality Neurodata in Motor Imagery Paradigm",
       "triage": {
-        "confidence": 0.8,
+        "confidence": 0.9,
         "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
         "reasons": [
-          "Explicitly frames the data construction pipeline as a fundamental prerequisite for developing robust and generalizable EEG foundation models.",
-          "Proposes a scalable system for constructing large-scale, standardized neurodata, which falls under the EEG-FM ecosystem (data curation/scaling).",
-          "EEG is the central modality of the study."
+          "The paper explicitly targets the construction of large-scale datasets as a prerequisite for developing brain foundation models",
+          "It proposes a scalable pipeline (CLEAN-MI) for data curation and standardization across multi-source EEG datasets",
+          "The work falls under the 'pretraining corpora, data curation, preprocessing' category of the FM ecosystem"
+        ]
+      }
+    },
+    {
+      "arxiv_id": "2506.22455v1",
+      "arxiv_id_base": "2506.22455",
+      "authors": [
+        "Dung Truong",
+        "Arnaud Delorme"
+      ],
+      "categories": [
+        "eess.SP",
+        "cs.LG"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2506.22455v1",
+        "pdf": "https://arxiv.org/pdf/2506.22455v1"
+      },
+      "modalities": [
+        "eeg"
+      ],
+      "published_date": "2025-06-15",
+      "summary": {
+        "arxiv_id_base": "2506.22455",
+        "categories": [
+          "eess.SP",
+          "cs.LG"
+        ],
+        "data_scale": {
+          "channels": 128.0,
+          "datasets": [
+            "Healthy Brain Network (HBN)"
+          ],
+          "eeg_hours": null,
+          "subjects": 2836.0
+        },
+        "detailed_summary": "The paper proposes a systematic framework to evaluate the impact of normalization granularity (recording vs. window) and scope (cross-channel vs. within-channel) on EEG deep learning. Unlike prior work that often uses a one-size-fits-all approach, this study distinguishes between supervised attribute prediction and self-supervised Contrastive Predictive Coding. Using the Healthy Brain Network dataset with 2,836 subjects, the authors show that task-specific normalization is essential for model stability and performance.",
+        "evaluation": {
+          "benchmarks": [
+            "Healthy Brain Network (HBN)"
+          ],
+          "headline_results": [
+            "Window-level within-channel normalization was best for supervised tasks.",
+            "Cross-channel window-level or no normalization was best for same-recording CPC."
+          ],
+          "tasks": [
+            "Age regression",
+            "Gender classification",
+            "Contrastive Predictive Coding (CPC)"
+          ]
+        },
+        "key_points": [
+          "Method for EEG normalization: systematically evaluates recording vs. window granularity and cross- vs. within-channel scope.",
+          "Found that window-level within-channel normalization optimizes supervised tasks, while SSL tasks like CPC prefer cross-channel or no normalization.",
+          "Identified a specific failure mode where combining recording-level cross-channel and window-level within-channel normalization leads to training collapse."
+        ],
+        "limitations": [
+          "Relies exclusively on the HBN-EEG dataset, potentially limiting generalizability.",
+          "Findings are specific to resting-state, non-clinical EEG.",
+          "Advanced data cleaning methods like ICA or ASR were not used.",
+          "Evaluated using a specific architecture (Deep4Net/LSTM), and results may vary with other backbones."
+        ],
+        "method": {
+          "architecture": "Deep4Net (CNN) for supervised tasks; Deep4Net encoder with a 3-layer unidirectional LSTM contextualizer for SSL.",
+          "finetuning": "Evaluated on downstream attribute prediction tasks.",
+          "objective": "Mean Absolute Error (age), Balanced Accuracy (gender), and Contrastive Predictive Coding (CPC) loss for SSL.",
+          "pretraining": "Contrastive Predictive Coding (CPC) pretext task."
+        },
+        "notes": "{\"chars\": 34283, \"error\": null, \"pages\": 6, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8119;max_tokens=8000",
+        "one_liner": "A systematic evaluation of EEG normalization strategies across supervised and self-supervised learning paradigms.",
+        "open_source": {
+          "code_url": "https://github.com/sccn/eeg-ssl",
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "method",
+        "published_date": "2025-06-15",
+        "tags": {
+          "backbone": [],
+          "objective": [
+            "contrastive"
+          ],
+          "paper_type": [
+            "benchmark"
+          ],
+          "tokenization": [],
+          "topology": [
+            "fixed-montage"
+          ]
+        },
+        "title": "Data Normalization Strategies for EEG Deep Learning",
+        "unique_contribution": "Demonstrates that optimal EEG normalization strategies differ significantly between supervised tasks (favoring window-level within-channel) and self-supervised tasks (favoring cross-channel or minimal normalization).",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "Data Normalization Strategies for EEG Deep Learning",
+      "triage": {
+        "confidence": 0.9,
+        "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
+        "reasons": [
+          "Systematically evaluates normalization strategies specifically for self-supervised learning (SSL) and large-scale pretraining paradigms in EEG",
+          "Explicitly frames the work as providing insights for the development of EEG foundation model training",
+          "Uses a large-scale dataset (2,836 subjects) to test representations for SSL tasks like Contrastive Predictive Coding"
+        ]
+      }
+    },
+    {
+      "arxiv_id": "2506.14957v2",
+      "arxiv_id_base": "2506.14957",
+      "authors": [
+        "Yu Duan",
+        "Hamza Tahir Chaudhry",
+        "Misha B. Ahrens",
+        "Christopher D Harvey",
+        "Matthew G Perich",
+        "Karl Deisseroth",
+        "Kanaka Rajan"
+      ],
+      "categories": [
+        "q-bio.NC",
+        "cs.LG"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2506.14957v2",
+        "pdf": "https://arxiv.org/pdf/2506.14957v2"
+      },
+      "modalities": [
+        "spikes"
+      ],
+      "published_date": "2025-06-17",
+      "summary": null,
+      "summary_failed_reason": "llm_other:InternalServerError",
+      "title": "POCO: Scalable Neural Forecasting through Population Conditioning",
+      "triage": {
+        "confidence": 1.0,
+        "decision": "accept",
+        "modalities": [
+          "spikes"
+        ],
+        "reasons": [
+          "Trained across five calcium imaging datasets spanning multiple species (zebrafish, mice, C. elegans)",
+          "Explicitly claims to be a scalable and adaptable approach for cross-session neural forecasting",
+          "Demonstrates rapid adaptation to new recordings with minimal fine-tuning after pre-training",
+          "Explicitly positions the work as laying the groundwork for neural foundation models"
+        ]
+      }
+    },
+    {
+      "arxiv_id": "2506.16009v1",
+      "arxiv_id_base": "2506.16009",
+      "authors": [
+        "Hamdi Altaheri",
+        "Fakhri Karray",
+        "Md. Milon Islam",
+        "S M Taslim Uddin Raju",
+        "Amir-Hossein Karimi"
+      ],
+      "categories": [
+        "cs.LG"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2506.16009v1",
+        "pdf": "https://arxiv.org/pdf/2506.16009v1"
+      },
+      "modalities": [],
+      "published_date": "2025-06-19",
+      "summary": {
+        "arxiv_id_base": "2506.16009",
+        "categories": [
+          "cs.LG"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [],
+          "eeg_hours": null,
+          "subjects": null
+        },
+        "detailed_summary": "The paper provides a comprehensive survey of the emerging field of brain foundation models powered by self-supervised learning. It categorizes SSL techniques into self-predictive and contrastive methods and examines how these models are adapted for downstream classification and generative tasks. The review also explores multimodal frameworks integrating brain signals with other modalities and provides a roadmap for developing generalizable brain-computer interface (BCI) systems.",
+        "evaluation": {
+          "benchmarks": [
+            "General EEG benchmarks"
+          ],
+          "headline_results": [
+            "SSL improves generalization across subjects compared to supervised learning"
+          ],
+          "tasks": [
+            "EEG classification",
+            "EEG-to-text generation",
+            "Cross-subject generalization"
+          ]
+        },
+        "key_points": [
+          "Survey of brain foundation models: Systematically reviews the application of self-supervised learning (SSL) to bridge the gap between raw brain signals and large-scale foundation models.",
+          "Taxonomy of SSL: Categorizes EEG-based SSL into self-predictive and contrastive methods, detailing their adaptation to downstream tasks.",
+          "Multimodal and Generative Scope: Explores the integration of brain signals with other modalities and the emergence of EEG-to-text generative models."
+        ],
+        "limitations": [
+          "High noise levels and low signal-to-noise ratios in brain signals",
+          "Significant inter-subject variability",
+          "Non-stationarity of brain signals",
+          "Variability in channel configurations and acquisition protocols across datasets",
+          "High computational costs for processing large-scale unlabeled data",
+          "Lack of a unified theoretical framework for SSL in brain decoding",
+          "Complexity in selecting suitable pretext tasks and hyperparameters"
+        ],
+        "method": {
+          "architecture": "Survey of various architectures including Transformers and SSL-based encoders",
+          "finetuning": "Review of downstream adaptation for classification and generation",
+          "objective": "Review of self-predictive and contrastive learning objectives",
+          "pretraining": "Analysis of SSL pretraining on large-scale unlabeled EEG data"
+        },
+        "notes": "{\"chars\": 154914, \"error\": null, \"pages\": 28, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8104;max_tokens=8000",
+        "one_liner": "A systematic review of self-supervised learning (SSL) techniques and foundation models for brain signal analysis, with a primary focus on EEG.",
+        "open_source": {
+          "code_url": null,
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "survey",
+        "published_date": "2025-06-19",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [
+            "contrastive"
+          ],
+          "paper_type": [
+            "survey"
+          ],
+          "tokenization": [],
+          "topology": []
+        },
+        "title": "Bridging Brain with Foundation Models through Self-Supervised Learning",
+        "unique_contribution": "Provides a structured taxonomy and roadmap for applying self-supervised learning to create generalizable foundation models for brain signal decoding, specifically focusing on EEG.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "Bridging Brain with Foundation Models through Self-Supervised Learning",
+      "triage": {
+        "confidence": 1.0,
+        "decision": "accept",
+        "modalities": [],
+        "reasons": [
+          "The paper is a systematic survey and roadmap specifically focused on brain foundation models",
+          "It explicitly discusses the development of brain-specific FMs and their adaptation to downstream tasks",
+          "It covers the use of self-supervised learning to create generalizable representations for brain signals"
+        ]
+      }
+    },
+    {
+      "arxiv_id": "2506.16168v1",
+      "arxiv_id_base": "2506.16168",
+      "authors": [
+        "Thomas Barbera",
+        "Jacopo Burger",
+        "Alessandro D'Amelio",
+        "Simone Zini",
+        "Simone Bianco",
+        "Raffaella Lanzarotti",
+        "Paolo Napoletano",
+        "Giuseppe Boccignone",
+        "Jose Luis Contreras-Vidal"
+      ],
+      "categories": [
+        "cs.HC",
+        "cs.AI"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2506.16168v1",
+        "pdf": "https://arxiv.org/pdf/2506.16168v1"
+      },
+      "modalities": [
+        "eeg"
+      ],
+      "published_date": "2025-06-19",
+      "summary": null,
+      "summary_failed_reason": "llm_invalid_json",
+      "title": "On using AI for EEG-based BCI applications: problems, current challenges and future trends",
+      "triage": {
+        "confidence": 0.9,
+        "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
+        "reasons": [
+          "The paper is a roadmap/survey focusing on the research landscape of EEG-based BCIs",
+          "It explicitly discusses the challenges and goals of building 'powerful foundational models' for EEG data"
+        ]
+      }
+    },
+    {
+      "arxiv_id": "2506.17068v1",
+      "arxiv_id_base": "2506.17068",
+      "authors": [
+        "Runkai Zhang",
+        "Hua Yu",
+        "John Q. Gan",
+        "Haixian Wang"
+      ],
+      "categories": [
+        "q-bio.NC",
+        "cs.ET",
+        "eess.SP"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2506.17068v1",
+        "pdf": "https://arxiv.org/pdf/2506.17068v1"
+      },
+      "modalities": [
+        "eeg",
+        "ieeg"
+      ],
+      "published_date": "2025-06-20",
+      "summary": {
+        "arxiv_id_base": "2506.17068",
+        "categories": [
+          "q-bio.NC",
+          "cs.ET",
+          "eess.SP"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "Scalp EEG",
+            "iEEG"
+          ],
+          "eeg_hours": 2741.1,
+          "subjects": 1199.0
+        },
+        "detailed_summary": "The paper proposes EpiNT, a Transformer-based model designed to unify the analysis of scalp EEG and intracranial EEG (iEEG) by addressing discrepancies in recording montages, signal-to-noise ratios, and frequency components. It employs channel-independent modeling and a novel frequency-domain mapping quantizer combined with masked autoencoders (MAE) to learn robust, modality-invariant representations. Pre-trained on over 2,700 hours of clinical data from 1,199 patients, the model was validated on six downstream classification tasks, demonstrating superior performance over randomly initialized models and existing pre-trained baselines.",
+        "evaluation": {
+          "benchmarks": [
+            "6 clinical epilepsy datasets"
+          ],
+          "headline_results": [
+            "Outperformed randomly initialized models and pre-trained baselines (MOMENT, VQ-MTM) across all tasks"
+          ],
+          "tasks": [
+            "SOZ localization",
+            "seizure prediction",
+            "IED detection",
+            "pathology classification",
+            "seizure detection"
+          ]
+        },
+        "key_points": [
+          "New EEG and iEEG foundation model: EpiNT provides a unified framework for analyzing both scalp and intracranial recordings to improve epilepsy diagnosis.",
+          "Method novelty: Combines channel-independent modeling with a frequency-domain quantizer to handle montage variability and capture critical spectral features.",
+          "Strong evidence: Pre-trained on 2,741.1 hours of data from 1,199 patients, outperforming baselines across six downstream tasks, particularly in linear-probing."
+        ],
+        "limitations": [
+          "Performance gains from increasing codebook size were inconsistent across different tasks.",
+          "Excessive masking ratios during pre-training were found to impair signal reconstruction and downstream results."
+        ],
+        "method": {
+          "architecture": "Transformer with channel-independent modeling",
+          "finetuning": "Linear-probing, last-layer tuning, or full-parameter updates",
+          "objective": "Masked Autoencoder (MAE) combined with Vector Quantization (VQ)",
+          "pretraining": "Frequency-domain mapping quantization for modality harmonization"
+        },
+        "notes": "{\"chars\": 77398, \"error\": null, \"pages\": 20, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8008;max_tokens=8000",
+        "one_liner": "EpiNT is a unified Transformer-based foundation model for scalp EEG and iEEG analysis in epilepsy, utilizing frequency-domain vector quantization and masked autoencoding.",
+        "open_source": {
+          "code_url": null,
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "new_model",
+        "published_date": "2025-06-20",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [
+            "masked-reconstruction",
+            "discrete-code-prediction"
+          ],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [
+            "discrete-tokens"
+          ],
+          "topology": [
+            "channel-flexible"
+          ]
+        },
+        "title": "Cross-Modal Epileptic Signal Harmonization: Frequency Domain Mapping Quantization for Pre-training a Unified Neurophysiological Transformer",
+        "unique_contribution": "Introduces a frequency-domain mapping quantizer within a VQ-MAE framework to harmonize scalp EEG and iEEG for unified epilepsy neurophysiology analysis.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "Cross-Modal Epileptic Signal Harmonization: Frequency Domain Mapping Quantization for Pre-training a Unified Neurophysiological Transformer",
+      "triage": {
+        "confidence": 1.0,
+        "decision": "accept",
+        "modalities": [
+          "eeg",
+          "ieeg"
+        ],
+        "reasons": [
+          "Introduces EpiNT, a Transformer-based pre-trained model for unified EEG and iEEG analysis",
+          "Pre-trained on a large-scale corpus of over 2,700 hours of multi-modal clinical data from 1,199 patients",
+          "Uses masked autoencoders (MAE) for self-supervised representation learning",
+          "Evaluated on six downstream classification tasks to demonstrate robust representation learning"
+        ]
+      }
+    },
+    {
+      "arxiv_id": "2506.22476v1",
+      "arxiv_id_base": "2506.22476",
+      "authors": [
+        "A. Subedi",
+        "S. De",
+        "L. Cavuoto",
+        "S. Schwaitzberg",
+        "M. Hackett",
+        "J. Norfleet"
+      ],
+      "categories": [
+        "eess.SP",
+        "cs.ET",
+        "cs.HC",
+        "cs.LG",
+        "q-bio.NC"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2506.22476v1",
+        "pdf": "https://arxiv.org/pdf/2506.22476v1"
+      },
+      "modalities": [
+        "fnirs"
+      ],
+      "published_date": "2025-06-21",
+      "summary": {
+        "arxiv_id_base": "2506.22476",
+        "categories": [
+          "eess.SP",
+          "cs.ET",
+          "cs.HC",
+          "cs.LG",
+          "q-bio.NC"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "Laparoscopic surgical tasks",
+            "Endotracheal intubation",
+            "Cricothyrotomy"
+          ],
+          "eeg_hours": null,
+          "subjects": null
+        },
+        "detailed_summary": "The paper proposes a foundation model for fNIRS signals pretrained using self-supervised masked segment modeling on data from laparoscopic surgical tasks and endotracheal intubation. Unlike prior task-specific models, it operates on minimally processed raw signals and utilizes lightweight adapter modules for rapid generalization to new procedures. The framework incorporates a novel channel attention mechanism to provide interpretable spatiotemporal mappings of neural correlates associated with skill proficiency and cognitive states.",
+        "evaluation": {
+          "benchmarks": [
+            "Endotracheal intubation (ETI)",
+            "Cricothyrotomy"
+          ],
+          "headline_results": [
+            "Accuracy > 88% and MCC > 0.91 on ETI",
+            "AUC > 87% on novel cricothyrotomy task with < 30 labeled samples"
+          ],
+          "tasks": [
+            "Skill classification",
+            "Cross-procedural generalization"
+          ]
+        },
+        "key_points": [
+          "New fNIRS foundation model: A transformer-based architecture pretrained on raw signals via masked segment modeling for cross-procedural skill assessment.",
+          "Efficient adaptation: Generalizes to a novel cricothyrotomy procedure with fewer than 30 labeled samples and a lightweight adapter (< 2k parameters), achieving > 87% AUC.",
+          "Integrated interpretability: Employs a dedicated channel attention mechanism to identify functionally coherent prefrontal sub-networks."
+        ],
+        "limitations": [
+          "Generalization was tested on a limited number of medical procedures.",
+          "Reliance on small labeled sets for adaptation may vary across different task complexities.",
+          "Lack of extensive comparison with other foundation models due to scarcity in the fNIRS domain."
+        ],
+        "method": {
+          "architecture": "Transformer-based foundation model with lightweight adapters",
+          "finetuning": "Parameter-efficient adaptation using lightweight adapters (< 2k parameters)",
+          "objective": "Self-supervised masked segment modeling",
+          "pretraining": "Masked segment modeling on raw fNIRS signals from surgical and intubation tasks"
+        },
+        "notes": "{\"chars\": 54045, \"error\": null, \"pages\": 22, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8092;max_tokens=8000",
+        "one_liner": "A transformer-based foundation model for fNIRS that enables cross-procedural skill assessment via self-supervised pretraining and parameter-efficient adaptation.",
+        "open_source": {
+          "code_url": null,
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "new_model",
+        "published_date": "2025-06-21",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [
+            "masked-reconstruction"
+          ],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [
+            "time-patch"
+          ],
+          "topology": []
+        },
+        "title": "An Interpretable Transformer-Based Foundation Model for Cross-Procedural Skill Assessment Using Raw fNIRS Signals",
+        "unique_contribution": "Introduces a self-supervised fNIRS foundation model that generalizes to novel medical procedures using minimal labeled data and a lightweight adapter.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "An Interpretable Transformer-Based Foundation Model for Cross-Procedural Skill Assessment Using Raw fNIRS Signals",
+      "triage": {
+        "confidence": 1.0,
+        "decision": "accept",
+        "modalities": [
+          "fnirs"
+        ],
+        "reasons": [
+          "Explicitly introduces a 'transformer-based foundation model' trained on fNIRS signals",
+          "Uses self-supervised pretraining on multiple datasets (laparoscopic surgical tasks and endotracheal intubation)",
+          "Demonstrates broad transfer/generalization to a novel procedure (cricothyrotomy) using a lightweight adapter"
+        ]
+      }
+    },
+    {
+      "arxiv_id": "2506.18314v2",
+      "arxiv_id_base": "2506.18314",
+      "authors": [
+        "Moein Khajehnejad",
+        "Forough Habibollahi",
+        "Devon Stoliker",
+        "Adeel Razi"
+      ],
+      "categories": [
+        "q-bio.QM",
+        "cs.LG",
+        "q-bio.NC"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2506.18314v2",
+        "pdf": "https://arxiv.org/pdf/2506.18314v2"
+      },
+      "modalities": [
+        "fmri"
+      ],
+      "published_date": "2025-06-23",
+      "summary": {
+        "arxiv_id_base": "2506.18314",
+        "categories": [
+          "q-bio.QM",
+          "cs.LG",
+          "q-bio.NC"
+        ],
+        "data_scale": {
+          "channels": 450.0,
+          "datasets": [
+            "HCP-Aging"
+          ],
+          "eeg_hours": null,
+          "subjects": null
+        },
+        "detailed_summary": "BrainSymphony proposes a modular framework that processes fMRI time series via parallel spatial and temporal transformers and structural connectivity via a signed graph transformer. It utilizes a Perceiver module to distill high-dimensional tokens into compact embeddings and an adaptive gating mechanism for multimodal fusion, allowing for plug-and-play deployment. The model demonstrates state-of-the-art performance on age prediction and gender classification using the HCP-Aging dataset while using significantly fewer parameters than existing foundation models.",
+        "evaluation": {
+          "benchmarks": [
+            "HCP-Aging",
+            "Psilocybin dataset"
+          ],
+          "headline_results": [
+            "Gender classification accuracy: 94.04%",
+            "Age prediction: MSE=0.363, rho=0.841",
+            "Significantly outperforms BrainLM (111M params) and Brain-JEPA (85M params) with only 5.6M params"
+          ],
+          "tasks": [
+            "Gender classification",
+            "Age prediction",
+            "Cortical reorganization analysis"
+          ]
+        },
+        "key_points": [
+          "New fMRI foundation model: A lightweight multimodal framework integrating fMRI time series and diffusion-derived structural connectivity.",
+          "Architecture employs parallel spatiotemporal transformers and a signed graph transformer, distilled via a Perceiver module to achieve high efficiency (5.6M parameters).",
+          "Outperforms larger models like BrainLM and Brain-JEPA on HCP-Aging benchmarks and reveals drug-induced brain reorganization in a psilocybin dataset."
+        ],
+        "limitations": [
+          "Dependence on specific parcellation schemes (Schaefer-400 and Tian-Scale III).",
+          "Performance gains are more pronounced with full fine-tuning than linear probing.",
+          "Evaluation is primarily focused on the HCP-Aging and a single external psilocybin dataset."
+        ],
+        "method": {
+          "architecture": "Parallel Spatial Transformer, Temporal Transformer, 1D-CNN context extractor, Perceiver module, Signed Graph Transformer, and adaptive gating fusion.",
+          "finetuning": "Linear probing and end-to-end fine-tuning for gender classification and age prediction.",
+          "objective": "Self-supervised pretraining for representation learning followed by downstream task fine-tuning.",
+          "pretraining": "Self-supervised pretraining on fMRI and structural connectivity data."
+        },
+        "notes": "{\"chars\": 133695, \"error\": null, \"pages\": 42, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8082;max_tokens=8000",
+        "one_liner": "A lightweight, parameter-efficient multimodal foundation model that integrates fMRI time series and structural connectivity using a modular transformer-based architecture.",
+        "open_source": {
+          "code_url": null,
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "new_model",
+        "published_date": "2025-06-23",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [
+            "latent-tokens"
+          ],
+          "topology": [
+            "channel-flexible"
+          ]
+        },
+        "title": "BrainSymphony: A parameter-efficient multimodal foundation model for brain dynamics with limited data",
+        "unique_contribution": "Introduces a parameter-efficient, modality-agnostic architecture that integrates functional and structural brain data through a Perceiver-based distillation and adaptive fusion mechanism.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "BrainSymphony: A parameter-efficient multimodal foundation model for brain dynamics with limited data",
+      "triage": {
+        "confidence": 1.0,
+        "decision": "accept",
+        "modalities": [
+          "fmri"
+        ],
+        "reasons": [
+          "Explicitly introduces 'BrainSymphony', described as a multimodal foundation model for brain dynamics",
+          "Uses fMRI time series as a primary data source for pretraining/training",
+          "Demonstrates generalizability across benchmarks including prediction, classification, and an independent psilocybin dataset",
+          "Incorporates structural connectivity as a complementary modality to the fMRI foundation model"
+        ]
+      }
+    },
+    {
+      "arxiv_id": "2506.18962v2",
+      "arxiv_id_base": "2506.18962",
+      "authors": [
+        "Weiheng Lu",
+        "Zhouheng Yao",
+        "Jiamin Wu",
+        "Pengyu Zhu",
+        "Yuchen Zhou",
+        "Weijian Mai",
+        "Qihao Zheng",
+        "Wanli Ouyang",
+        "Chunfeng Song"
+      ],
+      "categories": [
+        "cs.HC"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2506.18962v2",
+        "pdf": "https://arxiv.org/pdf/2506.18962v2"
+      },
+      "modalities": [
+        "eeg"
+      ],
+      "published_date": "2025-06-23",
+      "summary": {
+        "arxiv_id_base": "2506.18962",
+        "categories": [
+          "cs.HC"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "HMC",
+            "SleepEDF",
+            "SHHS",
+            "SEED",
+            "SEED-IV",
+            "TUAB",
+            "TUEV",
+            "TUSL",
+            "Workload",
+            "SHU"
+          ],
+          "eeg_hours": null,
+          "subjects": null
+        },
+        "detailed_summary": "UniMind proposes a framework to unify diverse EEG decoding tasks by bridging the modality gap between neural signals and large language models. It introduces a dual-branch Neuro-Language Connector to extract spatio-temporal patterns and a Task-aware Query Selection module to handle inherent heterogeneity across different EEG tasks. Experiments across ten datasets demonstrate that UniMind outperforms state-of-the-art multi-task models by 11% on average and is the first to match the performance of specialized single-task models in a unified architecture.",
+        "evaluation": {
+          "benchmarks": [
+            "10 diverse EEG datasets"
+          ],
+          "headline_results": [
+            "Average 11% improvement over NeuroLM",
+            "Matches or exceeds performance of single-task models"
+          ],
+          "tasks": [
+            "Sleep stage classification",
+            "Emotion recognition",
+            "Clinical anomaly detection",
+            "Cognitive workload classification",
+            "Motor imagery classification"
+          ]
+        },
+        "key_points": [
+          "Introduces UniMind, a foundation model using a frozen LLM to unify multiple brain decoding tasks without task-specific fine-tuning.",
+          "Employs a dual-branch Neuro-Language Connector for spatio-temporal alignment and a Task-aware Query Selection module to mitigate task heterogeneity.",
+          "Achieves an average 11% gain over state-of-the-art multi-task models across 10 datasets, matching specialized single-task model performance."
+        ],
+        "limitations": [
+          "Evaluation is limited to datasets seen during training.",
+          "Lacks exploration of generalization to unseen subjects or novel tasks.",
+          "Does not include complex visual or textual decoding tasks.",
+          "Restricted to EEG modality, excluding fMRI or MEG."
+        ],
+        "method": {
+          "architecture": "EEG Encoder (LaBraM) + Neuro-Language Connector (dual-branch cross-attention) + Task-aware Query Selection (router + query pools) + Frozen LLM (InternLM2.5-7B).",
+          "finetuning": "Trainable Neuro-Language Connector and Task-aware Query Selection modules.",
+          "objective": "Multi-task supervised alignment of EEG features to LLM semantic space.",
+          "pretraining": "Utilizes a pre-trained EEG encoder (LaBraM) and a frozen LLM (InternLM2.5-7B)."
+        },
+        "notes": "{\"chars\": 72928, \"error\": null, \"pages\": 19, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8188;max_tokens=8000",
+        "one_liner": "A general-purpose EEG foundation model that leverages frozen LLMs for unified multi-task brain decoding via a spatio-temporal neuro-language connector and task-aware query selection.",
+        "open_source": {
+          "code_url": "https://github.com/kaleidoyao/UniMind",
+          "license": "unknown",
+          "weights_url": null
+        },
+        "paper_type": "new_model",
+        "published_date": "2025-06-23",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [
+            "latent-tokens"
+          ],
+          "topology": [
+            "channel-flexible"
+          ]
+        },
+        "title": "UniMind: Unleashing the Power of LLMs for Unified Multi-Task Brain Decoding",
+        "unique_contribution": "Integrates a spatio-temporal neuro-language connector and a task-adaptive query selection mechanism to enable a frozen LLM to perform unified multi-task EEG decoding.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "UniMind: Unleashing the Power of LLMs for Unified Multi-Task Brain Decoding",
+      "triage": {
+        "confidence": 1.0,
+        "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
+        "reasons": [
+          "Explicitly describes UniMind as a 'general-purpose EEG foundation model'",
+          "Utilizes a Neuro-Language Connector to align EEG signals with LLMs for unified multi-task decoding",
+          "Evaluated across ten different datasets to demonstrate generalizability and performance over multi-task models"
+        ]
+      }
+    },
+    {
+      "arxiv_id": "2506.19141v3",
+      "arxiv_id_base": "2506.19141",
+      "authors": [
+        "Bruno Aristimunha",
+        "Dung Truong",
+        "Pierre Guetschel",
+        "Seyed Yahya Shirazi",
+        "Isabelle Guyon",
+        "Alexandre R. Franco",
+        "Michael P. Milham",
+        "Aviv Dotan",
+        "Scott Makeig",
+        "Alexandre Gramfort",
+        "Jean-Remi King",
+        "Marie-Constance Corsi",
+        "Pedro A. Valdés-Sosa",
+        "Amit Majumdar",
+        "Alan Evans",
+        "Terrence J Sejnowski",
+        "Oren Shriki",
+        "Sylvain Chevallier",
+        "Arnaud Delorme"
+      ],
+      "categories": [
+        "eess.SP",
+        "cs.LG"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2506.19141v3",
+        "pdf": "https://arxiv.org/pdf/2506.19141v3"
+      },
+      "modalities": [
+        "eeg"
+      ],
+      "published_date": "2025-06-23",
+      "summary": null,
+      "summary_failed_reason": "llm_invalid_json",
+      "title": "EEG Foundation Challenge: From Cross-Task to Cross-Subject EEG Decoding",
+      "triage": {
+        "confidence": 1.0,
+        "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
+        "reasons": [
+          "Introduces a large-scale competition specifically focused on EEG foundation models",
+          "Explicitly targets zero-shot decoding of new tasks and new subjects",
+          "Provides a multi-terabyte dataset of EEG signals from over 3,000 subjects for pretraining/generalization"
+        ]
+      }
+    },
+    {
+      "architecture": {
+        "fact_sheet": null,
+        "hf_repo": null,
+        "hfviewer_url": null,
+        "skip_reason": "not_huggingface",
+        "status": "skipped"
+      },
+      "arxiv_id": "2506.20354v3",
+      "arxiv_id_base": "2506.20354",
+      "authors": [
+        "Francesco Carzaniga",
+        "Michael Hersche",
+        "Abu Sebastian",
+        "Kaspar Schindler",
+        "Abbas Rahimi"
+      ],
+      "categories": [
+        "cs.LG",
+        "cs.AI"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2506.20354v3",
+        "pdf": "https://arxiv.org/pdf/2506.20354v3"
+      },
+      "modalities": [
+        "ieeg"
+      ],
+      "published_date": "2025-06-25",
+      "summary": {
+        "arxiv_id_base": "2506.20354",
+        "categories": [
+          "cs.LG",
+          "cs.AI"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "SWEC iEEG",
+            "MAYO",
+            "FNUSA",
+            "Brain TreeBank"
+          ],
+          "eeg_hours": 10000.0,
+          "subjects": 68.0
+        },
+        "detailed_summary": "This paper introduces MVPFormer, a generative foundation model for human electrophysiology, powered by a novel multi-variate parallel attention (MVPA) mechanism. MVPFormer is trained on the SWEC iEEG dataset, the largest publicly available iEEG corpus to date with nearly 10,000 hours of recordings. The model demonstrates expert-level performance in seizure detection across multiple institutional datasets and achieves state-of-the-art results on four Brain TreeBank iEEG decoding tasks. MVPA enables flexible and efficient modeling of time-series data with varying channel counts and configurations by disentangling content, temporal, and spatial attention. The work establishes MVPFormer as the first open-source, open-weights, and open-data iEEG foundation model with SOTA clinical performance.",
+        "evaluation": {
+          "benchmarks": [
+            "SWEC iEEG",
+            "Brain TreeBank"
+          ],
+          "headline_results": [
+            "Kappa score of 0.57 on seizure detection",
+            "SOTA performance on four Brain TreeBank tasks"
+          ],
+          "tasks": [
+            "Seizure detection",
+            "Brain TreeBank iEEG decoding"
+          ]
+        },
+        "key_points": [
+          "New EEG foundation model: MVPFormer uses multi-variate parallel attention (MVPA) to achieve expert-level seizure detection and SOTA performance on iEEG tasks.",
+          "Novel attention mechanism: MVPA disentangles content, temporal, and spatial attention, enabling flexible modeling of time-series with varying channel counts and configurations.",
+          "Largest iEEG dataset: Releases the SWEC iEEG dataset, comprising nearly 10,000 hours of recordings from heterogeneous clinical sources, supporting community foundation model efforts."
+        ],
+        "limitations": [
+          "The SWEC iEEG dataset, while large, may not be sufficient to fully train very large models according to scaling laws.",
+          "The model's performance may be affected by the quality of the data, as high-quality data is crucial for optimal performance.",
+          "The model is developed for research purposes and may not be used for diagnostic purposes."
+        ],
+        "method": {
+          "architecture": "MVPFormer with MVPA",
+          "finetuning": "LoRA for downstream classification tasks",
+          "objective": "Generative pre-training with contrastive loss",
+          "pretraining": "Trained on SWEC iEEG dataset"
+        },
+        "notes": "{\"chars\": 144420, \"error\": null, \"pages\": 59, \"tool\": \"pypdf\"};input_mode=fulltext;prompt_tokens=38149",
+        "one_liner": "MVPFormer is the first open-source, open-weights, and open-data iEEG foundation model with SOTA clinical performance.",
+        "open_source": {
+          "code_url": "https://github.com/IBM/multi-variate-parallel-transformer",
+          "license": "open-source",
+          "weights_url": "open-weights"
+        },
+        "paper_type": "new_model",
+        "published_date": "2025-06-25",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [
+            "autoregressive"
+          ],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [
+            "time-patch"
+          ],
+          "topology": [
+            "channel-flexible"
+          ]
+        },
+        "title": "A foundation model with multi-variate parallel attention to generate neuronal activity",
+        "unique_contribution": "Introduces MVPA, a novel self-attention mechanism that disentangles content, temporal, and spatial attention, enabling flexible and efficient modeling of heterogeneous time-series data, and applies it to build MVPFormer, the first open-source, open-weights, and open-data iEEG foundation model with SOTA clinical performance.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "A foundation model with multi-variate parallel attention to generate neuronal activity",
+      "triage": {
+        "confidence": 1.0,
+        "decision": "accept",
+        "modalities": [
+          "ieeg"
+        ],
+        "reasons": [
+          "Introduces MVPFormer, explicitly described as a generative foundation model for human electrophysiology",
+          "Trained on the SWEC iEEG dataset, a large-scale corpus of nearly 10,000 hours of recordings",
+          "Demonstrates broad transfer and generalization across multiple datasets (SWEC, MAYO, FNUSA, Brain TreeBank) and tasks",
+          "Uses a novel attention mechanism (MVPA) to handle heterogeneous channel configurations across subjects"
         ]
       }
     },
@@ -586,6 +1916,9 @@
         "abs": "http://arxiv.org/abs/2506.23075v1",
         "pdf": "https://arxiv.org/pdf/2506.23075v1"
       },
+      "modalities": [
+        "eeg"
+      ],
       "published_date": "2025-06-29",
       "summary": {
         "arxiv_id_base": "2506.23075",
@@ -683,6 +2016,9 @@
       "triage": {
         "confidence": 0.0,
         "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
         "reasons": [
           "editorial_override:featured_recovery",
           "triage_exception:NotFoundError",
@@ -692,15 +2028,15 @@
     }
   ],
   "stats": {
-    "accepted": 6,
-    "candidates": 25,
-    "summarized": 6
+    "accepted": 21,
+    "candidates": 102,
+    "summarized": 15
   },
   "top_picks": [
     "2507.14141",
-    "2506.09110",
-    "2506.06353",
-    "2506.01867",
-    "2506.11830"
+    "2506.22476",
+    "2506.20354",
+    "2506.18962",
+    "2506.18314"
   ]
 }

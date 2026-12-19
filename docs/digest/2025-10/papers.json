@@ -24,8 +24,89 @@
         "fmri"
       ],
       "published_date": "2025-10-05",
-      "summary": null,
-      "summary_failed_reason": "llm_other:InternalServerError",
+      "summary": {
+        "arxiv_id_base": "2510.05177",
+        "categories": [
+          "eess.IV",
+          "cs.LG"
+        ],
+        "data_scale": {
+          "channels": 116.0,
+          "datasets": [
+            "REST",
+            "ABIDE",
+            "BSNIP",
+            "AOMIC",
+            "HCP"
+          ],
+          "eeg_hours": null,
+          "subjects": 2500.0
+        },
+        "detailed_summary": "The paper proposes a self-supervised learning approach for fMRI functional connectivity matrices by adapting the Hierarchical Functional Maximal Correlation Algorithm (HFMCA). Unlike traditional contrastive methods that rely on positive-negative pairs, this method maximizes statistical dependence between low- and high-level graph features using density ratio decomposition in a reproducing kernel Hilbert space. The framework was evaluated across five neuroimaging datasets, demonstrating competitive classification performance and effective knowledge transfer to unseen datasets, while highlighting that naive data scaling can sometimes lead to negative transfer.",
+        "evaluation": {
+          "benchmarks": [
+            "REST",
+            "ABIDE",
+            "BSNIP",
+            "AOMIC",
+            "HCP"
+          ],
+          "headline_results": [
+            "Competitive accuracy compared to SimCLR, Barlow Twins, and VICReg",
+            "Stable transfer learning to unseen datasets (BSNIP, AOMIC, HCP)"
+          ],
+          "tasks": [
+            "Major Depressive Disorder (MDD) classification",
+            "Sex classification",
+            "Autism Spectrum Disorder (ASD) classification",
+            "Schizophrenia (SZ) classification",
+            "Bipolar Disorder (BP) classification"
+          ]
+        },
+        "key_points": [
+          "New fMRI foundation model: A self-supervised graph encoder pretrained using HFMCA to learn robust representations of brain connectivity.",
+          "Method novelty: Replaces contrastive positive-negative pairs with a theoretically grounded statistical dependence measure between hierarchical feature views.",
+          "Evidence: Demonstrates competitive performance on MDD, ASD, and sex classification across five datasets, though it notes that naive data scaling can cause negative transfer."
+        ],
+        "limitations": [
+          "Naive pretraining data scaling may induce negative transfer.",
+          "Limited to graph-structured functional connectivity matrices rather than raw BOLD signals.",
+          "Evaluation is limited to a relatively small number of subjects compared to large-scale vision/text models.",
+          "Dependence on a specific anatomical atlas (AAL116)."
+        ],
+        "method": {
+          "architecture": "Graph Transformer (GPS architecture) with Random Walk Positional Encodings and global mean pooling.",
+          "finetuning": "Linear classifier attached to the pretrained backbone for downstream diagnostic tasks.",
+          "objective": "Hierarchical Functional Maximal Correlation (HFMCA) maximizing statistical dependence via log-determinant of autocorrelation matrices.",
+          "pretraining": "Self-supervised pretraining on REST and ABIDE datasets using graph augmentations including random walk sampling, node dropping, feature masking, and edge removal."
+        },
+        "notes": "{\"chars\": 21655, \"error\": null, \"pages\": 5, \"tool\": \"pymupdf\"};input_mode=fulltext;prompt_tokens=6943",
+        "one_liner": "A self-supervised pretraining framework for fMRI functional connectivity graphs based on the Hierarchical Functional Maximal Correlation Algorithm (HFMCA).",
+        "open_source": {
+          "code_url": "https://github.com/fr30/mri-eigenencoder",
+          "license": "unknown",
+          "weights_url": null
+        },
+        "paper_type": "new_model",
+        "published_date": "2025-10-05",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [],
+          "topology": [
+            "fixed-montage"
+          ]
+        },
+        "title": "Adapting HFMCA to Graph Data: Self-Supervised Learning for Generalizable fMRI Representations",
+        "unique_contribution": "Adapts the HFMCA framework to graph-structured fMRI data to learn generalizable representations without relying on explicit positive-negative sample pairs.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
       "title": "Adapting HFMCA to Graph Data: Self-Supervised Learning for Generalizable fMRI Representations",
       "triage": {
         "confidence": 0.9,
@@ -1039,7 +1120,7 @@
       ],
       "published_date": "2025-10-18",
       "summary": null,
-      "summary_failed_reason": "llm_other:InternalServerError",
+      "summary_failed_reason": "llm_invalid_json",
       "title": "Large-Scale AI and Foundation Models for Neuroscience: A Comprehensive Review",
       "triage": {
         "confidence": 1.0,
@@ -1406,6 +1487,117 @@
       }
     },
     {
+      "arxiv_id": "2510.18516v3",
+      "arxiv_id_base": "2510.18516",
+      "authors": [
+        "Sangyoon Bae",
+        "Mehdi Azabou",
+        "Blake Richards",
+        "Jiook Cha"
+      ],
+      "categories": [
+        "q-bio.NC",
+        "cs.LG"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2510.18516v3",
+        "pdf": "https://arxiv.org/pdf/2510.18516v3"
+      },
+      "modalities": [
+        "spikes"
+      ],
+      "published_date": "2025-10-21",
+      "summary": {
+        "arxiv_id_base": "2510.18516",
+        "categories": [
+          "q-bio.NC",
+          "cs.LG"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "Allen Brain Observatory"
+          ],
+          "eeg_hours": null,
+          "subjects": 433.0
+        },
+        "detailed_summary": "The paper proposes POYO-CAP, a hybrid pretraining strategy for calcium imaging data that uses higher-order statistics to identify predictable neural populations. Unlike prior SSL methods that treat all neurons homogeneously, POYO-CAP first trains with masked reconstruction and auxiliary supervision on regular neurons and then finetunes on more stochastic ones. Using the Allen Brain Observatory dataset, the authors demonstrate a 12-13% improvement over from-scratch training and show that this approach enables monotonic scaling with model size, which otherwise plateaus in standard SSL setups.",
+        "evaluation": {
+          "benchmarks": [
+            "Allen Brain Observatory dataset"
+          ],
+          "headline_results": [
+            "12-13% relative improvement over from-scratch training",
+            "Demonstrated monotonic scaling with model size"
+          ],
+          "tasks": [
+            "Movie frame reconstruction",
+            "Drifting grating orientation decoding"
+          ]
+        },
+        "key_points": [
+          "New spiking foundation model: POYO-CAP uses a biologically-grounded curriculum to pretrain on statistically regular neurons before finetuning on stochastic populations.",
+          "Method novelty: Employs skewness and kurtosis as proxies for predictability to guide a 'data diet' for self-supervised learning.",
+          "Evidence: Achieves 12-13% relative improvement in movie frame reconstruction on the Allen Brain Observatory dataset and resolves scaling collapse seen in baseline models."
+        ],
+        "limitations": [
+          "Relies on the availability of specific higher-order statistics to partition data",
+          "The auxiliary task requires some level of primitive labels during pretraining",
+          "Evaluation is limited to the Allen Brain Observatory dataset",
+          "The U-Net decoder is specialized for vision and may not generalize to other decoding tasks"
+        ],
+        "method": {
+          "architecture": "Transformer-based encoder (POYO+) with a Skip-Connection U-Net decoder",
+          "finetuning": "Finetuning on the full population for movie frame reconstruction and grating decoding",
+          "objective": "Joint objective of masked reconstruction and auxiliary cross-entropy classification on predictable neurons",
+          "pretraining": "Pretraining on a subset of neurons with low skewness and kurtosis"
+        },
+        "notes": "{\"chars\": 84963, \"error\": null, \"pages\": 25, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8034;max_tokens=8000",
+        "one_liner": "A cell-pattern-aware pretraining framework for calcium imaging that leverages statistical regularity to improve the scalability and performance of neural decoding.",
+        "open_source": {
+          "code_url": null,
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "new_model",
+        "published_date": "2025-10-21",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [
+            "masked-reconstruction"
+          ],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [
+            "time-patch"
+          ],
+          "topology": [
+            "topology-agnostic"
+          ]
+        },
+        "title": "Decoding Dynamic Visual Experience from Calcium Imaging via Cell-Pattern-Aware Pretraining",
+        "unique_contribution": "Introduces a 'data diet' pretraining strategy that selectively trains on statistically regular neurons (identified by skewness and kurtosis) before finetuning on stochastic populations to prevent scaling collapse.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "Decoding Dynamic Visual Experience from Calcium Imaging via Cell-Pattern-Aware Pretraining",
+      "triage": {
+        "confidence": 0.9,
+        "decision": "accept",
+        "modalities": [
+          "spikes"
+        ],
+        "reasons": [
+          "Uses calcium imaging recordings as the primary data source",
+          "Implements a pretraining strategy (POYO-CAP) designed for scalable representation learning",
+          "Demonstrates scaling with model size and improvement over from-scratch training on the Allen Brain Observatory dataset"
+        ]
+      }
+    },
+    {
       "arxiv_id": "2510.20683v1",
       "arxiv_id_base": "2510.20683",
       "authors": [
@@ -1535,7 +1727,7 @@
       ],
       "published_date": "2025-10-24",
       "summary": null,
-      "summary_failed_reason": "llm_other:InternalServerError",
+      "summary_failed_reason": "llm_invalid_json",
       "title": "Brain-tuning Improves Generalizability and Efficiency of Brain Alignment in Speech Models",
       "triage": {
         "confidence": 0.9,
@@ -1713,8 +1905,71 @@
         "eeg"
       ],
       "published_date": "2025-10-25",
-      "summary": null,
-      "summary_failed_reason": "llm_invalid_json",
+      "summary": {
+        "arxiv_id_base": "2510.22095",
+        "categories": [
+          "cs.AI",
+          "cs.CL"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [],
+          "eeg_hours": null,
+          "subjects": null
+        },
+        "detailed_summary": "The paper proposes Brain-Agent Collaboration (BAC), a paradigm extension that reframes AI agents as active, collaborative partners in intelligent assistive technologies rather than passive brain signal processors. It argues that integrating Large Language Models (LLMs) can overcome traditional BCI limitations, such as low information transfer rates and extensive calibration, by enabling a deeper understanding of complex cognitive states. The authors provide implementation guidelines and a framework focusing on ethical data handling, model reliability, and trustworthiness to ensure safe and effective human-agent interaction.",
+        "evaluation": {
+          "benchmarks": [],
+          "headline_results": [
+            "Argues for the necessity of evaluation protocols that transcend narrow technical metrics to encompass real-world assistive outcomes."
+          ],
+          "tasks": [
+            "Trustworthiness assessment",
+            "Safety evaluation"
+          ]
+        },
+        "key_points": [
+          "Position paper proposing a new paradigm: Brain-Agent Collaboration (BAC) that transforms BCIs from passive signal processors into active, collaborative AI assistants.",
+          "Discusses the integration of LLMs to mitigate neural signal variability and enable expressive neural language decoding.",
+          "Outlines a framework for trustworthy deployment focusing on ethical data practices, hallucination management, and human-agent co-evolution."
+        ],
+        "limitations": [
+          "Does not propose a concrete new model or architecture.",
+          "Lacks empirical validation of the proposed BAC framework.",
+          "Does not provide a standardized dataset for evaluating BAC.",
+          "Relies on the assumption that LLM hallucinations can be sufficiently mitigated."
+        ],
+        "method": {
+          "architecture": "Proposed conceptual framework for Brain-Agent Collaboration (BAC) integrating LLM-based agents for autonomous planning and adaptive interaction.",
+          "finetuning": null,
+          "objective": "To shift BCI from passive decoding to active collaboration.",
+          "pretraining": null
+        },
+        "notes": "{\"chars\": 74190, \"error\": null, \"pages\": 19, \"tool\": \"pymupdf\"};input_mode=fulltext;prompt_tokens=7980",
+        "one_liner": "Proposes a paradigm shift from Brain-Computer Interfaces (BCI) to Brain-Agent Collaboration (BAC) using LLM-based agents as active partners.",
+        "open_source": {
+          "code_url": null,
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "other",
+        "published_date": "2025-10-25",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [],
+          "paper_type": [
+            "survey"
+          ],
+          "tokenization": [],
+          "topology": []
+        },
+        "title": "Embracing Trustworthy Brain-Agent Collaboration as Paradigm Extension for Intelligent Assistive Technologies",
+        "unique_contribution": "Advocates for a paradigm shift from passive BCI decoding to active Brain-Agent Collaboration (BAC) supported by LLM-based agents.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
       "title": "Embracing Trustworthy Brain-Agent Collaboration as Paradigm Extension for Intelligent Assistive Technologies",
       "triage": {
         "confidence": 0.9,
@@ -1871,8 +2126,83 @@
         "ieeg"
       ],
       "published_date": "2025-10-31",
-      "summary": null,
-      "summary_failed_reason": "llm_invalid_json",
+      "summary": {
+        "arxiv_id_base": "2510.27090",
+        "categories": [
+          "cs.LG",
+          "eess.SP"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "Basal ganglia-thalamic iEEG dataset"
+          ],
+          "eeg_hours": null,
+          "subjects": 20.0
+        },
+        "detailed_summary": "The paper proposes FunctionalMap, a framework that learns subject-agnostic functional identities for iEEG electrodes using a Siamese encoder with contrastive objectives. These embeddings replace traditional anatomical coordinates (such as MNI) to align neural signals across subjects and sessions based on their underlying dynamics. A transformer then utilizes these functional tokens to model inter-regional dependencies via a masked channel reconstruction task, demonstrating superior performance over atlas-based alignment on a 20-subject basal ganglia-thalamic dataset.",
+        "evaluation": {
+          "benchmarks": [
+            "MNI-coordinate alignment baseline"
+          ],
+          "headline_results": [
+            "Functional embeddings outperformed MNI coordinates in signal reconstruction accuracy.",
+            "Demonstrated successful zero-shot transfer to electrodes not seen during training."
+          ],
+          "tasks": [
+            "Masked channel reconstruction",
+            "Region-consistent clustering",
+            "Zero-shot transfer to unseen channels"
+          ]
+        },
+        "key_points": [
+          "New iEEG foundation model: FunctionalMap uses contrastive learning to create subject-agnostic functional embeddings that align electrodes across different subjects.",
+          "Architecture: Combines a Siamese encoder for regional identity with a transformer that models inter-regional relationships via masked channel reconstruction.",
+          "Evidence: Validated on 20 subjects, showing that functional embeddings outperform MNI coordinates for signal reconstruction and enable zero-shot transfer to unseen channels."
+        ],
+        "limitations": [
+          "Evaluated primarily on a specific clinical population with dystonia.",
+          "Focused on basal ganglia-thalamic regions rather than whole-brain coverage.",
+          "Requires sufficient data per session for the transformer to converge effectively."
+        ],
+        "method": {
+          "architecture": "Siamese encoder for functional embeddings followed by a Transformer for inter-regional modeling.",
+          "finetuning": "Masked channel reconstruction task to model regional dependencies.",
+          "objective": "Contrastive learning for the encoder and masked channel reconstruction for the transformer.",
+          "pretraining": "Contrastive pretraining using PSC and MSC objectives to learn subject-agnostic embeddings."
+        },
+        "notes": "{\"chars\": 80157, \"error\": null, \"pages\": 24, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8189;max_tokens=8000",
+        "one_liner": "A representation-learning framework that uses contrastive functional embeddings to align heterogeneous iEEG recordings across subjects for transformer-based modeling.",
+        "open_source": {
+          "code_url": "https://github.com/ICLR-Functional-Embedding/ICLR2026_Functional_Map",
+          "license": "unknown",
+          "weights_url": null
+        },
+        "paper_type": "new_model",
+        "published_date": "2025-10-31",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [
+            "contrastive",
+            "masked-reconstruction"
+          ],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [
+            "latent-tokens"
+          ],
+          "topology": [
+            "channel-flexible"
+          ]
+        },
+        "title": "Functional embeddings enable Aggregation of multi-area SEEG recordings over subjects and sessions",
+        "unique_contribution": "Introduces a data-driven functional coordinate system using contrastive embeddings to enable the aggregation of heterogeneous intracranial recordings across subjects without relying on anatomical atlases.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
       "title": "Functional embeddings enable Aggregation of multi-area SEEG recordings over subjects and sessions",
       "triage": {
         "confidence": 0.9,
@@ -1907,8 +2237,82 @@
         "spikes"
       ],
       "published_date": "2025-10-31",
-      "summary": null,
-      "summary_failed_reason": "llm_invalid_json",
+      "summary": {
+        "arxiv_id_base": "2510.27366",
+        "categories": [
+          "q-bio.NC"
+        ],
+        "data_scale": {
+          "channels": 100000.0,
+          "datasets": [
+            "Chen et al. 2018 Zebrafish Dataset"
+          ],
+          "eeg_hours": null,
+          "subjects": 2.0
+        },
+        "detailed_summary": "The paper proposes the Sparse Brain Model (SBM), which factorizes attention into a dynamic connectome layer for spatial neuron-neuron interactions and a temporal layer for individual neuron histories. Unlike prior PCA or convolutional approaches, SBM scales to single-neuron resolution across the whole brain while maintaining interpretability and distributional fidelity. The model is validated on a held-out zebrafish subject, achieving low next-step prediction error and enabling the gradient-based synthesis of neural patterns to elicit specific behaviors via a coupled Peripheral Neural Model (PNM).",
+        "evaluation": {
+          "benchmarks": [
+            "Held-out subject validation"
+          ],
+          "headline_results": [
+            "MAE < 0.02 for next-step prediction",
+            "Pearson correlation 0.42 for behavior prediction"
+          ],
+          "tasks": [
+            "Next-step spike prediction",
+            "Autoregressive rollout",
+            "Behavior prediction",
+            "Behavior synthesis"
+          ]
+        },
+        "key_points": [
+          "New spiking foundation model: SBM forecasts whole-brain neuron spike probabilities in larval zebrafish using factorized spatial and temporal attention.",
+          "Achieves high next-step accuracy (MAE < 0.02) and stable autoregressive rollouts on a held-out subject.",
+          "Couples neural forecasting with a behavior head (PNM) to synthesize neural patterns that elicit target behaviors via gradient descent."
+        ],
+        "limitations": [
+          "Evaluated on a very small number of subjects (one training, one held-out).",
+          "Relies on spike probabilities inferred from calcium imaging rather than direct electrophysiology.",
+          "Context window is relatively short (4 seconds)."
+        ],
+        "method": {
+          "architecture": "SBM with factorized spatial (routing-based) and temporal (causal self-attention) layers, coupled with a permutation-invariant PNM behavior head.",
+          "finetuning": "None",
+          "objective": "Binary Cross Entropy for next-step spike probability prediction.",
+          "pretraining": "Trained on whole-brain calcium imaging data converted to spike probabilities."
+        },
+        "notes": "{\"chars\": 23437, \"error\": null, \"pages\": 8, \"tool\": \"pymupdf\"};input_mode=fulltext;prompt_tokens=7310",
+        "one_liner": "A sparse-attention foundation model for larval zebrafish that forecasts whole-brain neuron spike probabilities and links neural dynamics to behavior.",
+        "open_source": {
+          "code_url": "https://anonymous.4open.science/r/GBM-8E94/",
+          "license": "unknown",
+          "weights_url": null
+        },
+        "paper_type": "new_model",
+        "published_date": "2025-10-31",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [
+            "autoregressive"
+          ],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [
+            "latent-tokens"
+          ],
+          "topology": [
+            "topology-agnostic"
+          ]
+        },
+        "title": "A Sensing Whole Brain Zebrafish Foundation Model for Neuron Dynamics and Behavior",
+        "unique_contribution": "Introduces a spatiotemporally factorized sparse-attention architecture that enables single-neuron resolution forecasting and behavior synthesis for the whole zebrafish brain.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
       "title": "A Sensing Whole Brain Zebrafish Foundation Model for Neuron Dynamics and Behavior",
       "triage": {
         "confidence": 1.0,
@@ -2071,15 +2475,15 @@
     }
   ],
   "stats": {
-    "accepted": 21,
+    "accepted": 22,
     "candidates": 132,
-    "summarized": 15
+    "summarized": 20
   },
   "top_picks": [
     "2510.27522",
+    "2510.27366",
     "2510.22257",
     "2510.21585",
-    "2510.18910",
-    "2510.18080"
+    "2510.18910"
   ]
 }

@@ -3,6 +3,119 @@
   "month": "2025-08",
   "papers": [
     {
+      "arxiv_id": "2508.04128v1",
+      "arxiv_id_base": "2508.04128",
+      "authors": [
+        "Di Wu",
+        "Yifei Jia",
+        "Siyuan Li",
+        "Shiqi Zhao",
+        "Jie Yang",
+        "Mohamad Sawan"
+      ],
+      "categories": [
+        "eess.SP"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2508.04128v1",
+        "pdf": "https://arxiv.org/pdf/2508.04128v1"
+      },
+      "modalities": [
+        "ieeg"
+      ],
+      "published_date": "2025-08-06",
+      "summary": {
+        "arxiv_id_base": "2508.04128",
+        "categories": [
+          "eess.SP"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "Intracranial recordings"
+          ],
+          "eeg_hours": null,
+          "subjects": 11.0
+        },
+        "detailed_summary": "Neuro-MoBRE proposes a general-purpose decoding framework for intracranial recordings that explicitly addresses subject and task heterogeneity. It employs a brain-regional-temporal tokenizer and a Mixture-of-Experts (MoE) module where experts are specialized for specific brain regions, combined with task-disentangled CLS tokens for information aggregation. The model is initialized via a region-masked autoencoding (RMAE) pre-training strategy that co-upcycles subject-specific models to improve cross-subject consistency. Evidence from 11 subjects across five tasks, including language decoding and seizure diagnosis, shows an average top-1 accuracy improvement of 17.98% and strong zero-shot generalization.",
+        "evaluation": {
+          "benchmarks": [
+            "Multi-subject multi-task iEEG decoding"
+          ],
+          "headline_results": [
+            "17.98% average top-1 accuracy improvement over multi-task approaches",
+            "Robust zero-shot generalization on unseen subjects"
+          ],
+          "tasks": [
+            "Language decoding",
+            "Epileptic seizure diagnosis"
+          ]
+        },
+        "key_points": [
+          "New iEEG foundation model: Neuro-MoBRE utilizes a brain-regional MoE and task-disentangled aggregation to handle data heterogeneity across subjects and tasks.",
+          "Novel initialization: Employs a region-masked autoencoding (RMAE) pre-training scheme to co-upcycle subject-specific models, enhancing representational homogeneity.",
+          "Strong performance: Achieves a 17.98% average top-1 accuracy gain over existing multi-task methods and demonstrates robust zero-shot generalization on unseen subjects."
+        ],
+        "limitations": [
+          "Reliance on invasive intracranial data collection",
+          "Potential risks concerning patient privacy and data security",
+          "Need for validation with high-quality non-invasive data",
+          "Potential for misuse or unauthorized surveillance"
+        ],
+        "method": {
+          "architecture": "Decoder-only Transformer with a brain-regional-temporal tokenizer, Brain-regional MoE, and task-disentangled CLS tokens.",
+          "finetuning": "Multi-task decoding for diverse intracranial recording tasks.",
+          "objective": "Region-Masked Autoencoding (RMAE) for pre-training; multi-task classification for fine-tuning.",
+          "pretraining": "RMAE predicting frequency and phase to co-upcycle subject-specific models."
+        },
+        "notes": "{\"chars\": 75584, \"error\": null, \"pages\": 22, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8243;max_tokens=8000",
+        "one_liner": "A multi-subject, multi-task iEEG decoding framework that uses a Mixture-of-Experts (MoE) architecture and region-masked autoencoding to resolve structural and functional data heterogeneity.",
+        "open_source": {
+          "code_url": null,
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "new_model",
+        "published_date": "2025-08-06",
+        "tags": {
+          "backbone": [
+            "transformer",
+            "moe"
+          ],
+          "objective": [
+            "masked-reconstruction"
+          ],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [
+            "time-patch"
+          ],
+          "topology": [
+            "channel-flexible"
+          ]
+        },
+        "title": "Neuro-MoBRE: Exploring Multi-subject Multi-task Intracranial Decoding via Explicit Heterogeneity Resolving",
+        "unique_contribution": "Introduces a brain-regional Mixture-of-Experts (MoE) architecture and a region-masked autoencoding initialization strategy to explicitly resolve structural and functional heterogeneity in multi-subject, multi-task intracranial decoding.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "Neuro-MoBRE: Exploring Multi-subject Multi-task Intracranial Decoding via Explicit Heterogeneity Resolving",
+      "triage": {
+        "confidence": 0.9,
+        "decision": "accept",
+        "modalities": [
+          "ieeg"
+        ],
+        "reasons": [
+          "explicitly targets the creation of large-scale neurophysiological foundation models",
+          "uses a region-masked autoencoding pre-training strategy for representational consistency",
+          "demonstrates robust generalization for zero-shot decoding on unseen subjects",
+          "utilizes intracranial recordings across multiple subjects and diverse tasks"
+        ]
+      }
+    },
+    {
       "arxiv_id": "2508.04240v1",
       "arxiv_id_base": "2508.04240",
       "authors": [
@@ -30,7 +143,7 @@
       ],
       "published_date": "2025-08-06",
       "summary": null,
-      "summary_failed_reason": "llm_other:InternalServerError",
+      "summary_failed_reason": "llm_invalid_json",
       "title": "ChineseEEG-2: An EEG Dataset for Multimodal Semantic Alignment and Neural Decoding during Reading and Listening",
       "triage": {
         "confidence": 0.9,
@@ -759,8 +872,75 @@
         "eeg"
       ],
       "published_date": "2025-08-26",
-      "summary": null,
-      "summary_failed_reason": "llm_invalid_json",
+      "summary": {
+        "arxiv_id_base": "2508.18571",
+        "categories": [
+          "q-bio.NC"
+        ],
+        "data_scale": {
+          "channels": 32.0,
+          "datasets": [
+            "Alljoined-1.6M"
+          ],
+          "eeg_hours": null,
+          "subjects": 20.0
+        },
+        "detailed_summary": "The paper introduces Alljoined-1.6M, a massive EEG dataset comprising 1.6 million trials from 20 participants viewing 16,740 images, recorded using a low-cost 32-channel Emotiv Flex 2 system. It investigates whether affordable hardware can support deep learning-based semantic decoding and image reconstruction, filling a gap between high-cost research systems and real-world BCI deployment. The authors demonstrate that decoding performance scales log-linearly with data volume, suggesting that increased data scale can effectively compensate for lower signal fidelity.",
+        "evaluation": {
+          "benchmarks": [
+            "Alljoined-1.6M"
+          ],
+          "headline_results": [
+            "Decoding performance increases log-linearly with the amount of training data",
+            "Successful reconstruction of visual semantics using consumer-grade EEG"
+          ],
+          "tasks": [
+            "Semantic meta-category decoding",
+            "Image retrieval",
+            "EEG-to-Image reconstruction"
+          ]
+        },
+        "key_points": [
+          "Benchmark for EEG foundation models: introduces Alljoined-1.6M, a dataset of 1.6 million trials from 20 subjects using a low-cost 32-channel system.",
+          "Demonstrates that semantic decoding and EEG-to-image reconstruction are viable on consumer-grade hardware despite lower signal-to-noise ratios.",
+          "Shows a log-linear relationship between data volume and decoding performance, highlighting the potential of scaling to overcome hardware limitations."
+        ],
+        "limitations": [
+          "Lower signal-to-noise ratio (SNR) compared to research-grade EEG systems",
+          "Reduced channel count (32 channels) compared to high-density EEG",
+          "Focus is limited to visual stimulus decoding"
+        ],
+        "method": {
+          "architecture": "Evaluates existing EEG-to-Image and semantic decoding models, including the ENIGMA architecture for analysis.",
+          "finetuning": "Not specified",
+          "objective": "Semantic decoding and image reconstruction",
+          "pretraining": "Not specified"
+        },
+        "notes": "{\"chars\": 70867, \"error\": null, \"pages\": 32, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8166;max_tokens=8000",
+        "one_liner": "A large-scale EEG dataset of 1.6 million trials recorded with affordable consumer-grade hardware to evaluate semantic decoding and EEG-to-image reconstruction.",
+        "open_source": {
+          "code_url": "https://github.com/alljoined/alljoined",
+          "license": "unknown",
+          "weights_url": "https://huggingface.co/datasets/alljoined/alljoined-1.6M"
+        },
+        "paper_type": "benchmark",
+        "published_date": "2025-08-26",
+        "tags": {
+          "backbone": [],
+          "objective": [],
+          "paper_type": [
+            "benchmark"
+          ],
+          "tokenization": [],
+          "topology": [
+            "fixed-montage"
+          ]
+        },
+        "title": "Alljoined-1.6M: A Million-Trial EEG-Image Dataset for Evaluating Affordable Brain-Computer Interfaces",
+        "unique_contribution": "Provides one of the first large-scale, open-source EEG datasets recorded with affordable consumer-grade hardware to benchmark the feasibility of deep neural decoding at scale.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
       "title": "Alljoined-1.6M: A Million-Trial EEG-Image Dataset for Evaluating Affordable Brain-Computer Interfaces",
       "triage": {
         "confidence": 0.9,
@@ -900,9 +1080,9 @@
     }
   ],
   "stats": {
-    "accepted": 9,
+    "accepted": 10,
     "candidates": 92,
-    "summarized": 7
+    "summarized": 9
   },
   "top_picks": [
     "2509.00314",

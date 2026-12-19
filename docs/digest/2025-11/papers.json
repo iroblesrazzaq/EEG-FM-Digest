@@ -499,7 +499,7 @@
       ],
       "published_date": "2025-11-07",
       "summary": null,
-      "summary_failed_reason": "llm_invalid_json",
+      "summary_failed_reason": "llm_other:InternalServerError",
       "title": "BrainCSD: A Hierarchical Consistency-Driven MoE Foundation Model for Unified Connectome Synthesis and Multitask Brain Trait Prediction",
       "triage": {
         "confidence": 0.9,
@@ -1457,6 +1457,45 @@
       }
     },
     {
+      "arxiv_id": "2511.21760v4",
+      "arxiv_id_base": "2511.21760",
+      "authors": [
+        "Yuxiang Wei",
+        "Yanteng Zhang",
+        "Xi Xiao",
+        "Chengxuan Qian",
+        "Tianyang Wang",
+        "Vince D. Calhoun"
+      ],
+      "categories": [
+        "cs.CL",
+        "cs.AI"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2511.21760v4",
+        "pdf": "https://arxiv.org/pdf/2511.21760v4"
+      },
+      "modalities": [
+        "fmri"
+      ],
+      "published_date": "2025-11-24",
+      "summary": null,
+      "summary_failed_reason": "llm_invalid_json",
+      "title": "fMRI-LM: Towards a Universal Foundation Model for Language-Aligned fMRI Understanding",
+      "triage": {
+        "confidence": 1.0,
+        "decision": "accept",
+        "modalities": [
+          "fmri"
+        ],
+        "reasons": [
+          "Explicitly proposes 'fMRI-LM', a foundational model for fMRI understanding",
+          "Uses a three-stage framework including a neural tokenizer and LLM adaptation for general brain-language alignment",
+          "Demonstrates zero-shot and few-shot performance across various benchmarks, indicating a reusable representation"
+        ]
+      }
+    },
+    {
       "arxiv_id": "2512.07869v1",
       "arxiv_id_base": "2512.07869",
       "authors": [
@@ -1804,7 +1843,7 @@
     }
   ],
   "stats": {
-    "accepted": 16,
+    "accepted": 17,
     "candidates": 111,
     "summarized": 15
   },
