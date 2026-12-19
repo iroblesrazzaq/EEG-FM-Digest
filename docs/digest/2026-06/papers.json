@@ -728,7 +728,7 @@
       ],
       "published_date": "2026-06-09",
       "summary": null,
-      "summary_failed_reason": "llm_invalid_json",
+      "summary_failed_reason": "llm_other:InternalServerError",
       "title": "Machine Learning Methods for Studying Latent Neural Activity Dynamics",
       "triage": {
         "confidence": 1.0,
@@ -998,8 +998,76 @@
         "eeg"
       ],
       "published_date": "2026-06-12",
-      "summary": null,
-      "summary_failed_reason": "llm_other:InternalServerError",
+      "summary": {
+        "arxiv_id_base": "2606.14614",
+        "categories": [
+          "q-bio.NC",
+          "eess.SP"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "Snodgrass and Vanderwart picture corpus"
+          ],
+          "eeg_hours": null,
+          "subjects": 16.0
+        },
+        "detailed_summary": "The paper investigates whether semantic-category information can be recovered from high-density EEG during overt picture naming. It utilizes a pre-trained single-channel EEG encoder to extract representations from early post-stimulus and later naming-related temporal windows, mapping them to nine semantic categories derived from multilingual text embeddings. The results demonstrate that combining these temporal windows significantly improves decoding performance, achieving a balanced accuracy of 0.781 and a Macro-F1 of 0.784.",
+        "evaluation": {
+          "benchmarks": [
+            "Balanced Accuracy",
+            "Macro-F1"
+          ],
+          "headline_results": [
+            "Combined temporal windows achieved 0.781 balanced accuracy",
+            "Maximum Macro-F1 reached 0.784"
+          ],
+          "tasks": [
+            "Semantic category discrimination"
+          ]
+        },
+        "key_points": [
+          "Application of a pre-trained EEG foundation model: Uses a single-channel EEG encoder to represent neural activity for semantic category decoding during picture naming.",
+          "Temporal complementarity: Shows that early post-stimulus and later naming-related windows provide complementary information, with combined windows reaching 0.781 balanced accuracy.",
+          "Data-driven targets: Employs multilingual text embeddings to organize picture labels into nine interpretable semantic categories for neural decoding."
+        ],
+        "limitations": [
+          "Small sample size of 16 participants",
+          "Limited to native French speakers",
+          "Use of line drawings rather than natural images",
+          "Reliance on a pre-trained encoder without detailing its internal architecture"
+        ],
+        "method": {
+          "architecture": "Pre-trained single-channel EEG encoder (SingLEM) applied channel-wise",
+          "finetuning": "Feature extraction followed by classification",
+          "objective": "Nine-class semantic category decoding",
+          "pretraining": "SingLEM pre-training"
+        },
+        "notes": "{\"chars\": 34574, \"error\": null, \"pages\": 6, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8153;max_tokens=8000",
+        "one_liner": "Decodes semantic categories from EEG during picture naming using a pre-trained single-channel EEG encoder.",
+        "open_source": {
+          "code_url": null,
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "application",
+        "published_date": "2026-06-12",
+        "tags": {
+          "backbone": [],
+          "objective": [],
+          "paper_type": [
+            "post-training"
+          ],
+          "tokenization": [],
+          "topology": [
+            "channel-flexible"
+          ]
+        },
+        "title": "Decoding Semantic Categories from Picture-Naming EEG",
+        "unique_contribution": "Demonstrates the effectiveness of using a pre-trained EEG encoder to decode semantic categories from neural activity during the temporal unfolding of overt speech production.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
       "title": "Decoding Semantic Categories from Picture-Naming EEG",
       "triage": {
         "confidence": 0.9,
@@ -1259,8 +1327,84 @@
         "spikes"
       ],
       "published_date": "2026-06-15",
-      "summary": null,
-      "summary_failed_reason": "llm_other:InternalServerError",
+      "summary": {
+        "arxiv_id_base": "2607.22615",
+        "categories": [
+          "q-bio.NC",
+          "cs.AI",
+          "cs.LG",
+          "cs.NE"
+        ],
+        "data_scale": {
+          "channels": 96.0,
+          "datasets": [
+            "Spontaneous MUA from V1"
+          ],
+          "eeg_hours": 14.6,
+          "subjects": 1.0
+        },
+        "detailed_summary": "The paper proposes a masked autoencoder (MAE) pretrained on 14.6 hours of spontaneous multiunit activity from a blind participant's V1. Unlike supervised methods, this model learns the underlying structure of cortical state space without labels, capturing spatial organization and perceptual state separation. Evaluation via linear probing on frozen latents shows improved perception decoding accuracy on both general psychometric (84.1%) and difficult threshold-level (64.0%) tasks compared to raw data and PCA baselines.",
+        "evaluation": {
+          "benchmarks": [
+            "Raw MUA",
+            "PCA"
+          ],
+          "headline_results": [
+            "84.1% accuracy on general psychometric task",
+            "64.0% accuracy on threshold-level task"
+          ],
+          "tasks": [
+            "General psychometric perception decoding",
+            "Threshold-level perception decoding"
+          ]
+        },
+        "key_points": [
+          "New spiking foundation model: A masked autoencoder pretrained on spontaneous V1 activity to learn representations for perception decoding.",
+          "Method novelty: Combines a masked reconstruction objective with a cross-session loss to learn dynamics that generalize across recording sessions.",
+          "Evidence: Achieved 64.0% accuracy on threshold-level perception decoding, outperforming PCA and raw MUA baselines."
+        ],
+        "limitations": [
+          "Findings are based on a single subject.",
+          "The mechanism of why pretraining on spontaneous activity works is not fully understood.",
+          "The 128ms analysis window may be too short to capture slower cortical state changes."
+        ],
+        "method": {
+          "architecture": "Transformer-based Masked Autoencoder (MAE) with 24 encoder layers and 8 decoder layers.",
+          "finetuning": "Linear probing using L2-regularized logistic regression on frozen encoder latents.",
+          "objective": "Combination of MSE reconstruction loss, correlation loss, and an inverted SigLip cross-session loss.",
+          "pretraining": "Self-supervised pretraining on 14.6 hours of unlabeled spontaneous multiunit activity using 75% masking."
+        },
+        "notes": "{\"chars\": 20464, \"error\": null, \"pages\": 6, \"tool\": \"pymupdf\"};input_mode=fulltext;prompt_tokens=6683",
+        "one_liner": "A masked autoencoder pretrained on spontaneous multiunit activity from V1 to improve the decoding of perceptual states.",
+        "open_source": {
+          "code_url": null,
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "new_model",
+        "published_date": "2026-06-15",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [
+            "masked-reconstruction"
+          ],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [
+            "time-patch"
+          ],
+          "topology": [
+            "fixed-montage"
+          ]
+        },
+        "title": "Masked Autoencoders Learn Perception-Relevant Representations from Resting State Neural Data",
+        "unique_contribution": "Demonstrates that self-supervised pretraining on unlabeled resting-state neural data can capture anatomically and perceptually relevant features to improve decoding accuracy, especially at the perceptual threshold.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
       "title": "Masked Autoencoders Learn Perception-Relevant Representations from Resting State Neural Data",
       "triage": {
         "confidence": 0.9,
@@ -2318,7 +2462,7 @@
   "stats": {
     "accepted": 22,
     "candidates": 119,
-    "summarized": 19
+    "summarized": 21
   },
   "top_picks": [
     "2606.30319",

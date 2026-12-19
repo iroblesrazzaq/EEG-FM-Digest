@@ -470,6 +470,51 @@
       }
     },
     {
+      "arxiv_id": "2511.05630v1",
+      "arxiv_id_base": "2511.05630",
+      "authors": [
+        "Xiongri Shen",
+        "Jiaqi Wang",
+        "Yi Zhong",
+        "Zhenxi Song",
+        "Leilei Zhao",
+        "Liling Li",
+        "Yichen Wei",
+        "Lingyan Liang",
+        "Shuqiang Wang",
+        "Baiying Lei",
+        "Demao Deng",
+        "Zhiguo Zhang"
+      ],
+      "categories": [
+        "q-bio.NC",
+        "cs.AI"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2511.05630v1",
+        "pdf": "https://arxiv.org/pdf/2511.05630v1"
+      },
+      "modalities": [
+        "fmri"
+      ],
+      "published_date": "2025-11-07",
+      "summary": null,
+      "summary_failed_reason": "llm_invalid_json",
+      "title": "BrainCSD: A Hierarchical Consistency-Driven MoE Foundation Model for Unified Connectome Synthesis and Multitask Brain Trait Prediction",
+      "triage": {
+        "confidence": 0.9,
+        "decision": "accept",
+        "modalities": [
+          "fmri"
+        ],
+        "reasons": [
+          "Proposes a foundation model (BrainCSD) using a mixture-of-experts architecture for unified brain analysis",
+          "Utilizes fMRI (functional connectivity) and dMRI (structural connectivity) as primary data sources",
+          "Designed for broad transfer across multiple downstream tasks including diagnosis, brain age prediction, and MMSE estimation"
+        ]
+      }
+    },
+    {
       "arxiv_id": "2511.08444v2",
       "arxiv_id_base": "2511.08444",
       "authors": [
@@ -735,8 +780,89 @@
         "eeg"
       ],
       "published_date": "2025-11-13",
-      "summary": null,
-      "summary_failed_reason": "llm_invalid_json",
+      "summary": {
+        "arxiv_id_base": "2511.10848",
+        "categories": [
+          "cs.LG",
+          "cs.AI"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "SHU-MI",
+            "MentalArithmetic",
+            "BCIC-IV-2a",
+            "PhysioNet-MI",
+            "Mumtaz2016",
+            "SEED-V",
+            "TUEV",
+            "FACED"
+          ],
+          "eeg_hours": null,
+          "subjects": null
+        },
+        "detailed_summary": "The paper proposes STAMP (Spatial-Temporal Adapter with Multi-Head Pooling), a lightweight adapter designed to bridge the gap between general univariate time series foundation models (TSFMs) and the multivariate spatiotemporal requirements of EEG data. STAMP utilizes frozen TSFM embeddings and incorporates positional encodings, a criss-cross gated MLP, and multi-head attention pooling to implicitly model brain activity. Evaluation across 8 clinical EEG classification benchmarks demonstrates that this approach achieves performance competitive with state-of-the-art EEG-specific foundation models while using significantly fewer trainable parameters (~750k).",
+        "evaluation": {
+          "benchmarks": [
+            "SHU-MI",
+            "MentalArithmetic",
+            "BCIC-IV-2a",
+            "PhysioNet-MI",
+            "Mumtaz2016",
+            "SEED-V",
+            "TUEV",
+            "FACED"
+          ],
+          "headline_results": [
+            "Comparable performance to state-of-the-art EEGFMs (LaBraM, CBraMod) with significantly fewer parameters."
+          ],
+          "tasks": [
+            "EEG Classification"
+          ]
+        },
+        "key_points": [
+          "New EEG method: A lightweight adapter (STAMP) that enables general-purpose time series foundation models to be applied to EEG tasks.",
+          "Architecture utilizes positional encodings, a criss-cross gated MLP, and multi-head attention pooling to capture spatiotemporal dependencies from frozen univariate embeddings.",
+          "Achieves performance comparable to state-of-the-art EEG-specific foundation models across 8 clinical benchmarks with only ~750k trainable parameters."
+        ],
+        "limitations": [
+          "Dependence on the quality of the underlying general TSFM embeddings.",
+          "Performance on some datasets (e.g., SEED-V, FACED) is lower than some specialized EEGFMs.",
+          "Evaluation is limited to classification tasks."
+        ],
+        "method": {
+          "architecture": "Adapter consisting of Positional Encodings (PE), Criss-Cross Gated MLP (CC-GMLP), and Multi-Head Attention Pooling (MHAP) on top of a frozen TSFM.",
+          "finetuning": "Only the adapter parameters are trained",
+          "objective": "Downstream classification",
+          "pretraining": "Uses existing pre-trained general TSFMs (frozen)"
+        },
+        "notes": "{\"chars\": 57576, \"error\": null, \"pages\": 19, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8034;max_tokens=8000",
+        "one_liner": "A lightweight spatial-temporal adapter that enables general-purpose time series foundation models to achieve performance comparable to EEG-specific foundation models.",
+        "open_source": {
+          "code_url": "https://github.com/autonlab/STAMP",
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "method",
+        "published_date": "2025-11-13",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [],
+          "paper_type": [
+            "post-training"
+          ],
+          "tokenization": [],
+          "topology": [
+            "channel-flexible"
+          ]
+        },
+        "title": "STAMP: Spatial-Temporal Adapter with Multi-Head Pooling",
+        "unique_contribution": "Introduces a lightweight adapter (STAMP) that allows general-purpose time series foundation models to effectively model the spatial-temporal characteristics of EEG data.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
       "title": "STAMP: Spatial-Temporal Adapter with Multi-Head Pooling",
       "triage": {
         "confidence": 1.0,
@@ -1582,8 +1708,85 @@
         "eeg"
       ],
       "published_date": "2025-11-28",
-      "summary": null,
-      "summary_failed_reason": "llm_other:InternalServerError",
+      "summary": {
+        "arxiv_id_base": "2511.23142",
+        "categories": [
+          "cs.LG",
+          "cs.SD"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "TUH Abnormal (TUAB)",
+            "TUH Epilepsy (TUEP)"
+          ],
+          "eeg_hours": null,
+          "subjects": null
+        },
+        "detailed_summary": "The paper proposes adapting the DAC neural audio codec to EEG by mapping brain signals to the codec's input constraints and fine-tuning on EEG data. It introduces DAC-MC, a multi-channel extension using attention-based aggregation and channel-specific style vectors to capture spatial dependencies. Evaluation on the TUH Abnormal and Epilepsy datasets shows that fine-tuning an audio-pretrained model outperforms training from scratch in reconstruction fidelity and preserves clinically relevant information for downstream classification.",
+        "evaluation": {
+          "benchmarks": [
+            "TUH Abnormal Corpus",
+            "TUH Epilepsy Corpus"
+          ],
+          "headline_results": [
+            "Fine-tuned DAC achieved 1.05 spectrogram loss vs 1.46 for training from scratch.",
+            "DAC-MC achieved 85% accuracy for epilepsy detection compared to 80% for DAC-SC."
+          ],
+          "tasks": [
+            "Signal reconstruction",
+            "Epilepsy detection",
+            "Abnormality detection"
+          ]
+        },
+        "key_points": [
+          "New EEG compression method: Adapts the pretrained DAC audio codec to EEG signals, showing that audio-pretrained weights provide a superior initialization over training from scratch.",
+          "Multi-channel extension: Introduces DAC-MC, which uses cross-channel attention and style-based decoding to model spatial correlations across electrodes.",
+          "Clinical validation: Demonstrates that reconstructed signals maintain high accuracy for epilepsy detection (85%) and abnormal EEG detection (81-83%)."
+        ],
+        "limitations": [
+          "Adversarial losses were unstable on EEG data and had to be removed.",
+          "Multi-channel grouping (DAC-MC) underperformed single-channel decoding for abnormality detection.",
+          "High computational cost of full attention across many channels necessitated grouping.",
+          "Performance degradation is observed after reconstruction compared to original signals."
+        ],
+        "method": {
+          "architecture": "DAC (RVQGAN) with a multi-channel extension (DAC-MC) featuring self-attention and style-based decoding.",
+          "finetuning": "Fine-tuned on TUH EEG data resampled to 512 Hz.",
+          "objective": "Composite loss including waveform, spectrogram, GAN, commitment, and codebook losses.",
+          "pretraining": "Pretrained on 44.1 kHz audio data."
+        },
+        "notes": "{\"chars\": 24412, \"error\": null, \"pages\": 8, \"tool\": \"pymupdf\"};input_mode=fulltext;prompt_tokens=7628",
+        "one_liner": "Repurposes pretrained neural audio codecs (DAC) for high-fidelity EEG compression and reconstruction.",
+        "open_source": {
+          "code_url": null,
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "method",
+        "published_date": "2025-11-28",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [
+            "discrete-code-prediction"
+          ],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [
+            "discrete-tokens"
+          ],
+          "topology": [
+            "channel-flexible"
+          ]
+        },
+        "title": "Adapting Neural Audio Codecs to EEG",
+        "unique_contribution": "Demonstrates that pretrained audio codecs can be effectively adapted to EEG through fine-tuning and multi-channel attention extensions.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
       "title": "Adapting Neural Audio Codecs to EEG",
       "triage": {
         "confidence": 0.9,
@@ -1601,9 +1804,9 @@
     }
   ],
   "stats": {
-    "accepted": 15,
+    "accepted": 16,
     "candidates": 111,
-    "summarized": 13
+    "summarized": 15
   },
   "top_picks": [
     "2512.08959",

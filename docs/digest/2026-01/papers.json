@@ -131,6 +131,161 @@
       }
     },
     {
+      "architecture": {
+        "fact_sheet": null,
+        "hf_repo": null,
+        "hfviewer_url": null,
+        "skip_reason": "not_a_model_repo",
+        "status": "skipped"
+      },
+      "arxiv_id": "2601.06134v2",
+      "arxiv_id_base": "2601.06134",
+      "authors": [
+        "Jiquan Wang",
+        "Sha Zhao",
+        "Yangxuan Zhou",
+        "Yiming Kang",
+        "Shijian Li",
+        "Gang Pan"
+      ],
+      "categories": [
+        "cs.LG",
+        "eess.SP",
+        "q-bio.NC"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2601.06134v2",
+        "pdf": "https://arxiv.org/pdf/2601.06134v2"
+      },
+      "modalities": [
+        "eeg"
+      ],
+      "published_date": "2026-01-05",
+      "summary": {
+        "arxiv_id_base": "2601.06134",
+        "categories": [
+          "cs.LG",
+          "eess.SP",
+          "q-bio.NC"
+        ],
+        "data_scale": {
+          "channels": 64.0,
+          "datasets": [
+            "Dataset1",
+            "Dataset2",
+            "Dataset3",
+            "Dataset4",
+            "Dataset5",
+            "Dataset6",
+            "Dataset7",
+            "Dataset8",
+            "Dataset9",
+            "Dataset10",
+            "Dataset11",
+            "Dataset12",
+            "Dataset13",
+            "Dataset14"
+          ],
+          "eeg_hours": 17200.0,
+          "subjects": 1000.0
+        },
+        "detailed_summary": "DeeperBrain addresses the limitations of existing EEG foundation models that rely on end-to-end fine-tuning and struggle under frozen-probing protocols. The model incorporates neurophysiological principles through two key architectural innovations: a volume conduction-aware channel encoding that models spatial mixing via 3D electrode geometry, and a neurodynamics-aware temporal encoding that captures slow adaptations using oscillatory and exponential bases. For pretraining, DeeperBrain employs a dual-objective strategy combining Masked EEG Reconstruction (MER) for local signal fidelity with Neurodynamics Statistics Prediction (NSP) that enforces alignment with macroscopic brain states by predicting interpretable order parameters including spectral power, functional connectivity, cross-frequency coupling, and dynamic complexity. Extensive experiments demonstrate that DeeperBrain achieves state-of-the-art or highly competitive performance under end-to-end fine-tuning while maintaining superior efficacy under frozen-probing protocols, verifying that embedding neuroscientific first principles endows learned representations with the intrinsic universality essential for universal BCI.",
+        "evaluation": {
+          "benchmarks": [
+            "FACED",
+            "SEED-V",
+            "SEED-VII",
+            "PhysioNet-MI",
+            "BCIC-IV-2a",
+            "SHU-MI",
+            "ISRUC",
+            "CHB-MIT",
+            "BCIC2020-3",
+            "MODMA",
+            "SEED-VIG",
+            "MentalArithmetic"
+          ],
+          "headline_results": [
+            "State-of-the-art performance under frozen-probing protocols",
+            "Competitive results under end-to-end fine-tuning",
+            "Superior generalization across diverse BCI tasks"
+          ],
+          "tasks": [
+            "emotion recognition",
+            "motor imagery classification",
+            "sleep staging",
+            "seizure detection",
+            "imagined speech classification",
+            "mental disorder diagnosis",
+            "vigilance estimation",
+            "workload estimation"
+          ]
+        },
+        "key_points": [
+          "New EEG foundation model: DeeperBrain integrates biophysical inductive biases including volume conduction-aware channel encoding and neurodynamics-aware temporal encoding to learn universal representations.",
+          "Neurophysiologically grounded architecture: The model uses 3D electrode geometry to model spatial mixing and oscillatory/exponential bases to capture slow neural adaptations.",
+          "Dual-objective pretraining: Combines Masked EEG Reconstruction for local fidelity with Neurodynamics Statistics Prediction to enforce alignment with macroscopic brain states."
+        ],
+        "limitations": [
+          "Relies on standardized 3D electrode coordinates which may be absent in some clinical settings",
+          "Current NSP objective uses only four classical statistics, could benefit from higher-order dynamics like metastability",
+          "Demographic biases in pretraining corpus due to geographic concentration of data sources",
+          "Fixed-duration patches limit flexibility for streaming or variable-length inference"
+        ],
+        "method": {
+          "architecture": "Transformer encoder with volume conduction-aware channel positional encoding (3D electrode geometry with learnable spatial decay kernel) and neurodynamics-aware temporal positional encoding (oscillatory and exponential decay bases).",
+          "finetuning": "Evaluated under both end-to-end fine-tuning and frozen-probing protocols across 10 downstream BCI tasks.",
+          "objective": "Dual objectives: Masked EEG Reconstruction (MER) with Smooth L1 loss and Neurodynamics Statistics Prediction (NSP) predicting spectral power, functional connectivity, cross-frequency coupling, and sample entropy.",
+          "pretraining": "Pretrained on 14 diverse datasets (17,200+ hours) using MER and NSP objectives."
+        },
+        "notes": "{\"chars\": 104361, \"error\": null, \"pages\": 17, \"tool\": \"pypdf\"};input_mode=fulltext;prompt_tokens=28042",
+        "one_liner": "DeeperBrain is a neuro-grounded EEG foundation model that integrates biophysical inductive biases to achieve superior performance under frozen-probing protocols for universal BCI.",
+        "open_source": {
+          "code_url": "https://github.com/DeeperBrain/DeeperBrain",
+          "license": "MIT",
+          "weights_url": "https://huggingface.co/DeeperBrain"
+        },
+        "paper_type": "new_model",
+        "published_date": "2026-01-05",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [
+            "masked-reconstruction",
+            "contrastive"
+          ],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [
+            "time-patch"
+          ],
+          "topology": [
+            "channel-flexible"
+          ]
+        },
+        "title": "DeeperBrain: A Neuro-Grounded EEG Foundation Model Towards Universal BCI",
+        "unique_contribution": "DeeperBrain is the first EEG foundation model to explicitly integrate neurophysiological first principles into both architecture and pretraining objectives, achieving superior frozen-probing performance through volume conduction-aware spatial encoding and neurodynamics-aware temporal encoding.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "DeeperBrain: A Neuro-Grounded EEG Foundation Model Towards Universal BCI",
+      "triage": {
+        "confidence": 1.0,
+        "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
+        "reasons": [
+          "Explicitly proposes 'DeeperBrain', a neuro-grounded EEG foundation model",
+          "Uses a pretraining strategy with Masked EEG Reconstruction and Neurodynamics Statistics Prediction",
+          "Evaluates the model using frozen-probing protocols to verify the universality of learned representations",
+          "Targets universal Brain-Computer Interfaces (BCIs) via broad generalization"
+        ]
+      }
+    },
+    {
       "arxiv_id": "2602.02511v1",
       "arxiv_id_base": "2602.02511",
       "authors": [
@@ -153,8 +308,65 @@
         "fmri"
       ],
       "published_date": "2026-01-23",
-      "summary": null,
-      "summary_failed_reason": "llm_invalid_json",
+      "summary": {
+        "arxiv_id_base": "2602.02511",
+        "categories": [
+          "cs.CY",
+          "cs.AI"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [],
+          "eeg_hours": null,
+          "subjects": null
+        },
+        "detailed_summary": "The paper examines the normative challenges arising from the use of large-scale neural data, such as EEG and fMRI, to train general-purpose brain foundation models. It highlights the tension between the foundation model paradigm of large-scale repurposing and the strict historical governance of clinical brain data. The authors propose a set of agenda-setting questions and baseline safeguards to guide the responsible development of these models as they move from research to commercial application.",
+        "evaluation": {
+          "benchmarks": [],
+          "headline_results": [
+            "Not applicable; the paper provides a normative framework rather than an empirical evaluation."
+          ],
+          "tasks": []
+        },
+        "key_points": [
+          "Survey of brain foundation model governance: analyzes the ethical and legal implications of repurposing clinical and research neural data for large-scale pretraining.",
+          "Proposes a shift from ownership and copyright frameworks toward stewardship, dignity, and collective governance for neural data.",
+          "Establishes a 'floor' of baseline safeguards to protect privacy and consent as the field of brain-AI matures."
+        ],
+        "limitations": [
+          "Does not provide empirical evidence for the effectiveness of the proposed safeguards.",
+          "Focuses primarily on the training data layer rather than downstream deployment harms.",
+          "Relies on the current, rapidly evolving state of brain foundation model technical foundations."
+        ],
+        "method": {
+          "architecture": null,
+          "finetuning": null,
+          "objective": "Conceptual framework drawing on AI ethics, neuroethics, and bioethics to organize concerns across privacy, consent, bias, and benefit sharing.",
+          "pretraining": null
+        },
+        "notes": "{\"chars\": 120018, \"error\": null, \"pages\": 45, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8027;max_tokens=8000",
+        "one_liner": "A framework for the ethical, social, and legal governance of training data used in brain foundation models.",
+        "open_source": {
+          "code_url": null,
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "survey",
+        "published_date": "2026-01-23",
+        "tags": {
+          "backbone": [],
+          "objective": [],
+          "paper_type": [
+            "survey"
+          ],
+          "tokenization": [],
+          "topology": []
+        },
+        "title": "Training Data Governance for Brain Foundation Models",
+        "unique_contribution": "Provides a comprehensive mapping of the ethical, social, and legal concerns specifically tied to the training data layer of brain foundation models.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
       "title": "Training Data Governance for Brain Foundation Models",
       "triage": {
         "confidence": 1.0,
@@ -201,8 +413,72 @@
         "spikes"
       ],
       "published_date": "2026-01-24",
-      "summary": null,
-      "summary_failed_reason": "llm_other:InternalServerError",
+      "summary": {
+        "arxiv_id_base": "2601.17625",
+        "categories": [
+          "cs.LG",
+          "cs.AI"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [],
+          "eeg_hours": null,
+          "subjects": null
+        },
+        "detailed_summary": "The paper proposes BrainDistill, which combines a lightweight Implantable Neural Decoder (IND) with a Task-Specific Knowledge Distillation (TSKD) framework to compress large pre-trained Transformer models for power-constrained hardware. TSKD improves upon standard distillation by using supervised projection to prioritize task-critical features, bridging the capacity gap between teacher and student models. The system is further optimized via quantization-aware training for integer-only inference and evaluated on motor decoding tasks across multiple neural datasets.",
+        "evaluation": {
+          "benchmarks": [
+            "Multiple neural datasets (including Monkey-R)"
+          ],
+          "headline_results": [
+            "Achieved high decoding accuracy while significantly reducing power consumption via integer-only inference."
+          ],
+          "tasks": [
+            "Motor decoding"
+          ]
+        },
+        "key_points": [
+          "New spikes/ECoG foundation model deployment pipeline: BrainDistill enables the transfer of knowledge from large pre-trained Transformers to lightweight implantable decoders.",
+          "Novel TSKD method: Uses supervised projection to align student embeddings with a task-specific subspace of the teacher, overcoming the capacity gap.",
+          "Hardware-ready optimization: Employs a linear attention architecture and quantization-aware training to achieve integer-only inference for implantable BCI chips."
+        ],
+        "limitations": [
+          "Dependence on the availability of a high-performing pre-trained teacher model.",
+          "Performance may vary depending on the amount of recalibration data available for TSKD.",
+          "The study focuses primarily on motor decoding, and generalizability to other BCI tasks is not fully explored.",
+          "Hardware results are based on chip-level power analysis rather than a fully deployed clinical trial."
+        ],
+        "method": {
+          "architecture": "Implantable Neural Decoder (IND) using linear attention and Continuous Wavelet Transform (CWT) tokenization.",
+          "finetuning": "Few-shot calibration for specific decoding tasks.",
+          "objective": "Task-Specific Knowledge Distillation (TSKD) via supervised projection and Quantization-Aware Training (QAT).",
+          "pretraining": "Distills knowledge from a pre-trained large neural foundation model (teacher)."
+        },
+        "notes": "{\"chars\": 82764, \"error\": null, \"pages\": 21, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8079;max_tokens=8000",
+        "one_liner": "A pipeline for deploying large brain foundation models to implantable BCIs using task-specific knowledge distillation and quantization.",
+        "open_source": {
+          "code_url": null,
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "method",
+        "published_date": "2026-01-24",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [],
+          "paper_type": [
+            "post-training"
+          ],
+          "tokenization": [],
+          "topology": []
+        },
+        "title": "BrainDistill: Implantable Motor Decoding with Task-Specific Knowledge Distillation",
+        "unique_contribution": "Introduces Task-Specific Knowledge Distillation (TSKD) that uses supervised projection to prioritize task-critical features when distilling large brain foundation models into compact implantable decoders.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
       "title": "BrainDistill: Implantable Motor Decoding with Task-Specific Knowledge Distillation",
       "triage": {
         "confidence": 0.9,
@@ -240,8 +516,80 @@
         "spikes"
       ],
       "published_date": "2026-01-25",
-      "summary": null,
-      "summary_failed_reason": "llm_other:InternalServerError",
+      "summary": {
+        "arxiv_id_base": "2601.17641",
+        "categories": [
+          "cs.LG",
+          "eess.SP"
+        ],
+        "data_scale": {
+          "channels": 384.0,
+          "datasets": [
+            "LTRCH",
+            "NPCS"
+          ],
+          "eeg_hours": 43.0,
+          "subjects": 5.0
+        },
+        "detailed_summary": "The paper proposes RPNT, a pretrained transformer for neural spike activity that incorporates Multidimensional Rotary Positional Embeddings (MRoPE) for metadata integration and context-based attention for local temporal structures. Unlike prior models, it explicitly addresses neural non-stationarity and recording configuration variability through a robust self-supervised learning objective featuring stochastic causal masking and contrastive representations. The model was validated on LTRCH and NPCS datasets, demonstrating superior velocity decoding performance in cross-session, cross-subject, cross-task, and cross-site scenarios.",
+        "evaluation": {
+          "benchmarks": [
+            "LTRCH (Cross-session, Cross-subject, Cross-task)",
+            "NPCS (Cross-site)"
+          ],
+          "headline_results": [
+            "Outperformed baselines like POSSM and NDT, achieving R^2 of 0.8778 in the most challenging cross-task (T-RT) scenario."
+          ],
+          "tasks": [
+            "Velocity decoding"
+          ]
+        },
+        "key_points": [
+          "New spiking population foundation model: RPNT uses a transformer architecture tailored for robust motor decoding across diverse experimental conditions.",
+          "Novel architecture features include Multidimensional Rotary Positional Embeddings (MRoPE) for metadata and context-based attention to mitigate neural non-stationarity.",
+          "Demonstrates state-of-the-art generalization in velocity decoding on LTRCH and NPCS benchmarks, particularly in challenging cross-task and cross-site scenarios."
+        ],
+        "limitations": [
+          "Evaluation limited to non-human primate (NHP) motor cortex data.",
+          "Focuses primarily on velocity decoding rather than a broader range of behavioral tasks.",
+          "Pretraining scale is relatively small compared to large-scale LLMs."
+        ],
+        "method": {
+          "architecture": "Transformer backbone with Multidimensional Rotary Positional Embedding (MRoPE) and context-based attention (convolution kernels on global attention).",
+          "finetuning": "Supervised finetuning (SFT) and Few-Shot SFT for velocity decoding.",
+          "objective": "Self-supervised learning using stochastic causal masking and contrastive representations.",
+          "pretraining": "Pretrained on LTRCH and NPCS spike data using the SSL objective."
+        },
+        "notes": "{\"chars\": 79959, \"error\": null, \"pages\": 21, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8216;max_tokens=8000",
+        "one_liner": "A pretrained neural transformer designed for robust motor decoding across different brain sites, sessions, subjects, and behavior types.",
+        "open_source": {
+          "code_url": null,
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "new_model",
+        "published_date": "2026-01-25",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [
+            "contrastive",
+            "masked-reconstruction"
+          ],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [],
+          "topology": [
+            "channel-flexible"
+          ]
+        },
+        "title": "RPNT: Robust Pre-trained Neural Transformer -- A Pathway for Generalized Motor Decoding",
+        "unique_contribution": "Introduces a neural transformer with MRoPE and context-based attention to handle non-stationarity and metadata in neural spike data for generalized motor decoding.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
       "title": "RPNT: Robust Pre-trained Neural Transformer -- A Pathway for Generalized Motor Decoding",
       "triage": {
         "confidence": 1.0,
@@ -396,8 +744,84 @@
         "eeg"
       ],
       "published_date": "2026-01-26",
-      "summary": null,
-      "summary_failed_reason": "llm_other:InternalServerError",
+      "summary": {
+        "arxiv_id_base": "2601.18192",
+        "categories": [
+          "cs.CV",
+          "cs.HC",
+          "cs.MM"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "SEED-DV"
+          ],
+          "eeg_hours": 15.56,
+          "subjects": 20.0
+        },
+        "detailed_summary": "MindCine proposes a dual-module framework consisting of a Semantic Decoding Module and a Perceptual Decoding Module to reconstruct high-fidelity videos from EEG signals. It introduces a multimodal joint learning strategy to align EEG with text, image, and depth features and utilizes pretrained large-scale EEG models to overcome data scarcity. Evaluation on the SEED-DV dataset shows superior performance over state-of-the-art methods in both semantic classification and pixel-level reconstruction metrics.",
+        "evaluation": {
+          "benchmarks": [
+            "SEED-DV"
+          ],
+          "headline_results": [
+            "Outperformed EEG2Video in N-way-top-1 accuracy",
+            "Improved SSIM, PSNR, and Hue-pcc metrics for video quality"
+          ],
+          "tasks": [
+            "Semantic video classification",
+            "Pixel-level video reconstruction"
+          ]
+        },
+        "key_points": [
+          "New EEG reconstruction framework: MindCine decodes semantic and perceptual information to drive a text-to-video diffusion model.",
+          "Leverages pretrained large EEG models (e.g., Gram, CBraMod) to extract robust features from limited paired EEG-video data.",
+          "Employs a multimodal joint learning strategy aligning EEG with text, image, and depth latents via SoftCLIP loss."
+        ],
+        "limitations": [
+          "Reliance on the availability of high-quality pretrained large EEG models.",
+          "The T2V diffusion model is off-the-shelf and may introduce stochastic artifacts.",
+          "Evaluation is limited to a single dataset (SEED-DV).",
+          "High computational cost associated with diffusion-based video generation."
+        ],
+        "method": {
+          "architecture": "Dual-module framework: Semantic Decoding Module (Pretrained EEG Encoder + SoftCLIP alignment) and Perceptual Decoding Module (EmbedNet + CausalSeq Transformer Encoder-Decoder).",
+          "finetuning": "Finetuned on the SEED-DV dataset for specific EEG-to-video mapping.",
+          "objective": "Multimodal joint learning via SoftCLIP loss for semantic alignment and MSE/pixel-level loss for perceptual reconstruction.",
+          "pretraining": "Utilizes existing large-scale EEG foundation models (e.g., Gram, CBraMod, LaBraM) as feature extractors."
+        },
+        "notes": "{\"chars\": 24829, \"error\": null, \"pages\": 5, \"tool\": \"pymupdf\"};input_mode=fulltext;prompt_tokens=7800",
+        "one_liner": "A multimodal EEG-to-video reconstruction framework that leverages large-scale pretrained EEG models and joint learning across text, image, and depth modalities.",
+        "open_source": {
+          "code_url": "https://github.com/KevinZhou6/MindCine",
+          "license": "unknown",
+          "weights_url": null
+        },
+        "paper_type": "method",
+        "published_date": "2026-01-26",
+        "tags": {
+          "backbone": [
+            "transformer",
+            "diffusion"
+          ],
+          "objective": [
+            "contrastive"
+          ],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [
+            "time-patch"
+          ],
+          "topology": [
+            "fixed-montage"
+          ]
+        },
+        "title": "MindCine: Multimodal EEG-to-Video Reconstruction with Large-Scale Pretrained Models",
+        "unique_contribution": "Integrates large-scale pretrained EEG encoders with a multimodal joint learning strategy (text, image, depth) and a causal sequence model to improve EEG-to-video reconstruction.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
       "title": "MindCine: Multimodal EEG-to-Video Reconstruction with Large-Scale Pretrained Models",
       "triage": {
         "confidence": 0.9,
@@ -542,8 +966,71 @@
         "meg"
       ],
       "published_date": "2026-01-28",
-      "summary": null,
-      "summary_failed_reason": "llm_invalid_json",
+      "summary": {
+        "arxiv_id_base": "2602.06990",
+        "categories": [
+          "eess.SP"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [],
+          "eeg_hours": null,
+          "subjects": null
+        },
+        "detailed_summary": "The paper proposes a generative framework to synthesize MEG signals from EEG by leveraging spatiotemporal coupled representations. It utilizes a pre-trained EEG model to extract general neural activity, then employs a spatial focus mapping module and a broadband spectral calibration module to recover MEG's specific spatial and spectral characteristics. Evidence shows that synthesized MEG is consistent with real MEG and enhances BCI decoding performance on both paired and EEG-only datasets.",
+        "evaluation": {
+          "benchmarks": [
+            "Paired EEG-MEG datasets",
+            "Independent EEG-only datasets"
+          ],
+          "headline_results": [
+            "Synthesized MEG shows high consistency with real MEG in time-frequency and source space activation.",
+            "Improved BCI decoding performance on both paired and EEG-only datasets."
+          ],
+          "tasks": [
+            "BCI decoding"
+          ]
+        },
+        "key_points": [
+          "New EEG-to-MEG generative model: Synthesizes MEG signals from EEG to overcome the high cost and low portability of MEG hardware.",
+          "Novel architecture: Combines a pre-trained EEG backbone with spatial focus mapping and broadband spectral calibration to recover MEG's high-frequency and spatial precision.",
+          "Performance gain: Demonstrates improved BCI decoding accuracy on both paired EEG-MEG and independent EEG-only datasets."
+        ],
+        "limitations": [
+          "Dependence on the quality and generalizability of the initial pre-trained EEG model.",
+          "Potential for synthetic signals to lack some of the nuanced physiological properties of real MEG.",
+          "Requires paired EEG-MEG data for the training of the cross-modal mapping modules.",
+          "Evaluation is focused on BCI decoding without specifying a wide variety of distinct tasks."
+        ],
+        "method": {
+          "architecture": "Architecture uses a pre-trained EEG model as a backbone, followed by a spatial focus mapping module (spatiotemporal attention and vector quantization) and a broadband spectral calibration module (learnable global frequency filter and multi-band supervision).",
+          "finetuning": "Trained on paired EEG-MEG data to optimize spatial and spectral mapping.",
+          "objective": "Cross-modal synthesis of MEG signals from EEG inputs.",
+          "pretraining": "Uses a pre-trained EEG model to extract general neural activity representations."
+        },
+        "notes": "{\"chars\": 47775, \"error\": null, \"pages\": 10, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8074;max_tokens=8000",
+        "one_liner": "A cross-modal generative framework that synthesizes MEG signals from EEG using a pre-trained EEG backbone to improve BCI decoding.",
+        "open_source": {
+          "code_url": null,
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "new_model",
+        "published_date": "2026-01-28",
+        "tags": {
+          "backbone": [],
+          "objective": [],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [],
+          "topology": []
+        },
+        "title": "A Pre-trained EEG-to-MEG Generative Framework for Enhancing BCI Decoding",
+        "unique_contribution": "First cross-modal generation framework using a pre-trained EEG model to synthesize MEG signals for enhancing BCI decoding.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
       "title": "A Pre-trained EEG-to-MEG Generative Framework for Enhancing BCI Decoding",
       "triage": {
         "confidence": 0.9,
@@ -999,15 +1486,15 @@
     }
   ],
   "stats": {
-    "accepted": 12,
+    "accepted": 13,
     "candidates": 93,
-    "summarized": 7
+    "summarized": 13
   },
   "top_picks": [
+    "2602.02511",
     "2601.23090",
     "2601.22197",
     "2601.21965",
-    "2601.21508",
-    "2601.20138"
+    "2601.21508"
   ]
 }

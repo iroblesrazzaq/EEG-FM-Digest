@@ -368,6 +368,13 @@
       }
     },
     {
+      "architecture": {
+        "fact_sheet": null,
+        "hf_repo": "facebook/tribev2",
+        "hfviewer_url": "https://hfviewer.com/facebook/tribev2",
+        "skip_reason": "missing_config",
+        "status": "skipped"
+      },
       "arxiv_id": "2605.04326v1",
       "arxiv_id_base": "2605.04326",
       "authors": [
@@ -392,8 +399,84 @@
         "fmri"
       ],
       "published_date": "2026-05-05",
-      "summary": null,
-      "summary_failed_reason": "llm_other:InternalServerError",
+      "summary": {
+        "arxiv_id_base": "2605.04326",
+        "categories": [
+          "q-bio.NC",
+          "cs.LG"
+        ],
+        "data_scale": {
+          "channels": 360.0,
+          "datasets": [
+            "HCP",
+            "Narratives",
+            "IBC"
+          ],
+          "eeg_hours": 1117.7,
+          "subjects": 720.0
+        },
+        "detailed_summary": "TRIBE v2 is a transformer-based foundation model trained on over 1,000 hours of fMRI data from 720 subjects to map tri-modal AI embeddings to brain activity. Unlike traditional linear encoding models, it leverages deep nonlinear integration to achieve superior predictive accuracy and zero-shot generalization to novel subjects and tasks. The authors demonstrate its utility by recovering established functional localizers (e.g., FFA, PPA) in-silico, effectively treating the model as a virtual subject for hypothesis testing.",
+        "evaluation": {
+          "benchmarks": [
+            "Algonauts 2025",
+            "HCP dataset",
+            "IBC dataset"
+          ],
+          "headline_results": [
+            "Outperformed Deep FIR linear baseline",
+            "Achieved group-level zero-shot correlation (R ~ 0.4) on HCP",
+            "Successfully recovered FFA, PPA, and EBA localizers in-silico"
+          ],
+          "tasks": [
+            "Naturalistic stimuli prediction",
+            "Functional localizer recovery",
+            "Zero-shot subject generalization"
+          ]
+        },
+        "key_points": [
+          "New fMRI foundation model: TRIBE v2 predicts high-resolution brain activity from video, audio, and text using a transformer-based architecture.",
+          "Demonstrates superior scalability and accuracy over linear baselines, winning the Algonauts 2025 competition.",
+          "Enables in-silico neuroscience by recovering established functional localizers for faces, places, and language without new empirical data."
+        ],
+        "limitations": [
+          "Subcortical regions show lower predictive accuracy compared to cortical regions.",
+          "Requires high-quality pretrained AI embeddings as input.",
+          "Zero-shot performance is group-level; individual specificity still requires finetuning.",
+          "Limited to fMRI modality for brain activity prediction."
+        ],
+        "method": {
+          "architecture": "Transformer-based encoder mapping pretrained AI embeddings to fMRI responses",
+          "finetuning": "One epoch of subject-specific finetuning to improve individual prediction accuracy",
+          "objective": "Supervised regression of fMRI activity from tri-modal embeddings",
+          "pretraining": "Trained on a unified multi-dataset corpus of fMRI responses mapped to AI embeddings"
+        },
+        "notes": "{\"chars\": 81996, \"error\": null, \"pages\": 27, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8022;max_tokens=8000",
+        "one_liner": "A tri-modal foundation model that predicts high-resolution fMRI responses to video, audio, and text, enabling in-silico replication of neuroscience experiments.",
+        "open_source": {
+          "code_url": "https://github.com/facebookresearch/tribev2",
+          "license": "unknown",
+          "weights_url": "https://huggingface.co/facebook/tribev2"
+        },
+        "paper_type": "new_model",
+        "published_date": "2026-05-05",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [],
+          "topology": [
+            "fixed-montage"
+          ]
+        },
+        "title": "A foundation model of vision, audition, and language for in-silico neuroscience",
+        "unique_contribution": "Introduces a large-scale tri-modal fMRI foundation model capable of zero-shot generalization and in-silico replication of classic neuroscientific experimental results.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
       "title": "A foundation model of vision, audition, and language for in-silico neuroscience",
       "triage": {
         "confidence": 1.0,
@@ -1257,8 +1340,83 @@
         "spikes"
       ],
       "published_date": "2026-05-13",
-      "summary": null,
-      "summary_failed_reason": "llm_invalid_json",
+      "summary": {
+        "arxiv_id_base": "2605.12992",
+        "categories": [
+          "q-bio.NC",
+          "cs.LG"
+        ],
+        "data_scale": {
+          "channels": 89800.0,
+          "datasets": [
+            "Steinmetz 2019",
+            "IBL Repeated Site"
+          ],
+          "eeg_hours": null,
+          "subjects": 10.0
+        },
+        "detailed_summary": "The paper introduces SpikeProphecy, a benchmark for causal, autoregressive forecasting of neural population spikes using 105 Neuropixels sessions (~89,800 neurons). It proposes a metric decomposition that separates aggregate Pearson correlation into temporal fidelity, spatial pattern accuracy, and magnitude-invariant alignment. The authors evaluate seven architectures (SSMs, Transformer, LSTM, SNN) and demonstrate that this decomposition reveals a consistent brain-region predictability hierarchy and a performance floor for sub-Poisson neurons.",
+        "evaluation": {
+          "benchmarks": [
+            "Steinmetz 2019",
+            "IBL Repeated Site"
+          ],
+          "headline_results": [
+            "Revealed a brain-region predictability hierarchy (Motor/Midbrain > Limbic/Hippocampal)",
+            "Identified a sub-Poisson evaluation floor for regular-firing neurons",
+            "Modern SSMs and Transformers outperform LSTMs and SNNs"
+          ],
+          "tasks": [
+            "Autoregressive spike-count forecasting (50ms bin prediction given 500ms history)"
+          ]
+        },
+        "key_points": [
+          "Benchmark for neural population foundation models: SpikeProphecy provides a large-scale framework for autoregressive spike-count forecasting using ~89,800 neurons across 105 Neuropixels sessions.",
+          "Novel evaluation protocol: Proposes a metric decomposition (temporal, spatial, and alignment) that reveals a brain-region predictability hierarchy and a sub-Poisson evaluation floor.",
+          "Architecture comparison: Evaluates seven baselines, finding that modern recurrence (Mamba, Transformer, etc.) outperforms LSTMs and SNNs in this domain."
+        ],
+        "limitations": [
+          "Does not include pre-trained foundation models as baselines due to task mismatch.",
+          "Negative result on KL-on-output-rates distillation may not generalize to feature-level distillation.",
+          "Predictability of memory/association regions is limited by the 500ms context window.",
+          "The sub-Poisson evaluation floor is a mix of biophysical constraints and metric artifacts."
+        ],
+        "method": {
+          "architecture": "Causal autoregressive forecasting using 7 baselines (Mamba, HGRN2, LRU, GatedDeltaNet, Transformer, LSTM, RSynaptic SNN)",
+          "finetuning": null,
+          "objective": "Poisson Negative Log-Likelihood (NLL)",
+          "pretraining": null
+        },
+        "notes": "{\"chars\": 84361, \"error\": null, \"pages\": 25, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8115;max_tokens=8000",
+        "one_liner": "A large-scale benchmark for autoregressive spike-count forecasting featuring a new population-level metric decomposition to reveal brain-region and biophysical predictability patterns.",
+        "open_source": {
+          "code_url": "unknown",
+          "license": "unknown",
+          "weights_url": "unknown"
+        },
+        "paper_type": "benchmark",
+        "published_date": "2026-05-13",
+        "tags": {
+          "backbone": [
+            "transformer",
+            "mamba-ssm"
+          ],
+          "objective": [
+            "autoregressive"
+          ],
+          "paper_type": [
+            "benchmark"
+          ],
+          "tokenization": [],
+          "topology": [
+            "topology-agnostic"
+          ]
+        },
+        "title": "SpikeProphecy: A Large-Scale Benchmark for Autoregressive Neural Population Forecasting",
+        "unique_contribution": "Introduces a population metric decomposition that separates aggregate spike-forecasting performance into temporal, spatial, and alignment components to expose structure hidden by scalar metrics.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
       "title": "SpikeProphecy: A Large-Scale Benchmark for Autoregressive Neural Population Forecasting",
       "triage": {
         "confidence": 0.9,
@@ -3708,8 +3866,84 @@
         "fmri"
       ],
       "published_date": "2026-05-28",
-      "summary": null,
-      "summary_failed_reason": "llm_invalid_json",
+      "summary": {
+        "arxiv_id_base": "2605.29591",
+        "categories": [
+          "cs.AI"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [],
+          "eeg_hours": null,
+          "subjects": null
+        },
+        "detailed_summary": "The paper proposes Mind-Omni, a versatile framework that unifies seven distinct encoding and decoding tasks across brain, vision, and language modalities. It introduces a Brain Tokenizer to transform continuous fMRI signals into discrete tokens within a shared semantic space, utilizing a discrete diffusion model to avoid the sequential biases of autoregressive architectures. The authors demonstrate that this unified approach achieves state-of-the-art performance among multi-task frameworks and reveals synergistic effects between different neural tasks, such as simultaneous image and text decoding.",
+        "evaluation": {
+          "benchmarks": [
+            "Multi-task brain-vision-language benchmarks"
+          ],
+          "headline_results": [
+            "Achieved SOTA among multi-task frameworks",
+            "Competitive performance against specialized single-task models"
+          ],
+          "tasks": [
+            "I→B",
+            "T→B",
+            "I&T→B",
+            "B→I",
+            "B→T",
+            "B→I&T",
+            "BQA"
+          ]
+        },
+        "key_points": [
+          "New fMRI foundation model: A unified framework that integrates seven encoding and decoding tasks across brain, vision, and language modalities.",
+          "Utilizes a novel Brain Tokenizer and a discrete diffusion architecture to bridge the semantic gap between continuous neural signals and discrete tokens.",
+          "Provides evidence of multi-task synergy, where joint training of decoding objectives enhances overall performance."
+        ],
+        "limitations": [
+          "Performance gap remains compared to leading single-task specialist models, particularly in high-fidelity image reconstruction.",
+          "Limited scale of training data and model parameters.",
+          "Currently restricted to fMRI modality, lacking integration of EEG, MEG, or ECoG."
+        ],
+        "method": {
+          "architecture": "Discrete diffusion framework with a Brain Tokenizer and MNI152 standard space registration.",
+          "finetuning": "Instruction-tuning on a curated Brain Question Answering (BQA) dataset using Qwen2-VL and LLaVA-Instruct-150K.",
+          "objective": "Unified generative process for seven encoding/decoding tasks using discrete diffusion.",
+          "pretraining": "Training on brain-vision-language datasets using a shared semantic space."
+        },
+        "notes": "{\"chars\": 106954, \"error\": null, \"pages\": 30, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8153;max_tokens=8000",
+        "one_liner": "A unified multi-task framework for fMRI encoding and decoding using a discrete diffusion paradigm and a novel brain tokenizer.",
+        "open_source": {
+          "code_url": "https://github.com/ReedOnePeck/Mind-Omni",
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "new_model",
+        "published_date": "2026-05-28",
+        "tags": {
+          "backbone": [
+            "diffusion",
+            "transformer"
+          ],
+          "objective": [
+            "discrete-code-prediction"
+          ],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [
+            "discrete-tokens"
+          ],
+          "topology": [
+            "topology-agnostic"
+          ]
+        },
+        "title": "Mind-Omni: A Unified Multi-Task Framework for Brain-Vision-Language Modeling via Discrete Diffusion",
+        "unique_contribution": "Introduces the first unified framework using a discrete diffusion paradigm and a novel Brain Tokenizer to concurrently handle seven distinct brain-vision-language encoding and decoding tasks.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
       "title": "Mind-Omni: A Unified Multi-Task Framework for Brain-Vision-Language Modeling via Discrete Diffusion",
       "triage": {
         "confidence": 0.9,
@@ -4186,7 +4420,7 @@
   "stats": {
     "accepted": 38,
     "candidates": 166,
-    "summarized": 35
+    "summarized": 38
   },
   "top_picks": [
     "2606.04010",

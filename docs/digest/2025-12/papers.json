@@ -254,7 +254,7 @@
       ],
       "published_date": "2025-12-12",
       "summary": null,
-      "summary_failed_reason": "llm_invalid_json",
+      "summary_failed_reason": "llm_other:InternalServerError",
       "title": "Brain-Semantoks: Learning Semantic Tokens of Brain Dynamics with a Self-Distilled Foundation Model",
       "triage": {
         "confidence": 1.0,
@@ -418,6 +418,229 @@
           "The paper explicitly targets the training of 'large-scale EEG foundation models'",
           "It proposes a data distillation framework specifically for 'efficient pre-training' of these models",
           "The goal is to curate a subset of data that retains diversity essential for 'effective foundation model training'"
+        ]
+      }
+    },
+    {
+      "arxiv_id": "2512.12461v1",
+      "arxiv_id_base": "2512.12461",
+      "authors": [
+        "Eray Erturk",
+        "Saba Hashemi",
+        "Maryam M. Shanechi"
+      ],
+      "categories": [
+        "cs.LG",
+        "cs.AI",
+        "q-bio.NC"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2512.12461v1",
+        "pdf": "https://arxiv.org/pdf/2512.12461v1"
+      },
+      "modalities": [
+        "spikes"
+      ],
+      "published_date": "2025-12-13",
+      "summary": {
+        "arxiv_id_base": "2512.12461",
+        "categories": [
+          "cs.LG",
+          "cs.AI",
+          "q-bio.NC"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "Multi-session spike datasets",
+            "Motor cortical LFP datasets"
+          ],
+          "eeg_hours": null,
+          "subjects": 16.0
+        },
+        "detailed_summary": "The paper introduces a framework to enhance Local Field Potential (LFP) modeling by leveraging a pretrained multi-session spike transformer as a teacher model. By employing cross-modal representational knowledge distillation, the student LFP model is trained to align its latent representations with those of the spike teacher using a combination of cosine similarity and an autoencoding reconstruction loss. Evaluation on motor cortical data from six monkeys demonstrates that the distilled LFP models significantly outperform both single-session and multi-session LFP baselines in decoding motor behavior, showing improved generalization across different recording sessions.",
+        "evaluation": {
+          "benchmarks": [
+            "R2 score for kinematic prediction"
+          ],
+          "headline_results": [
+            "Distilled LFP models significantly outperform single-session and multi-session LFP baselines in behavior decoding."
+          ],
+          "tasks": [
+            "Motor behavior decoding"
+          ]
+        },
+        "key_points": [
+          "Proposed a cross-modal distillation framework that transfers high-fidelity representational knowledge from spike-based transformers to LFP models.",
+          "Developed MS-Spike, a multi-session spike transformer pretrained via masked autoencoding with spatial patching and session-specific embeddings.",
+          "Demonstrated that distilled LFP models achieve superior R2 scores in motor behavior decoding compared to standard LFP-only baselines across multiple datasets."
+        ],
+        "limitations": [
+          "Requires paired spike and LFP recordings for the distillation process.",
+          "Performance is dependent on the availability and quality of a pretrained spike teacher model.",
+          "Evaluation was primarily conducted on motor cortical data, limiting generalizability to other brain regions."
+        ],
+        "method": {
+          "architecture": "Transformer-based encoder with spatial patching and session-specific space embeddings.",
+          "finetuning": "Knowledge distillation where a student LFP model is aligned with a frozen spike teacher model.",
+          "objective": "Masked Autoencoding (MAE) for pretraining; Cosine similarity and reconstruction loss for distillation.",
+          "pretraining": "Pretrained on 226 sessions of spike data using a masked reconstruction objective."
+        },
+        "notes": "{\"chars\": 120469, \"error\": null, \"pages\": 39, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8119;max_tokens=8000",
+        "one_liner": "A cross-modal knowledge distillation framework that transfers representational knowledge from pretrained multi-session spike transformer models to improve LFP-based behavior decoding.",
+        "open_source": {
+          "code_url": null,
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "new_model",
+        "published_date": "2025-12-13",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [
+            "masked-reconstruction"
+          ],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [
+            "latent-tokens"
+          ],
+          "topology": [
+            "channel-flexible"
+          ]
+        },
+        "title": "Cross-Modal Representational Knowledge Distillation for Enhanced Spike-Informed LFP Modeling",
+        "unique_contribution": "Introduces a cross-modal representational knowledge distillation approach that utilizes a frozen, multi-session pretrained spike transformer to guide LFP models toward behavior-predictive latent spaces.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "Cross-Modal Representational Knowledge Distillation for Enhanced Spike-Informed LFP Modeling",
+      "triage": {
+        "confidence": 1.0,
+        "decision": "accept",
+        "modalities": [
+          "spikes"
+        ],
+        "reasons": [
+          "Uses a pretrained multi-session spike transformer model as a teacher",
+          "Employs a masked autoencoding objective for large-scale pretraining across sessions",
+          "Focuses on transferring reusable representational knowledge from spikes to LFP models",
+          "Demonstrates generalization to other sessions without additional distillation"
+        ]
+      }
+    },
+    {
+      "arxiv_id": "2512.15250v1",
+      "arxiv_id_base": "2512.15250",
+      "authors": [
+        "Youssef Ghallab",
+        "Omar Iraqy",
+        "Mohamed Kandil",
+        "Mohamed Ashraf",
+        "Saadeldine Eletter",
+        "Morougue Ghazal",
+        "Ayman Khalafallah",
+        "Nagwa El-Makky"
+      ],
+      "categories": [
+        "cs.LG",
+        "cs.AI"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2512.15250v1",
+        "pdf": "https://arxiv.org/pdf/2512.15250v1"
+      },
+      "modalities": [
+        "eeg"
+      ],
+      "published_date": "2025-12-17",
+      "summary": {
+        "arxiv_id_base": "2512.15250",
+        "categories": [
+          "cs.LG",
+          "cs.AI"
+        ],
+        "data_scale": {
+          "channels": 16.0,
+          "datasets": [
+            "DREAMER"
+          ],
+          "eeg_hours": null,
+          "subjects": 23.0
+        },
+        "detailed_summary": "This paper proposes a multi-modal physiological signal analysis framework that leverages foundation models for both ECG and EEG. The authors adapt the CBraMod architecture for large-scale self-supervised ECG pretraining using a dual-masking strategy to capture intra- and inter-lead dependencies, while utilizing a pre-trained CBraMod encoder for EEG. These modality-specific encoders are then fused via simple embedding concatenation, allowing the classification head to learn cross-modal interactions. Evaluated on emotion recognition using the DREAMER dataset, the approach achieves near state-of-the-art performance across valence, arousal, and dominance dimensions, demonstrating that carefully designed physiological encoders with straightforward fusion can substantially improve downstream performance despite limited multi-modal supervision.",
+        "evaluation": {
+          "benchmarks": [
+            "DREAMER dataset"
+          ],
+          "headline_results": [
+            "Near state-of-the-art AUC and F1 scores across valence, arousal, and dominance tasks"
+          ],
+          "tasks": [
+            "emotion recognition"
+          ]
+        },
+        "key_points": [
+          "New multi-modal physiological signal analysis framework combining pre-trained CBraMod EEG encoder with self-supervised ECG pretraining using dual-masking strategy.",
+          "Simple embedding concatenation fusion of modality-specific representations achieves near state-of-the-art emotion recognition performance on DREAMER dataset across valence, arousal, and dominance tasks.",
+          "Demonstrates effectiveness of foundation model approaches for label-efficient physiological signal analysis with limited multi-modal supervision."
+        ],
+        "limitations": [
+          "Fusion strategy relies on simple embedding concatenation which may not fully exploit fine-grained temporal or cross-modal dependencies",
+          "Evaluation limited to emotion recognition task, leaving generalization to broader physiological applications and diverse populations open",
+          "Potential for more advanced fusion mechanisms and synthetic data augmentation to further improve performance"
+        ],
+        "method": {
+          "architecture": "CBraMod transformer with 12 layers and 8 attention heads",
+          "finetuning": "Simple embedding concatenation fusion followed by classification head with feed-forward network",
+          "objective": "Dual-masking self-supervised pretraining (patch and channel masking) with reconstruction loss",
+          "pretraining": "Large-scale ECG pretraining using dual-masking strategy; EEG uses pre-trained CBraMod encoder"
+        },
+        "notes": "manual_resummary_prompt_update_arcee;input_mode=fulltext;prompt_tokens=6626",
+        "one_liner": "New EEG foundation model approach combining pre-trained CBraMod encoder with self-supervised ECG pretraining and simple concatenation fusion for emotion recognition.",
+        "open_source": {
+          "code_url": null,
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "new_model",
+        "published_date": "2025-12-17",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [
+            "masked-reconstruction"
+          ],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [
+            "time-patch"
+          ],
+          "topology": [
+            "channel-flexible"
+          ]
+        },
+        "title": "Leveraging Foundational Models and Simple Fusion for Multi-modal Physiological Signal Analysis",
+        "unique_contribution": "Introduces a dual-masking strategy for self-supervised ECG pretraining and demonstrates that simple embedding concatenation of pre-trained modality-specific encoders achieves near state-of-the-art emotion recognition performance.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "Leveraging Foundational Models and Simple Fusion for Multi-modal Physiological Signal Analysis",
+      "triage": {
+        "confidence": 0.9,
+        "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
+        "reasons": [
+          "Utilizes a pre-trained CBraMod encoder for EEG and pre-trains a symmetric ECG encoder to provide foundational representations",
+          "Explicitly frames the approach as using foundation-model methods to enable scalable and generalizable solutions",
+          "Combines brain (EEG) and non-brain (ECG) modalities in a multi-modal FM framework"
         ]
       }
     },
@@ -831,15 +1054,15 @@
     }
   ],
   "stats": {
-    "accepted": 9,
+    "accepted": 11,
     "candidates": 86,
-    "summarized": 6
+    "summarized": 8
   },
   "top_picks": [
     "2512.21881",
     "2512.19097",
+    "2512.12461",
     "2512.12210",
-    "2512.01199",
-    "2512.15830"
+    "2512.01199"
   ]
 }

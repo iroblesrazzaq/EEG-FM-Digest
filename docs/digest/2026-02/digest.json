@@ -10,7 +10,8 @@
     },
     {
       "paper_ids": [
-        "2602.11558"
+        "2602.11558",
+        "2602.16626"
       ],
       "title": "benchmark"
     },
@@ -48,7 +49,7 @@
   "stats": {
     "accepted": 19,
     "candidates": 96,
-    "summarized": 17
+    "summarized": 18
   },
   "top_picks": [
     "2603.16880",

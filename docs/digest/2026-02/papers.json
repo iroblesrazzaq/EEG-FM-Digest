@@ -884,8 +884,82 @@
         "meg"
       ],
       "published_date": "2026-02-18",
-      "summary": null,
-      "summary_failed_reason": "llm_other:InternalServerError",
+      "summary": {
+        "arxiv_id_base": "2602.16626",
+        "categories": [
+          "cs.LG",
+          "cs.AI",
+          "q-bio.NC"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "Three public MEG datasets"
+          ],
+          "eeg_hours": null,
+          "subjects": null
+        },
+        "detailed_summary": "The paper proposes a systematic framework to evaluate the impact of different sample-level tokenization strategies on transformer-based Large Neuroimaging Models (LNMs) for MEG data. It introduces a novel autoencoder-based learnable tokenizer and compares it against non-learnable discretization schemes across metrics including reconstruction fidelity, token prediction, and biological plausibility. Using three public MEG datasets, the authors demonstrate that simple fixed tokenization strategies achieve performance broadly comparable to learnable ones, suggesting that complex tokenizers may not be essential for MEG foundation models.",
+        "evaluation": {
+          "benchmarks": [
+            "Three public MEG datasets"
+          ],
+          "headline_results": [
+            "Fixed tokenization performs comparably to learnable tokenization across most metrics"
+          ],
+          "tasks": [
+            "Signal reconstruction",
+            "Token prediction",
+            "Biological plausibility",
+            "Subject-specific info preservation"
+          ]
+        },
+        "key_points": [
+          "Benchmark for MEG foundation models: systematically evaluates the impact of sample-level tokenization strategies on model performance.",
+          "Introduces a novel autoencoder-based learnable tokenizer and compares it against non-learnable discretization schemes.",
+          "Demonstrates that simple fixed tokenization achieves high reconstruction accuracy and performance comparable to learnable methods across multiple MEG datasets."
+        ],
+        "limitations": [
+          "Focuses exclusively on sample-level tokenization, ignoring non-sample-level strategies.",
+          "Evaluated only on MEG data; results may not generalize to EEG or other modalities."
+        ],
+        "method": {
+          "architecture": "GPT-style decoder-only transformer",
+          "finetuning": "Evaluated on downstream tasks",
+          "objective": "Autoregressive token prediction",
+          "pretraining": "Pretrained on discrete tokens derived from learnable or non-learnable tokenizers"
+        },
+        "notes": "{\"chars\": 78676, \"error\": null, \"pages\": 15, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8093;max_tokens=8000",
+        "one_liner": "A systematic comparison of learnable and non-learnable sample-level tokenization strategies for MEG foundation models.",
+        "open_source": {
+          "code_url": "https://github.com/OHBA-analysis/Cho2026_Tokenizer",
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "benchmark",
+        "published_date": "2026-02-18",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [
+            "autoregressive"
+          ],
+          "paper_type": [
+            "benchmark"
+          ],
+          "tokenization": [
+            "discrete-tokens"
+          ],
+          "topology": [
+            "topology-agnostic"
+          ]
+        },
+        "title": "A Systematic Evaluation of Sample-Level Tokenization Strategies for MEG Foundation Models",
+        "unique_contribution": "Provides the first systematic evaluation of how sample-level tokenization strategies influence the representational fidelity and downstream performance of MEG foundation models.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
       "title": "A Systematic Evaluation of Sample-Level Tokenization Strategies for MEG Foundation Models",
       "triage": {
         "confidence": 1.0,
@@ -2114,7 +2188,7 @@
   "stats": {
     "accepted": 19,
     "candidates": 96,
-    "summarized": 17
+    "summarized": 18
   },
   "top_picks": [
     "2603.16880",

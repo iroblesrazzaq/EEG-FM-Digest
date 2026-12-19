@@ -3,6 +3,49 @@
   "month": "2025-08",
   "papers": [
     {
+      "arxiv_id": "2508.04240v1",
+      "arxiv_id_base": "2508.04240",
+      "authors": [
+        "Sitong Chen",
+        "Beiqianyi Li",
+        "Cuilin He",
+        "Dongyang Li",
+        "Mingyang Wu",
+        "Xinke Shen",
+        "Song Wang",
+        "Xuetao Wei",
+        "Xindi Wang",
+        "Haiyan Wu",
+        "Quanying Liu"
+      ],
+      "categories": [
+        "eess.SP"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2508.04240v1",
+        "pdf": "https://arxiv.org/pdf/2508.04240v1"
+      },
+      "modalities": [
+        "eeg"
+      ],
+      "published_date": "2025-08-06",
+      "summary": null,
+      "summary_failed_reason": "llm_other:InternalServerError",
+      "title": "ChineseEEG-2: An EEG Dataset for Multimodal Semantic Alignment and Neural Decoding during Reading and Listening",
+      "triage": {
+        "confidence": 0.9,
+        "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
+        "reasons": [
+          "Provides a large-scale pretraining corpus specifically for brain-LLM alignment",
+          "Explicitly framed as a benchmark dataset for next-generation neural semantic decoding",
+          "Focuses on multimodal semantic alignment across reading, speaking, and listening"
+        ]
+      }
+    },
+    {
       "arxiv_id": "2508.04956v1",
       "arxiv_id_base": "2508.04956",
       "authors": [
@@ -25,6 +68,9 @@
         "abs": "http://arxiv.org/abs/2508.04956v1",
         "pdf": "https://arxiv.org/pdf/2508.04956v1"
       },
+      "modalities": [
+        "eeg"
+      ],
       "published_date": "2025-08-07",
       "summary": {
         "arxiv_id_base": "2508.04956",
@@ -109,18 +155,20 @@
       "summary_failed_reason": null,
       "title": "MENDR: Manifold Explainable Neural Data Representations",
       "triage": {
-        "confidence": 0.95,
+        "confidence": 1.0,
         "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
         "reasons": [
-          "EEG foundation model explicitly mentioned",
-          "Pretraining on large EEG corpus (4000+ hours)",
-          "Focus on interpretable, reusable EEG representations",
-          "Clinical applicability and downstream task performance"
+          "Explicitly proposes an EEG foundation model (MENDR)",
+          "Pretrained on a large corpus of over 4,000 hours of EEG data",
+          "Evaluated across multiple clinical EEG tasks to demonstrate generalized representations"
         ]
       }
     },
     {
-      "arxiv_id": "2508.14086v3",
+      "arxiv_id": "2508.14086v5",
       "arxiv_id_base": "2508.14086",
       "authors": [
         "Jia Hong Puah",
@@ -137,9 +185,12 @@
         "cs.LG"
       ],
       "links": {
-        "abs": "http://arxiv.org/abs/2508.14086v3",
-        "pdf": "https://arxiv.org/pdf/2508.14086v3"
+        "abs": "http://arxiv.org/abs/2508.14086v5",
+        "pdf": "https://arxiv.org/pdf/2508.14086v5"
       },
+      "modalities": [
+        "eeg"
+      ],
       "published_date": "2025-08-13",
       "summary": {
         "arxiv_id_base": "2508.14086",
@@ -220,15 +271,135 @@
         "used_fulltext": true
       },
       "summary_failed_reason": null,
-      "title": "EEGDM: EEG Representation Learning via Generative Diffusion Model",
+      "title": "EEGDM: Label-Efficient EEG Representation Learning with Generative Diffusion Model",
       "triage": {
-        "confidence": 0.95,
+        "confidence": 1.0,
         "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
         "reasons": [
-          "proposes EEGDM framework for EEG representation learning",
-          "uses generative diffusion model with SSMDP for pretraining",
-          "compares against state-of-the-art EEG FMs",
-          "evaluates on multi-event EEG datasets for downstream tasks"
+          "Proposes a diffusion-based EEG representation learning framework for pretraining on unlabeled data",
+          "Explicitly positions the work as an alternative to existing EEG foundation models (FMs)",
+          "Evaluates the pretrained representations across multiple downstream benchmarks (TUEV, CHB-MIT, IIIC)",
+          "Provides pretrained checkpoints for public use"
+        ]
+      }
+    },
+    {
+      "arxiv_id": "2508.10160v1",
+      "arxiv_id_base": "2508.10160",
+      "authors": [
+        "Timon Merk",
+        "Saeed Salehi",
+        "Richard M. Koehler",
+        "Qiming Cui",
+        "Maria Olaru",
+        "Amelia Hahn",
+        "Nicole R. Provenza",
+        "Simon Little",
+        "Reza Abbasi-Asl",
+        "Phil A. Starr",
+        "Wolf-Julian Neumann"
+      ],
+      "categories": [
+        "cs.HC",
+        "cs.LG"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2508.10160v1",
+        "pdf": "https://arxiv.org/pdf/2508.10160v1"
+      },
+      "modalities": [
+        "spikes"
+      ],
+      "published_date": "2025-08-13",
+      "summary": {
+        "arxiv_id_base": "2508.10160",
+        "categories": [
+          "cs.HC",
+          "cs.LG"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "Chronic DBS recordings"
+          ],
+          "eeg_hours": 5967.5,
+          "subjects": 16.0
+        },
+        "detailed_summary": "The authors propose a transformer-encoder foundation model pre-trained on longitudinal deep brain stimulation (DBS) recordings using a masked autoencoder objective. To handle the 1/f power law of neural data, they introduce a logarithmically scaled loss function and incorporate temporal features (hour of day) with an extended 30-minute context window. The model's utility is demonstrated via leave-one-subject-out cross-validation, successfully decoding bradykinesia and dyskinesia symptoms without requiring patient-individual training.",
+        "evaluation": {
+          "benchmarks": [
+            "Leave-one-subject-out (LOSO) cross-validation"
+          ],
+          "headline_results": [
+            "Pearson correlation for bradykinesia: 0.35 ± 0.28",
+            "Pearson correlation for dyskinesia: 0.18 ± 0.17"
+          ],
+          "tasks": [
+            "Symptom decoding (bradykinesia, dyskinesia)"
+          ]
+        },
+        "key_points": [
+          "New invasive electrophysiology foundation model: Pre-trained on chronic longitudinal DBS recordings to enable generalized symptom decoding.",
+          "Novel 1/f-corrected loss function: Uses logarithmic scaling to prevent the masked autoencoder from biasing towards low-frequency components.",
+          "Generalization evidence: Achieved symptom decoding using leave-one-subject-out cross-validation without patient-specific training."
+        ],
+        "limitations": [
+          "Small subject sample size relative to model parameters.",
+          "Ground truth symptom scores derived from wearables may contain noise or artifacts.",
+          "Evaluation limited to only two specific Parkinson's symptoms.",
+          "Lack of diversity in the diseases represented in the pre-training set."
+        ],
+        "method": {
+          "architecture": "Transformer-encoder",
+          "finetuning": "Two-layer MLP for regression of Parkinson's symptom scores.",
+          "objective": "Masked Autoencoder (MAE)",
+          "pretraining": "Pre-trained on log10-transformed Welch spectrograms concatenated with hour-of-day tokens using a scaled Mean Absolute Error loss to correct for 1/f spectral decay."
+        },
+        "notes": "{\"chars\": 24543, \"error\": null, \"pages\": 5, \"tool\": \"pymupdf\"};input_mode=fulltext;prompt_tokens=7617",
+        "one_liner": "A transformer-based foundation model for chronic invasive LFP recordings that enables Parkinson's symptom decoding without patient-specific training.",
+        "open_source": {
+          "code_url": "https://github.com/timonmerk/dbs_foundation_model",
+          "license": "unknown",
+          "weights_url": null
+        },
+        "paper_type": "new_model",
+        "published_date": "2025-08-13",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [
+            "masked-reconstruction"
+          ],
+          "paper_type": [
+            "new-model"
+          ],
+          "tokenization": [
+            "time-patch"
+          ],
+          "topology": [
+            "topology-agnostic"
+          ]
+        },
+        "title": "Pre-trained Transformer-models using chronic invasive electrophysiology for symptom decoding without patient-individual training",
+        "unique_contribution": "Introduction of a foundation model for chronic invasive electrophysiology featuring a 1/f-corrected loss function and an extended context window for long-term symptom decoding.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "Pre-trained Transformer-models using chronic invasive electrophysiology for symptom decoding without patient-individual training",
+      "triage": {
+        "confidence": 1.0,
+        "decision": "accept",
+        "modalities": [
+          "spikes"
+        ],
+        "reasons": [
+          "Explicitly presents a foundation model trained on chronic longitudinal deep brain stimulation recordings",
+          "Uses a masked auto-encoder pre-training approach with an optimized loss function for electrophysiological data",
+          "Demonstrates generalization via leave-one-subject-out cross-validation for symptom decoding without patient-individual training"
         ]
       }
     },
@@ -250,6 +421,9 @@
         "abs": "http://arxiv.org/abs/2508.15716v2",
         "pdf": "https://arxiv.org/pdf/2508.15716v2"
       },
+      "modalities": [
+        "eeg"
+      ],
       "published_date": "2025-08-21",
       "summary": {
         "arxiv_id_base": "2508.15716",
@@ -327,17 +501,124 @@
       "summary_failed_reason": null,
       "title": "Foundation Models for Cross-Domain EEG Analysis Application: A Survey",
       "triage": {
-        "confidence": 0.95,
+        "confidence": 1.0,
         "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
         "reasons": [
-          "Comprehensive survey of EEG foundation models",
-          "Focus on cross-domain EEG analysis and generalization",
-          "Systematic taxonomy of foundation models in EEG analysis"
+          "The paper is a comprehensive survey specifically focused on foundation models for EEG analysis",
+          "It proposes a taxonomy for EEG foundation models including native EEG decoding and multimodal frameworks",
+          "It explicitly discusses the representational capacity and cross-domain generalization of these models"
         ]
       }
     },
     {
-      "arxiv_id": "2508.17742v2",
+      "arxiv_id": "2508.16776v1",
+      "arxiv_id_base": "2508.16776",
+      "authors": [
+        "Nathan X. Kodama",
+        "Kenneth A. Loparo"
+      ],
+      "categories": [
+        "cs.LG"
+      ],
+      "links": {
+        "abs": "http://arxiv.org/abs/2508.16776v1",
+        "pdf": "https://arxiv.org/pdf/2508.16776v1"
+      },
+      "modalities": [
+        "spikes"
+      ],
+      "published_date": "2025-08-22",
+      "summary": {
+        "arxiv_id_base": "2508.16776",
+        "categories": [
+          "cs.LG"
+        ],
+        "data_scale": {
+          "channels": 300.0,
+          "datasets": [
+            "Simulated Hub Network"
+          ],
+          "eeg_hours": null,
+          "subjects": 1.0
+        },
+        "detailed_summary": "The paper proposes a systematic framework to extract directed connectivity from the attention mechanisms of the Neuroformer foundation model. By benchmarking against a simulated hub network of 300 neurons and a GLM baseline, the authors evaluate the alignment between learned weights and ground-truth connectivity. The results show that while direct edge-level recovery is limited, there is strong alignment in co-input graph representations, suggesting that these models capture higher-order structural regularities.",
+        "evaluation": {
+          "benchmarks": [
+            "GLM (Generalized Linear Model)"
+          ],
+          "headline_results": [
+            "Strong alignment in co-input graph representations (Spearman r^2 = 0.670)"
+          ],
+          "tasks": [
+            "Reconstruction of simulated hub network connectivity"
+          ]
+        },
+        "key_points": [
+          "Benchmark for neural population foundation models: Evaluates the ability of generative models to extract interpretable latent graph representations from spiking data.",
+          "Discovery of higher-order alignment: Finds that co-input graph representations (shared-input structures) align strongly with ground truth, outperforming direct edge-level reconstruction.",
+          "Benchmarking results: Shows that Neuroformer captures higher-order relational structures better than GLM baselines in the co-input space (Spearman r^2 = 0.670)."
+        ],
+        "limitations": [
+          "Relies on simulated data from a hub network rather than real-world biological recordings.",
+          "Direct edge-level reconstruction of synaptic weights remains modest and noisy.",
+          "Absolute magnitudes of coupling weights are poorly recovered by both the foundation model and GLM."
+        ],
+        "method": {
+          "architecture": "Neuroformer (causal transformer)",
+          "finetuning": null,
+          "objective": "Generative pretraining (predicting next neuron identity and inter-spike interval)",
+          "pretraining": "Trained on simulated spiking data from a hub network"
+        },
+        "notes": "{\"chars\": 29846, \"error\": null, \"pages\": 12, \"tool\": \"pymupdf\"};input_mode=fulltext;prompt_tokens=7999",
+        "one_liner": "Investigates the ability of generative foundation models to learn interpretable latent graph representations of neural connectivity using a simulated hub network.",
+        "open_source": {
+          "code_url": null,
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "method",
+        "published_date": "2025-08-22",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [
+            "autoregressive"
+          ],
+          "paper_type": [
+            "benchmark"
+          ],
+          "tokenization": [
+            "discrete-tokens"
+          ],
+          "topology": [
+            "topology-agnostic"
+          ]
+        },
+        "title": "Latent Graph Learning in Generative Models of Neural Signals",
+        "unique_contribution": "Demonstrates that generative models like Neuroformer implicitly encode higher-order co-input graph structures of neural connectivity, even when direct edge-level reconstruction is modest.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
+      "title": "Latent Graph Learning in Generative Models of Neural Signals",
+      "triage": {
+        "confidence": 0.9,
+        "decision": "accept",
+        "modalities": [
+          "spikes"
+        ],
+        "reasons": [
+          "Explicitly discusses extracting interpretable latent graph representations in foundation models for neural data",
+          "Focuses on the construction and interpretability of large-scale foundation models for neural signals",
+          "Evaluates model weights against ground-truth connectivity in neural circuits"
+        ]
+      }
+    },
+    {
+      "arxiv_id": "2508.17742v3",
       "arxiv_id_base": "2508.17742",
       "authors": [
         "Wei Xiong",
@@ -352,9 +633,12 @@
         "cs.HC"
       ],
       "links": {
-        "abs": "http://arxiv.org/abs/2508.17742v2",
-        "pdf": "https://arxiv.org/pdf/2508.17742v2"
+        "abs": "http://arxiv.org/abs/2508.17742v3",
+        "pdf": "https://arxiv.org/pdf/2508.17742v3"
       },
+      "modalities": [
+        "eeg"
+      ],
       "published_date": "2025-08-25",
       "summary": {
         "arxiv_id_base": "2508.17742",
@@ -437,143 +721,58 @@
         "used_fulltext": true
       },
       "summary_failed_reason": null,
-      "title": "EEG-FM-Bench: A Comprehensive Benchmark for the Systematic Evaluation of EEG Foundation Models",
+      "title": "EEG-FM-Bench: A Comprehensive Benchmark for the Systematic Evaluation and Diagnostic Analyses of EEG Foundation Models",
       "triage": {
         "confidence": 1.0,
         "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
         "reasons": [
-          "explicitly targets EEG foundation models",
-          "introduces benchmark for standardized evaluation of EEG-FMs",
-          "focuses on reproducible analysis and fair comparison of EEG-FMs"
+          "Introduces a comprehensive benchmark specifically for the systematic evaluation of EEG foundation models",
+          "Evaluates multiple EEG-FMs across 14 datasets and 10 paradigms",
+          "Analyzes pre-training efficiency, scaling behaviors, and transfer performance of EEG-FMs"
         ]
       }
     },
     {
-      "arxiv_id": "2508.20705v3",
-      "arxiv_id_base": "2508.20705",
+      "arxiv_id": "2508.18571v2",
+      "arxiv_id_base": "2508.18571",
       "authors": [
-        "Shaocong Wang",
-        "Tong Liu",
-        "Yihan Li",
-        "Ming Li",
-        "Kairui Wen",
-        "Pei Yang",
-        "Wenqi Ji",
-        "Minjing Yu",
-        "Yong-Jin Liu"
+        "Jonathan Xu",
+        "Ugo Bruzadin Nunes",
+        "Wangshu Jiang",
+        "Samuel Ryther",
+        "Jordan Pringle",
+        "Paul S. Scotti",
+        "Arnaud Delorme",
+        "Reese Kneeland"
       ],
       "categories": [
-        "cs.LG",
-        "cs.AI"
+        "q-bio.NC"
       ],
       "links": {
-        "abs": "http://arxiv.org/abs/2508.20705v3",
-        "pdf": "https://arxiv.org/pdf/2508.20705v3"
+        "abs": "http://arxiv.org/abs/2508.18571v2",
+        "pdf": "https://arxiv.org/pdf/2508.18571v2"
       },
-      "published_date": "2025-08-28",
-      "summary": {
-        "arxiv_id_base": "2508.20705",
-        "categories": [
-          "cs.LG",
-          "cs.AI"
-        ],
-        "data_scale": {
-          "channels": 19.0,
-          "datasets": [
-            "TUH Abnormal EEG Corpus",
-            "TUEV",
-            "TUAB",
-            "SHU-MI",
-            "CL-Drive",
-            "Seed-VII",
-            "DMER"
-          ],
-          "eeg_hours": 0.0,
-          "subjects": 0.0
-        },
-        "detailed_summary": "EEGDM proposes a novel self-supervised framework that leverages latent diffusion models to generate EEG signals as an objective, addressing the limitation of masked reconstruction methods in capturing global dynamics and long-range dependencies. The framework incorporates an EEG encoder that distills raw signals and their channel augmentations into a compact representation, acting as conditional information to guide the diffusion model for generating EEG signals. This design endows EEGDM with a compact latent space that not only offers ample control over the generative process but also can be leveraged for downstream tasks. Experimental results show that EEGDM reconstructs high-quality EEG signals, learns robust representations, and achieves competitive performance across diverse downstream tasks.",
-        "evaluation": {
-          "benchmarks": [
-            "TUEV",
-            "TUAB",
-            "SHU-MI",
-            "CL-Drive",
-            "Seed-VII",
-            "DMER"
-          ],
-          "headline_results": [
-            "competitive performance across diverse downstream tasks",
-            "robust EEG signal reconstruction",
-            "improved cross-dataset generalizability"
-          ],
-          "tasks": [
-            "event classification",
-            "abnormal detection",
-            "motor imagery classification",
-            "cognitive load assessment",
-            "emotion recognition",
-            "emotion distribution prediction"
-          ]
-        },
-        "key_points": [
-          "New EEG foundation model: EEGDM leverages latent diffusion models for self-supervised EEG representation learning, capturing global dynamics and long-range dependencies.",
-          "Novel method: Incorporates channel augmentation and PCA-based latent space operations to enhance conditional information, enable robust EEG signal reconstruction, and improve cross-dataset generalizability.",
-          "Strong evidence: Achieves competitive performance across diverse downstream tasks including event classification, abnormal detection, motor imagery, cognitive load assessment, and emotion recognition."
-        ],
-        "limitations": [
-          "Limited evaluation on small-scale downstream datasets",
-          "Performance depends on optimal number of PCA components",
-          "No explicit comparison with other generative models for EEG",
-          "Limited discussion of computational efficiency",
-          "No ablation study on different diffusion model architectures",
-          "No analysis of model interpretability",
-          "Limited discussion of real-world deployment challenges"
-        ],
-        "method": {
-          "architecture": "latent diffusion model",
-          "finetuning": "supervised",
-          "objective": "EEG signal generation",
-          "pretraining": "self-supervised"
-        },
-        "notes": "{\"chars\": 53889, \"error\": null, \"pages\": 10, \"tool\": \"pypdf\"};input_mode=fulltext;prompt_tokens=15007",
-        "one_liner": "EEGDM introduces a latent diffusion model for self-supervised EEG representation learning, capturing global dynamics and long-range dependencies.",
-        "open_source": {
-          "code_url": null,
-          "license": null,
-          "weights_url": null
-        },
-        "paper_type": "new_model",
-        "published_date": "2025-08-28",
-        "tags": {
-          "backbone": [
-            "diffusion"
-          ],
-          "objective": [
-            "masked-reconstruction"
-          ],
-          "paper_type": [
-            "new-model"
-          ],
-          "tokenization": [
-            "latent-tokens"
-          ],
-          "topology": [
-            "fixed-montage"
-          ]
-        },
-        "title": "EEGDM: Learning EEG Representation with Latent Diffusion Model",
-        "unique_contribution": "EEGDM introduces the first diffusion model-based approach for self-supervised EEG representation learning, using EEG signal generation as the self-supervised objective to capture rich EEG semantics.",
-        "used_fulltext": true
-      },
-      "summary_failed_reason": null,
-      "title": "EEGDM: Learning EEG Representation with Latent Diffusion Model",
+      "modalities": [
+        "eeg"
+      ],
+      "published_date": "2025-08-26",
+      "summary": null,
+      "summary_failed_reason": "llm_invalid_json",
+      "title": "Alljoined-1.6M: A Million-Trial EEG-Image Dataset for Evaluating Affordable Brain-Computer Interfaces",
       "triage": {
-        "confidence": 0.95,
+        "confidence": 0.9,
         "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
         "reasons": [
-          "proposes EEGDM for self-supervised EEG representation learning",
-          "uses latent diffusion model to capture global dynamics and long-range dependencies",
-          "learns compact latent space for downstream tasks"
+          "presents a large-scale EEG pretraining/evaluation corpus (1.6M trials)",
+          "explicitly targets the development of deep neural models for visual cognition and BCI",
+          "frames the dataset as a resource for scaling data volume to improve model performance",
+          "fits the 'pretraining corpora/data curation' category for brain FMs"
         ]
       }
     },
@@ -596,6 +795,9 @@
         "abs": "http://arxiv.org/abs/2509.00314v1",
         "pdf": "https://arxiv.org/pdf/2509.00314v1"
       },
+      "modalities": [
+        "eeg"
+      ],
       "published_date": "2025-08-30",
       "summary": {
         "arxiv_id_base": "2509.00314",
@@ -684,27 +886,29 @@
       "summary_failed_reason": null,
       "title": "CoMET: A Contrastive-Masked Brain Foundation Model for Universal EEG Representation",
       "triage": {
-        "confidence": 0.95,
+        "confidence": 1.0,
         "decision": "accept",
+        "modalities": [
+          "eeg"
+        ],
         "reasons": [
-          "EEG is central modality",
-          "Explicitly frames as foundation model with pretraining",
-          "Presents universal EEG representations for broad transfer",
-          "Evaluated on multiple downstream tasks"
+          "Explicitly proposes a 'brain foundation model' called CoMET for universal EEG representation",
+          "Uses self-supervised pretraining (masked autoencoder and contrastive learning) on a large-scale corpus of mixed EEG datasets (3000+ subjects, 1M+ samples)",
+          "Evaluated on ten different downstream datasets to demonstrate generalizability and reuse"
         ]
       }
     }
   ],
   "stats": {
-    "accepted": 6,
-    "candidates": 23,
-    "summarized": 6
+    "accepted": 9,
+    "candidates": 92,
+    "summarized": 7
   },
   "top_picks": [
-    "2508.17742",
     "2509.00314",
-    "2508.20705",
+    "2508.17742",
     "2508.15716",
-    "2508.14086"
+    "2508.14086",
+    "2508.10160"
   ]
 }

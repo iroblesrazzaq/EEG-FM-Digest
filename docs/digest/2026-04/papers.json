@@ -1303,8 +1303,80 @@
         "fmri"
       ],
       "published_date": "2026-04-23",
-      "summary": null,
-      "summary_failed_reason": "llm_other:InternalServerError",
+      "summary": {
+        "arxiv_id_base": "2604.22018",
+        "categories": [
+          "q-bio.NC",
+          "cs.AI",
+          "cs.LG",
+          "eess.SP"
+        ],
+        "data_scale": {
+          "channels": null,
+          "datasets": [
+            "ABIDE",
+            "ADHD-200",
+            "ADNI"
+          ],
+          "eeg_hours": null,
+          "subjects": null
+        },
+        "detailed_summary": "The paper introduces RE-CONFIRM, a framework to evaluate the robustness of biomarkers identified by deep learning models and foundation models (FMs) using dynamic functional connectivity (dFC) from fMRI. The authors find that standard fine-tuning of FMs often fails to capture critical regional hubs associated with disorders like ASD and ADHD. To address this, they propose Hub-LoRA, a Low-Rank Adaptation method that leverages brain hub structure to guide parameter updates, resulting in biomarkers that align better with meta-analyses and show improved out-of-distribution generalization across five datasets.",
+        "evaluation": {
+          "benchmarks": [
+            "RE-CONFIRM framework (stability, label randomization, hub stability index)"
+          ],
+          "headline_results": [
+            "Hub-LoRA achieves better performance than customized DL models and produces biomarkers with higher overlap with meta-analyses."
+          ],
+          "tasks": [
+            "Classification of ASD",
+            "Classification of ADHD",
+            "Classification of AD"
+          ]
+        },
+        "key_points": [
+          "Method for fMRI foundation models: Proposes Hub-LoRA to improve the discovery of robust, neurobiologically plausible biomarkers from dynamic functional connectivity.",
+          "Evaluation framework: Introduces RE-CONFIRM to assess biomarker robustness beyond simple accuracy, revealing that standard FM fine-tuning often misses key regional hubs.",
+          "Evidence: Demonstrated across five datasets (ASD, ADHD, AD) that Hub-LoRA outperforms customized DL models and aligns better with established meta-analyses."
+        ],
+        "limitations": [
+          "Dependence on the quality of the underlying pre-trained foundation models.",
+          "Potential sensitivity to the choice of brain atlas used for defining hubs.",
+          "Evaluation is limited to three specific neurological disorders (ASD, ADHD, AD).",
+          "The framework's effectiveness may vary across different fMRI preprocessing pipelines."
+        ],
+        "method": {
+          "architecture": "Evaluates BrainLM and Brain-JEPA; proposes Hub-LoRA (Low-Rank Adaptation).",
+          "finetuning": "Hub-LoRA, which uses brain hub structure to guide parameter updates.",
+          "objective": "Supervised classification of neurological disorders.",
+          "pretraining": "Uses existing pre-trained brain FMs (BrainLM, Brain-JEPA)."
+        },
+        "notes": "{\"chars\": 62946, \"error\": null, \"pages\": 11, \"tool\": \"pymupdf\"};input_mode=fulltext_slices;reason=fulltext_over_limit;prompt_tokens=8141;max_tokens=8000",
+        "one_liner": "Proposes RE-CONFIRM for evaluating biomarker robustness and Hub-LoRA for improving the neurobiological plausibility of fMRI foundation model fine-tuning.",
+        "open_source": {
+          "code_url": "https://github.com/SCSE-Biomedical-Computing-Group/RE-CONFIRM",
+          "license": null,
+          "weights_url": null
+        },
+        "paper_type": "method",
+        "published_date": "2026-04-23",
+        "tags": {
+          "backbone": [
+            "transformer"
+          ],
+          "objective": [],
+          "paper_type": [
+            "post-training"
+          ],
+          "tokenization": [],
+          "topology": []
+        },
+        "title": "Foundation models for discovering robust biomarkers of neurological disorders from dynamic functional connectivity",
+        "unique_contribution": "Introduces Hub-LoRA, a fine-tuning technique that guides foundation models to capture neurobiologically plausible regional hubs for biomarker discovery in neurological disorders.",
+        "used_fulltext": true
+      },
+      "summary_failed_reason": null,
       "title": "Foundation models for discovering robust biomarkers of neurological disorders from dynamic functional connectivity",
       "triage": {
         "confidence": 1.0,
@@ -1998,13 +2070,13 @@
   "stats": {
     "accepted": 18,
     "candidates": 89,
-    "summarized": 17
+    "summarized": 18
   },
   "top_picks": [
     "2605.00857",
     "2605.00061",
     "2604.25131",
     "2604.23091",
-    "2604.16926"
+    "2604.22018"
   ]
 }
